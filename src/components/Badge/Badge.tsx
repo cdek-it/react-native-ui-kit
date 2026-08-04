@@ -22,11 +22,6 @@ export interface BadgeBase
    * @default 'basic'
    */
   severity?: BadgeSeverity
-  /**
-   * Размер текстового бейджа и точки
-   * @default 'small'
-   */
-  size?: 'small' | 'medium' | 'large'
   /** Дополнительная стилизация для контейнера компонента */
   style?: StyleProp<ViewStyle>
 }
@@ -48,27 +43,16 @@ interface BadgeDot extends BadgeBase {
 export type BadgeProps = BadgeText | BadgeDot
 
 /**
- * Текстовый счётчик или точка для обозначения статуса.
- * Для точки с самостоятельным смыслом задайте accessible и accessibilityLabel.
- * В интерактивном родителе включайте значение бейджа в доступное имя родителя.
+ * Компонент Badge
  * @param children - Текст внутри бейджа
  * @param dot - Отображать бейдж в форме точки
- * @param severity - Выбор варианта стиля компонента
- * @param size - Размер текстового бейджа и точки, по умолчанию small
+ * @param severiy - Выбор варианта стиля компонента
  * @param style - Дополнительная стилизация для контейнера компонента
- * @see https://www.figma.com/design/HOLKdvQJ8jCLeX17s9d0Yf/UI-Kit--DS--v2.0?node-id=21-1193
+ * @link https://www.figma.com/design/4TYeki0MDLhfPGJstbIicf/UI-kit-PrimeFace-(DS)?node-id=484-4871&m=dev
  */
 export const Badge = memo<BadgeProps>(
-  ({
-    children,
-    dot,
-    severity = 'basic',
-    size = 'small',
-    style,
-    testID,
-    ...rest
-  }) => {
-    badgeStyles.useVariants({ severity, size })
+  ({ children, dot, severity = 'basic', style, testID, ...rest }) => {
+    badgeStyles.useVariants({ severity })
     const [textLayout, setTextLayout] = useState<LayoutRectangle>()
 
     const onTextLayout = useCallback((e: LayoutChangeEvent) => {
@@ -119,83 +103,46 @@ export const Badge = memo<BadgeProps>(
   }
 )
 
-const badgeStyles = StyleSheet.create(({ theme, fonts }) => ({
+const badgeStyles = StyleSheet.create(({ components, semantic, fonts }) => ({
   container: { alignItems: 'flex-start' },
   dot: {
     variants: {
       severity: {
-        basic: { backgroundColor: theme.Misc.Badge.badgeBg },
+        basic: {
+          backgroundColor: components.badge.colorScheme.primary.background,
+        },
         info: {
-          backgroundColor: theme.Button.Severity.Info.Basic.infoButtonBg,
+          backgroundColor: components.badge.extend.extDot.info.background,
         },
         success: {
-          backgroundColor: theme.Button.Severity.Success.Basic.successButtonBg,
+          backgroundColor: components.badge.extend.extDot.success.background,
         },
         warning: {
-          backgroundColor: theme.Button.Severity.Warning.Basic.warningButtonBg,
+          backgroundColor: components.badge.extend.extDot.warn.background,
         },
         danger: {
-          backgroundColor: theme.Button.Severity.Danger.Basic.dangerButtonBg,
+          backgroundColor: components.badge.extend.extDot.danger.background,
         },
       },
     },
   },
   dotShape: {
-    width: theme.Misc.Badge.badgeDotSize,
-    height: theme.Misc.Badge.badgeDotSize,
-    borderRadius: theme.Misc.Badge.badgeBorderRadius,
-    variants: {
-      size: {
-        small: {},
-        medium: {
-          width: theme.Misc.Badge.badgeDotLgSize,
-          height: theme.Misc.Badge.badgeDotLgSize,
-        },
-        large: {
-          width: theme.Misc.Badge.badgeDotXlSize,
-          height: theme.Misc.Badge.badgeDotXlSize,
-        },
-      },
-    },
+    width: components.badge.dot.size,
+    height: components.badge.dot.size,
+    borderRadius: components.badge.root.borderRadius,
   },
   textBadgeContainer: {
-    minHeight: theme.Misc.Badge.badgeHeight,
-    minWidth: theme.Misc.Badge.badgeMinWidth,
-    paddingHorizontal: theme.Misc.Badge.badgePaddingX,
-    paddingVertical: theme.Misc.Badge.badgePaddingY,
+    height: components.badge.root.height,
+    paddingHorizontal: components.badge.root.padding,
     justifyContent: 'center',
-    borderRadius: theme.Misc.Badge.badgeBorderRadius,
-    variants: {
-      size: {
-        small: {},
-        medium: {
-          minHeight: theme.Misc.Badge.badgeLgHeight,
-          minWidth: theme.Misc.Badge.badgeLgMinWidth,
-          paddingHorizontal: theme.Misc.Badge.badgeLgPaddingX,
-          paddingVertical: theme.Misc.Badge.badgeLgPaddingY,
-        },
-        large: {
-          minHeight: theme.Misc.Badge.badgeXlHeight,
-          minWidth: theme.Misc.Badge.badgeXlMinWidth,
-          paddingHorizontal: theme.Misc.Badge.badgeXlPaddingX,
-          paddingVertical: theme.Misc.Badge.badgeXlPaddingY,
-        },
-      },
-    },
+    borderRadius: semantic.dimension.borderRadius.max,
   },
   textBadge: {
-    color: theme.Misc.Badge.badgeTextColor,
-    fontSize: theme.Misc.Badge.badgeFontSize,
+    color: components.badge.colorScheme.primary.color,
+    fontSize: components.badge.root.fontSize,
     includeFontPadding: false,
     verticalAlign: 'middle',
-    fontFamily: fonts.primary,
-    variants: {
-      size: {
-        small: {},
-        medium: { fontSize: theme.Misc.Badge.badgeLgFontSize },
-        large: { fontSize: theme.Misc.Badge.badgeXlFontSize },
-      },
-    },
+    fontFamily: fonts.fontFamily.heading,
   },
   hiddenContainer: {
     width: Dimensions.get('window').width,
