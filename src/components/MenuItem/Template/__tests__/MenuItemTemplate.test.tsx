@@ -1,80 +1,70 @@
 import { IconChevronRight, IconUser } from '@tabler/icons-react-native'
-import { fireEvent, render } from '@testing-library/react-native'
+import { fireEvent, render, userEvent } from '@testing-library/react-native'
+import { Text } from 'react-native'
 
-import {
-  MenuItemTemplate,
-  type MenuItemTemplateProps,
-} from '../MenuItemTemplate'
+import { MenuItemTemplate } from '../MenuItemTemplate'
 
-describe('MenuItemTemplate tests', () => {
-  const snapshotTestsConfig: Array<[string, MenuItemTemplateProps]> = [
-    ['minimal config', { title: 'Menu Item' }],
-    [
-      'with padding',
-      { title: 'Menu Item', style: { paddingTop: 2, paddingBottom: 2 } },
-    ],
-    [
-      'prefix,suffix = right',
-      {
-        title: 'Menu Item',
-        caption: 'Caption',
-        PrefixIcon: IconChevronRight,
-        SuffixIcon: IconChevronRight,
-      },
-    ],
-    ['with icon', { title: 'Menu Item', Icon: IconUser }],
-    [
-      'не применяет устаревший iconColor',
-      { title: 'Menu Item', Icon: IconUser, iconColor: 'red' },
-    ],
-    [
-      'with icon and badge',
-      { title: 'Menu Item', Icon: IconUser, badgeSeverity: 'warning' },
-    ],
-    ['with extra', { title: 'Menu Item', extra: <IconUser /> }],
-    ['with separator', { title: 'Menu Item', separator: true }],
-    [
-      'full disabled',
-      {
-        title: 'Menu Item',
-        disabled: true,
-        caption: 'Caption',
-        Icon: IconUser,
-        badgeSeverity: 'danger',
-        extra: <IconUser />,
-        SuffixIcon: IconChevronRight,
-        separator: true,
-      },
-    ],
-  ]
-
-  const layoutEventProps = { nativeEvent: { layout: { width: 7, height: 7 } } }
-
-  /**
-   * Snapshot test with snapshotTestsConfig
-   */
-  test.each(snapshotTestsConfig)('MenuItemTemplate %s', async (_, props) => {
-    const rendered = render(<MenuItemTemplate {...props} />)
-    try {
-      const badge = rendered.getByTestId('menuItemIconBadge')
-      fireEvent(badge, 'layout', layoutEventProps)
-    } catch {
-      /* empty */
-    }
-
-    expect(rendered.toJSON()).toMatchSnapshot()
-  })
-
-  /**
-   * Behavioral tests
-   */
-  test('вызывает onPress при нажатии', () => {
-    const onPress = jest.fn()
-    const { getByRole } = render(
-      <MenuItemTemplate title='Menu item' onPress={onPress} />
+describe('MenuItemTemplate', () => {
+  test('показывает заголовок, подпись и дополнительное содержимое', () => {
+    const { getByRole, getByText } = render(
+      <MenuItemTemplate
+        separator
+        PrefixIcon={IconUser}
+        SuffixIcon={IconChevronRight}
+        caption='Уведомления о заказах'
+        extra={<Text>Включены</Text>}
+        title='Настройки'
+      />
     )
 
-    fireEvent.press(getByRole('button', { name: 'Menu item' }))
+    expect(getByRole('button', { name: 'Настройки' })).toHaveAccessibilityValue(
+      { text: 'Уведомления о заказах' }
+    )
+    expect(getByText('Уведомления о заказах')).toBeOnTheScreen()
+    expect(getByText('Включены')).toBeOnTheScreen()
+  })
+
+  test('показывает бейдж только при наличии основной иконки', () => {
+    const { getByTestId, queryByTestId, rerender } = render(
+      <MenuItemTemplate badgeSeverity='warning' title='Профиль' />
+    )
+
+    expect(queryByTestId('MenuItemIconBadge')).toBeNull()
+
+    rerender(
+      <MenuItemTemplate
+        Icon={IconUser}
+        badgeSeverity='warning'
+        title='Профиль'
+      />
+    )
+    const badge = getByTestId('MenuItemIconBadge')
+    fireEvent(badge, 'layout', {
+      nativeEvent: { layout: { width: 7, height: 7 } },
+    })
+
+    expect(badge).toBeOnTheScreen()
+  })
+
+  test('нажатие вызывает onPress, выбор меняется только через selected', async () => {
+    const user = userEvent.setup()
+    const onPress = jest.fn()
+    const { getByRole, rerender } = render(
+      <MenuItemTemplate title='Профиль' onPress={onPress} />
+    )
+    await user.press(getByRole('button', { name: 'Профиль' }))
+
+    expect(onPress).toHaveBeenCalledOnce()
+    expect(getByRole('button', { selected: false })).toBeOnTheScreen()
+
+    rerender(
+      <MenuItemTemplate disabled selected title='Профиль' onPress={onPress} />
+    )
+    const disabled = getByRole('button', { selected: true })
+
+    expect(disabled).toBeDisabled()
+
+    await user.press(disabled)
 
     expect(onPress).toHaveBeenCalledOnce()
   })

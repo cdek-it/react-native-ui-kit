@@ -31,8 +31,8 @@ export const MenuItemAccessory = memo<MenuItemAccessoryProps>(
         <SvgUniversal
           height={styles.icon.height}
           source={IconComponent}
-          uniProps={({ theme }) => ({
-            color: color ?? theme.Menu.Item.menuitemIconColor,
+          uniProps={({ components }) => ({
+            color: color ?? components.menu.item.icon.color,
           })}
           width={styles.icon.width}
         />
@@ -41,10 +41,10 @@ export const MenuItemAccessory = memo<MenuItemAccessoryProps>(
   }
 )
 
-const styles = StyleSheet.create(({ theme }) => ({
+const styles = StyleSheet.create(({ components }) => ({
   container: { justifyContent: 'center' },
   icon: {
-    width: theme.Menu.Item.menuitemSubmenuIconFontSize,
-    height: theme.Menu.Item.menuitemSubmenuIconFontSize,
+    width: components.menu.extend.iconSize,
+    height: components.menu.extend.iconSize,
   },
 }))

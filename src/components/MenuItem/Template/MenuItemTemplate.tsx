@@ -94,7 +94,8 @@ export const MenuItemTemplate = memo<MenuItemTemplateProps>(
   }) => {
     const { theme } = useUnistyles()
     const [focused, setFocused] = useState(false)
-    const item = theme.theme.Menu.Item
+    const { item, extend } = theme.components.menu
+    const active = selected && !disabled
     const handleFocus = useCallback<NonNullable<ViewProps['onFocus']>>(
       (event) => {
         setFocused(true)
@@ -109,28 +110,16 @@ export const MenuItemTemplate = memo<MenuItemTemplateProps>(
       },
       [onBlur]
     )
-    const getState = useCallback(
-      (pressed: boolean): MenuItemState => {
-        if (disabled) return 'default'
-
-        if (selected) {
-          return pressed || focused ? 'selectedHighlighted' : 'selected'
-        }
-
-        if (pressed) return 'pressed'
-
-        return focused ? 'focused' : 'default'
-      },
-      [disabled, focused, selected]
-    )
-
     const pressableStyle = useCallback(
       ({ pressed }: PressableStateCallbackType) => [
-        styles.container(getState(pressed)),
+        styles.container,
+        (pressed || focused) && styles.containerFocused,
+        active && styles.containerSelected,
+        active && (pressed || focused) && styles.containerSelectedFocused,
         style,
         disabled && styles.containerDisabled,
       ],
-      [disabled, getState, style]
+      [active, disabled, focused, style]
     )
 
     return (
@@ -154,9 +143,12 @@ export const MenuItemTemplate = memo<MenuItemTemplateProps>(
           aria-selected={selected}
         >
           {({ pressed }) => {
-            const state = getState(pressed)
-            const stateIconColor =
-              item[`${tokensByState[state].color}IconColor`]
+            const highlighted = !disabled && (pressed || focused)
+            const stateIconColor = active
+              ? extend.extItem.icon.activeColor
+              : highlighted
+                ? item.icon.focusColor
+                : item.icon.color
             const iconStyle = {
               width: styles.icon.width,
               height: styles.icon.height,
@@ -181,11 +173,13 @@ export const MenuItemTemplate = memo<MenuItemTemplateProps>(
                     />
                   ) : null}
                   <View style={styles.textContainer}>
-                    <Body size='base' style={styles.title(state)}>
+                    <Body size='base' style={styles.title(active, highlighted)}>
                       {title}
                     </Body>
                     {caption ? (
-                      <Caption style={styles.caption}>{caption}</Caption>
+                      <Caption style={styles.caption(active)}>
+                        {caption}
+                      </Caption>
                     ) : null}
                   </View>
                 </View>
@@ -206,51 +200,59 @@ export const MenuItemTemplate = memo<MenuItemTemplateProps>(
   }
 )
 
-const tokensByState = {
-  default: { color: 'menuitem', background: 'menuitemBg' },
-  pressed: { color: 'menuitemHover', background: 'menuitemHoverBg' },
-  focused: { color: 'menuitemFocus', background: 'menuitemFocusBg' },
-  selected: { color: 'menuitemActive', background: 'menuitemActiveBg' },
-  selectedHighlighted: {
-    color: 'menuitemActive',
-    background: 'menuitemActiveHoverBg',
+// `transparent` здесь — отсутствие фона и границы, а не цвет дизайн-системы:
+// у menu.item нет background и borderColor, прозрачность не выражена semantic-токеном.
+const styles = StyleSheet.create(({ components, semantic }) => ({
+  container: {
+    borderColor: 'transparent',
+    borderWidth: semantic.dimension.borderWidth[100],
+    borderRadius: components.menu.item.borderRadius,
+    backgroundColor: 'transparent',
   },
-} as const
-
-type MenuItemState = keyof typeof tokensByState
-
-const styles = StyleSheet.create(({ theme, spacing, typography, border }) => ({
-  container: (state: MenuItemState) => ({
-    borderColor: theme.Menu.Item.menuitemBorderColor,
-    borderWidth: border.Width.border,
-    borderRadius: theme.Menu.Item.menuitemBorderRadius,
-    backgroundColor: theme.Menu.Item[tokensByState[state].background],
-  }),
-  containerDisabled: { opacity: 0.6 },
+  containerFocused: { backgroundColor: components.menu.item.focusBackground },
+  containerSelected: {
+    backgroundColor: components.menu.extend.extItem.activeBackground,
+  },
+  containerSelectedFocused: {
+    backgroundColor: semantic.colorScheme.color.bg.neutral.strong.hover,
+  },
+  containerDisabled: {
+    borderColor: 'transparent',
+    backgroundColor: semantic.colorScheme.color.bg.neutral.weak.disabled,
+    opacity: semantic.effects.opacity[60],
+  },
   separator: {
     borderTopWidth: 1,
-    borderTopColor: theme.Menu.Overlay.overlayMenuBorderColor,
-    paddingTop: theme.Menu.Common.menuSeparatorMarginTopBottom,
+    borderTopColor: components.menu.separator.borderColor,
+    paddingTop: components.menu.extend.extItem.caption.gap,
   },
   contentContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: theme.General.inlineSpacing,
-    paddingHorizontal: theme.Menu.Item.menuitemPaddingLeftRight,
-    paddingVertical: theme.Menu.Item.menuitemPaddingTopBottom,
+    gap: components.menu.item.gap,
+    paddingHorizontal: components.menu.item.paddingLeft,
+    paddingVertical: components.menu.item.paddingTop,
   },
-  title: (state: MenuItemState) => ({
-    color: theme.Menu.Item[`${tokensByState[state].color}TextColor`],
+  title: (active: boolean, highlighted: boolean) => ({
+    color: active
+      ? components.menu.extend.extItem.activeColor
+      : highlighted
+        ? components.menu.item.focusColor
+        : components.menu.item.color,
   }),
-  caption: { color: theme.Menu.Common.menuTextColor },
+  caption: (active: boolean) => ({
+    color: active
+      ? components.menu.extend.extItem.activeColor
+      : components.menu.extend.extItem.caption.color,
+  }),
   templateContainer: {
     flexDirection: 'row',
-    gap: spacing.Gap['gap-2'],
+    gap: semantic.dimension.space[200],
     flex: 1,
   },
   icon: {
-    width: typography.Size['text-xl'],
-    height: typography.Size['text-xl'],
+    width: components.menu.extend.iconSize,
+    height: components.menu.extend.iconSize,
   },
-  textContainer: { gap: spacing.Gap['gap-1'], flex: 1 },
+  textContainer: { gap: semantic.dimension.space[100], flex: 1 },
 }))
