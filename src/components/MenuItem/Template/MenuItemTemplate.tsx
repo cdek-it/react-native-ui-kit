@@ -69,6 +69,7 @@ export interface MenuItemTemplateProps extends ViewProps {
  * Нажатие вызывает onPress; accessibilityState.selected формируется из selected.
  *
  * @see https://www.figma.com/design/HOLKdvQJ8jCLeX17s9d0Yf/UI-Kit--DS--v2.0?node-id=937-6724
+ * @see https://www.figma.com/design/Q1BWgZ7zoV5UzlBOnjW0cM/UI-Kit--DS--v2.1?node-id=24043-18237
  */
 export const MenuItemTemplate = memo<MenuItemTemplateProps>(
   ({
