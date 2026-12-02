@@ -45,6 +45,8 @@ export interface ToggleButtonProps
   size?: 'xlarge' | 'large' | 'base' | 'small'
   /** Дополнительная стилизация для контейнера компонента */
   style?: StyleProp<ViewStyle>
+  /** Максимальное количество строк подписи. Остальной текст обрезается многоточием */
+  numberOfLines?: number
   /** SVG-иконка. Если передана, то изображение не будет отображаться */
   Icon?: SvgSource
   /** Изображение. Будет отображаться, только если не передана иконка Icon */
@@ -63,6 +65,7 @@ export const ToggleButton = memo<ToggleButtonProps>(
     iconOnly: iconOnlyProp,
     iconPos = 'left',
     label,
+    numberOfLines,
     size = 'base',
     style,
     Icon,
@@ -119,7 +122,11 @@ export const ToggleButton = memo<ToggleButtonProps>(
           ) : (
             <>
               {iconPos === 'left' && icon}
-              <Text style={toggleStyles.label} testID={ToggleButtonTestId.text}>
+              <Text
+                numberOfLines={numberOfLines}
+                style={toggleStyles.label}
+                testID={ToggleButtonTestId.text}
+              >
                 {label}
               </Text>
               {Icon && iconPos === 'right' ? icon : null}
