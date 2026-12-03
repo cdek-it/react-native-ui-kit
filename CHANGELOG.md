@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.4.0](https://github.com/cdek-it/react-native-ui-kit/compare/v1.3.1...v1.4.0) (2026-12-03)
+
+### 🚀 Новый функционал
+
+* **badge:** добавлены размеры компонента ([8e0a111](https://github.com/cdek-it/react-native-ui-kit/commit/8e0a11178bc279ece48815b36e6e46c48308b424))
+* **ci:** добавлены ручные действия для ревью и уведомлений ([332f3b0](https://github.com/cdek-it/react-native-ui-kit/commit/332f3b0df8fef5f354e3e6dba346deb794c6f0ca))
+* **menu-item:** обновлены цветовые состояния пункта меню ([555842e](https://github.com/cdek-it/react-native-ui-kit/commit/555842edebddd590e9aa669f685889bef6ee3c29))
+* **ToggleButton:** добавлен необязательный пропс numberOfLines ([bbdf375](https://github.com/cdek-it/react-native-ui-kit/commit/bbdf375a790667edf11b2ff3db9ab28b81e77e79))
+* **tokens:** добавлены размеры Badge по макету ([45ce4a4](https://github.com/cdek-it/react-native-ui-kit/commit/45ce4a448de49b763483030a470059eba96407e3))
+
+### 🐛 Исправления багов
+
+* **ci:** добавлены релизные ветки в уведомления ревью ([f59911e](https://github.com/cdek-it/react-native-ui-kit/commit/f59911e5988720fc1e5a035e7683ff73c9e8b20a))
+* **ci:** исправлена логика выбора ревьюера и уведомлений ([356ddc5](https://github.com/cdek-it/react-native-ui-kit/commit/356ddc551494767a04ac320179c6ae73c9fa513d))
+* **ci:** отключены уведомления при обновлении PR ([be30ce2](https://github.com/cdek-it/react-native-ui-kit/commit/be30ce2c68fb886269810e6b5d0b17467ac1498a))
+* **tokens:** исправлен горизонтальный отступ большого Badge ([d4acf97](https://github.com/cdek-it/react-native-ui-kit/commit/d4acf975524ba4a52ba50c421584ad818f26f96a))
+
 ## [1.3.1](https://github.com/cdek-it/react-native-ui-kit/compare/v1.3.0...v1.3.1) (2026-10-19)
 
 ### 🐛 Исправления багов
