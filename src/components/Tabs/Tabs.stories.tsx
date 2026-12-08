@@ -8,6 +8,8 @@ import { StyleSheet } from 'react-native-unistyles'
 import { Badge } from '../Badge'
 import { Body } from '../Typography'
 
+import { TabsOverview } from './stories/TabsOverview'
+
 import { Tabs, TabPanel, type TabsProps } from '.'
 
 type StoryArgs = TabsProps & {
@@ -83,6 +85,11 @@ const meta: Meta<StoryArgs> = {
 export default meta
 
 type Story = StoryObj<StoryArgs>
+
+export const Overview: Story = {
+  parameters: { controls: { include: ['theme'] } },
+  render: () => <TabsOverview />,
+}
 
 const TabsStory: Story = {
   render: ({
