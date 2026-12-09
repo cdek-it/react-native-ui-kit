@@ -210,7 +210,7 @@ const styles = StyleSheet.create(({ components, semantic, fonts }) => ({
   labelBase: { fontSize: fonts.fontSize[300] },
   labelLarge: { fontSize: fonts.fontSize[500] },
   labelXLarge: { fontSize: fonts.fontSize[600] },
-  textColor: { color: semantic.colorScheme.color.fg.muted },
+  textColor: { color: components.selectbutton.colorScheme.extend.color },
   checkedTextColor: { color: components.selectbutton.extend.checkedColor },
   disabledTextColor: {
     color: semantic.colorScheme.color.border.neutral.strong,
