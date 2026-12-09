@@ -3,7 +3,8 @@ import { memo, useState } from 'react'
 import { Pressable, type PressableProps, View } from 'react-native'
 
 import { SvgUniversal } from '../../utils'
-import { Body, Caption } from '../Typography'
+import { CaptionSeverity, type CaptionSeverityProps } from '../CaptionSeverity'
+import { Body } from '../Typography'
 
 import { styles } from './Checkbox.styles'
 
@@ -41,6 +42,16 @@ export interface CheckboxProps extends Omit<
   /** Дополнительная подпись. Отображается и без label */
   caption?: string
   /**
+   * Оформление подписи
+   * @default 'base'
+   */
+  captionVariant?: CaptionSeverityProps['variant']
+  /**
+   * Показывает иконку выбранного варианта подписи
+   * @default false
+   */
+  captionShowIcon?: boolean
+  /**
    * Расширяет область нажатия без изменения размера компонента.
    * Ограничена границами родителя
    * @default 10
@@ -63,6 +74,8 @@ export const Checkbox = memo<CheckboxProps>(
     onCheckedChange,
     label,
     caption,
+    captionVariant,
+    captionShowIcon,
     style,
     testID = 'CheckboxButton_Pressable',
     hitSlop = 10,
@@ -99,7 +112,13 @@ export const Checkbox = memo<CheckboxProps>(
           </Body>
         )}
         {caption !== undefined && (
-          <Caption style={styles.caption}>{caption}</Caption>
+          <CaptionSeverity
+            accessible={false}
+            showIcon={captionShowIcon}
+            variant={captionVariant}
+          >
+            {caption}
+          </CaptionSeverity>
         )}
       </View>
     )

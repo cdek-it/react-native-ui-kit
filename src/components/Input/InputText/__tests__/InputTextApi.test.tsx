@@ -8,7 +8,8 @@ import {
 import { createRef, useImperativeHandle } from 'react'
 import { TextInput } from 'react-native'
 
-import { InputText, InputCaption, type RenderTextInputArgs } from '../..'
+import { InputText, type RenderTextInputArgs } from '../..'
+import { CaptionSeverity } from '../../../CaptionSeverity'
 
 describe('InputText: новый API', () => {
   test('разделяет label, placeholder и произвольный caption', () => {
@@ -16,9 +17,9 @@ describe('InputText: новый API', () => {
       <InputText
         required
         caption={
-          <InputCaption Icon={IconCircleX} variant='danger'>
+          <CaptionSeverity Icon={IconCircleX} variant='danger'>
             Неверный номер
-          </InputCaption>
+          </CaptionSeverity>
         }
         label='Телефон'
         placeholder='+7 999'
@@ -285,25 +286,23 @@ describe('InputText: новый API', () => {
   })
 
   test('убирает пустой caption и сохраняет число 0 при обновлении подписи', () => {
-    const { getByText, queryByTestId, rerender } = render(
+    const { getByTestId, queryByTestId, rerender } = render(
       <InputText caption='Описание' label='Адрес' />
     )
 
-    expect(
-      getByText('Описание', { includeHiddenElements: true })
-    ).toBeOnTheScreen()
+    expect(getByTestId('CaptionSeverity')).toHaveTextContent('Описание')
 
     rerender(<InputText caption='' label='Адрес' />)
 
-    expect(queryByTestId('InputCaption')).toBeNull()
+    expect(queryByTestId('CaptionSeverity')).toBeNull()
 
     rerender(<InputText caption={0} label='Адрес' />)
 
-    expect(getByText('0', { includeHiddenElements: true })).toBeOnTheScreen()
+    expect(getByTestId('CaptionSeverity')).toHaveTextContent('0')
 
     rerender(<InputText label='Адрес' />)
 
-    expect(queryByTestId('InputCaption')).toBeNull()
+    expect(queryByTestId('CaptionSeverity')).toBeNull()
   })
 
   test('сохраняет переданное доступное состояние, нормализуя только disabled', () => {

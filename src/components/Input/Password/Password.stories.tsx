@@ -10,15 +10,15 @@ import {
   type InputStoryMeta,
 } from '../../../../.storybook/inputLabelControls'
 import {
-  InputCaption,
-  type InputCaptionProps,
-} from '../InputCaption/InputCaption'
+  CaptionSeverity,
+  type CaptionSeverityProps,
+} from '../../CaptionSeverity'
 
 import { Password } from './Password'
 import type { PasswordProps } from './types'
 
 type StoryArgs = InputLabelStoryArgs<PasswordProps> & {
-  captionVariant: InputCaptionProps['variant']
+  captionVariant: CaptionSeverityProps['variant']
   captionShowIcon: boolean
 }
 
@@ -109,9 +109,12 @@ const meta: InputStoryMeta<PasswordProps, StoryArgs> = {
         {...labelProps}
         caption={
           props.caption ? (
-            <InputCaption showIcon={captionShowIcon} variant={captionVariant}>
+            <CaptionSeverity
+              showIcon={captionShowIcon}
+              variant={captionVariant}
+            >
               {props.caption}
-            </InputCaption>
+            </CaptionSeverity>
           ) : undefined
         }
         value={value}

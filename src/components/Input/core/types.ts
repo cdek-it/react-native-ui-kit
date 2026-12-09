@@ -67,8 +67,8 @@ export interface InputNativeProps extends Omit<
    */
   accessibilityLabel?: TextInputProps['accessibilityLabel']
   /**
-   * Строка или число оборачиваются в InputCaption; нода отображается как передана.
-   * Для статуса подписи передайте InputCaption с нужным variant.
+   * Строка и число автоматически оформляются как CaptionSeverity.
+   * Для статуса подписи передайте CaptionSeverity с нужным variant.
    * Подпись доступна скринридеру отдельно от поля
    */
   caption?: ReactNode

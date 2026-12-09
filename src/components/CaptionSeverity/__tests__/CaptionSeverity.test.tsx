@@ -1,7 +1,7 @@
 import { render } from '@testing-library/react-native'
 import Svg, { Circle, type SvgProps } from 'react-native-svg'
 
-import { InputCaption } from '../InputCaption'
+import { CaptionSeverity } from '../../..'
 
 const CustomIcon = (props: SvgProps) => (
   <Svg {...props}>
@@ -9,14 +9,14 @@ const CustomIcon = (props: SvgProps) => (
   </Svg>
 )
 
-describe('InputCaption', () => {
+describe('CaptionSeverity', () => {
   test('по умолчанию показывает текст подписи без иконки', () => {
     const { getByText, queryByTestId, queryByRole } = render(
-      <InputCaption>Подсказка к полю</InputCaption>
+      <CaptionSeverity>Подсказка к полю</CaptionSeverity>
     )
 
     expect(getByText('Подсказка к полю')).toBeOnTheScreen()
-    expect(queryByTestId('InputCaptionIcon')).toBeNull()
+    expect(queryByTestId('CaptionSeverityIcon')).toBeNull()
     expect(queryByRole('button')).toBeNull()
   })
 
@@ -25,11 +25,11 @@ describe('InputCaption', () => {
     { name: 'с иконкой', showIcon: true },
   ])('объединяет подпись $name в доступный контейнер', ({ showIcon }) => {
     const { getByRole, getByTestId, getByText, getAllByRole } = render(
-      <InputCaption showIcon={showIcon}>Подсказка к полю</InputCaption>
+      <CaptionSeverity showIcon={showIcon}>Подсказка к полю</CaptionSeverity>
     )
 
     expect(getByRole('text', { name: 'Подсказка к полю' })).toBe(
-      getByTestId('InputCaption')
+      getByTestId('CaptionSeverity')
     )
     expect(getAllByRole('text')).toHaveLength(1)
     expect(getByText('Подсказка к полю')).toHaveProp('accessible', false)
@@ -37,49 +37,49 @@ describe('InputCaption', () => {
 
   test('showIcon управляет показом независимо от переданного SVG, а очистка Icon возвращает стандартную иконку', () => {
     const { getAllByTestId, getByText, queryByTestId, rerender } = render(
-      <InputCaption Icon={CustomIcon} variant='warning'>
+      <CaptionSeverity Icon={CustomIcon} variant='warning'>
         Проверьте адрес
-      </InputCaption>
+      </CaptionSeverity>
     )
 
-    expect(queryByTestId('InputCaptionIcon')).toBeNull()
+    expect(queryByTestId('CaptionSeverityIcon')).toBeNull()
     expect(queryByTestId('CustomCaptionCircle')).toBeNull()
 
     rerender(
-      <InputCaption showIcon Icon={CustomIcon} variant='warning'>
+      <CaptionSeverity showIcon Icon={CustomIcon} variant='warning'>
         Проверьте адрес
-      </InputCaption>
+      </CaptionSeverity>
     )
 
-    expect(getAllByTestId('InputCaptionIcon')[0]).toBeOnTheScreen()
-    expect(getAllByTestId('InputCaptionIcon')[0]).toHaveProp(
+    expect(getAllByTestId('CaptionSeverityIcon')[0]).toBeOnTheScreen()
+    expect(getAllByTestId('CaptionSeverityIcon')[0]).toHaveProp(
       'accessible',
       false
     )
     expect(getAllByTestId('CustomCaptionCircle')[0]).toBeOnTheScreen()
 
     rerender(
-      <InputCaption showIcon variant='warning'>
+      <CaptionSeverity showIcon variant='warning'>
         Проверьте адрес
-      </InputCaption>
+      </CaptionSeverity>
     )
 
-    expect(getAllByTestId('InputCaptionIcon')[0]).toBeOnTheScreen()
+    expect(getAllByTestId('CaptionSeverityIcon')[0]).toBeOnTheScreen()
     expect(queryByTestId('CustomCaptionCircle')).toBeNull()
 
     rerender(
-      <InputCaption showIcon={false} variant='warning'>
+      <CaptionSeverity showIcon={false} variant='warning'>
         Проверьте адрес
-      </InputCaption>
+      </CaptionSeverity>
     )
 
-    expect(queryByTestId('InputCaptionIcon')).toBeNull()
+    expect(queryByTestId('CaptionSeverityIcon')).toBeNull()
     expect(getByText('Проверьте адрес')).toBeOnTheScreen()
   })
 
   test('передаёт заданные приложением accessibility props подписи', () => {
     const { getByRole } = render(
-      <InputCaption
+      <CaptionSeverity
         accessible
         accessibilityLabel='Ошибка сервера'
         accessibilityLiveRegion='polite'
@@ -87,7 +87,7 @@ describe('InputCaption', () => {
         variant='danger'
       >
         Попробуйте позже
-      </InputCaption>
+      </CaptionSeverity>
     )
 
     expect(getByRole('alert', { name: 'Ошибка сервера' })).toHaveProp(

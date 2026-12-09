@@ -74,11 +74,5 @@ export const styles = StyleSheet.create(
       letterSpacing: fonts.letterSpacing[500],
       color: semantic.colorScheme.color.fg.default,
     },
-    caption: {
-      fontSize: fonts.fontSize[200],
-      lineHeight: fonts.lineHeight[300],
-      letterSpacing: fonts.letterSpacing[200],
-      color: semantic.colorScheme.color.fg.muted,
-    },
   })
 )
