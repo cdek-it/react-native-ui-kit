@@ -32,7 +32,8 @@ export function Example() {
 - `disabled` — блокирует взаимодействие. По умолчанию `false`
 - `danger` — оформление ошибки. По умолчанию `false`
 - `label` — текст справа от круга
-- `caption` — дополнительная подпись. Отображается и без label
+- `caption` — дополнительная подпись. Отображается и без `label`. Для статуса и
+  иконки передайте [CaptionSeverity](../CaptionSeverity/CaptionSeverity.md).
 
 Радиокнопка и label всегда выровнены по верхнему краю.
 
@@ -46,9 +47,10 @@ callback-форму.
 
 ## Доступность
 
-Вся строка — один элемент с ролью radio и состояниями checked и disabled. Label
-задаёт доступное имя, caption — подсказку. Их можно переопределить через
-`accessibilityLabel` и `accessibilityHint`.
+Вся строка — один элемент с ролью radio и состояниями checked и disabled.
+`label` по умолчанию задаёт доступное имя, строковый `caption` — подсказку. Имя
+можно переопределить через `accessibilityLabel`. При передаче готового
+`CaptionSeverity` задайте `accessibilityHint`, если текст нужен скринридеру.
 
 Без label передайте доступное имя через `accessibilityLabel` или свяжите
 радиокнопку с внешним текстом через `accessibilityLabelledBy` на Android. При

@@ -1,9 +1,10 @@
-import { memo, useState } from 'react'
+import { memo, useState, type ReactElement } from 'react'
 import { Pressable, type PressableProps, View } from 'react-native'
 import Animated from 'react-native-reanimated'
 import { useUnistyles } from 'react-native-unistyles'
 
-import { Body, Caption } from '../Typography'
+import { CaptionSeverity, type CaptionSeverityProps } from '../CaptionSeverity'
+import { Body } from '../Typography'
 
 import { styles } from './RadioButton.styles'
 
@@ -33,8 +34,12 @@ export interface RadioButtonProps extends Omit<
   onPress?: PressableProps['onPress']
   /** Текст справа от круга. По умолчанию задаёт доступное имя */
   label?: string
-  /** Дополнительная подпись. Отображается и без label */
-  caption?: string
+  /**
+   * Дополнительная подпись. Отображается и без label.
+   * Для подписи со статусом передайте {@link CaptionSeverity}.
+   * Строка становится подсказкой. Для элемента можно задать accessibilityHint.
+   */
+  caption?: string | ReactElement<CaptionSeverityProps, typeof CaptionSeverity>
   /**
    * Расширяет область нажатия без изменения размера компонента.
    * Ограничена границами родителя
@@ -79,6 +84,7 @@ export const RadioButton = memo<RadioButtonProps>(
       accessibilityLabel ??
       (accessibilityLabelledBy === undefined ? label : undefined)
 
+    const captionText = typeof caption === 'string' ? caption : undefined
     const textContent = (label !== undefined || caption !== undefined) && (
       <View
         accessibilityElementsHidden
@@ -91,8 +97,10 @@ export const RadioButton = memo<RadioButtonProps>(
             {label}
           </Body>
         )}
-        {caption !== undefined && (
-          <Caption style={styles.caption}>{caption}</Caption>
+        {captionText === undefined ? (
+          caption
+        ) : (
+          <CaptionSeverity accessible={false}>{captionText}</CaptionSeverity>
         )}
       </View>
     )
@@ -101,7 +109,7 @@ export const RadioButton = memo<RadioButtonProps>(
       <Pressable
         {...rest}
         accessible
-        accessibilityHint={accessibilityHint ?? caption}
+        accessibilityHint={accessibilityHint ?? captionText}
         accessibilityLabel={resolvedAccessibilityLabel}
         accessibilityLabelledBy={accessibilityLabelledBy}
         accessibilityRole='radio'

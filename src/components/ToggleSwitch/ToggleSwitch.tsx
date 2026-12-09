@@ -7,7 +7,8 @@ import Animated, {
 } from 'react-native-reanimated'
 import { useUnistyles } from 'react-native-unistyles'
 
-import { Body, Caption } from '../Typography'
+import { CaptionSeverity } from '../CaptionSeverity'
+import { Body } from '../Typography'
 
 import { styles } from './ToggleSwitch.styles'
 import type { ToggleSwitchProps } from './types'
@@ -44,6 +45,8 @@ export const ToggleSwitch = memo<ToggleSwitchProps>(
     const { root, handle } = theme.components.toggleswitch
     const position = useSharedValue(checked ? 1 : 0)
     const visibleCaption = label === undefined ? undefined : caption
+    const captionText =
+      typeof visibleCaption === 'string' ? visibleCaption : undefined
 
     useEffect(() => {
       position.value = withTiming(checked ? 1 : 0, {
@@ -62,6 +65,7 @@ export const ToggleSwitch = memo<ToggleSwitchProps>(
 
     const textContent = label !== undefined && (
       <View
+        accessibilityElementsHidden
         accessible={false}
         importantForAccessibility='no-hide-descendants'
         style={styles.content}
@@ -69,8 +73,10 @@ export const ToggleSwitch = memo<ToggleSwitchProps>(
         <Body size='base' style={styles.label}>
           {label}
         </Body>
-        {visibleCaption !== undefined && (
-          <Caption style={styles.caption}>{visibleCaption}</Caption>
+        {captionText === undefined ? (
+          visibleCaption
+        ) : (
+          <CaptionSeverity accessible={false}>{captionText}</CaptionSeverity>
         )}
       </View>
     )
@@ -79,7 +85,7 @@ export const ToggleSwitch = memo<ToggleSwitchProps>(
       <Pressable
         {...rest}
         accessible
-        accessibilityHint={accessibilityHint ?? visibleCaption}
+        accessibilityHint={accessibilityHint ?? captionText}
         accessibilityLabel={accessibilityLabel ?? label}
         accessibilityRole='switch'
         accessibilityState={{ ...accessibilityState, checked, disabled }}

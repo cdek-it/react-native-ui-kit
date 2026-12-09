@@ -1,30 +1,35 @@
 import { fireEvent, render, userEvent } from '@testing-library/react-native'
 
 import { Checkbox, type CheckboxProps } from '..'
+import { CaptionSeverity } from '../../CaptionSeverity'
 
 describe('Checkbox', () => {
-  test('показывает иконку подписи по captionShowIcon при danger', () => {
-    const renderControl = (captionShowIcon?: boolean) => (
+  test('показывает готовую подпись с иконкой при danger', () => {
+    const screen = render(
       <Checkbox
         danger
-        caption='Проверьте настройку'
-        captionShowIcon={captionShowIcon}
-        captionVariant='warning'
+        caption={
+          <CaptionSeverity showIcon variant='warning'>
+            Проверьте настройку
+          </CaptionSeverity>
+        }
         checked={false}
         label='Уведомления'
       />
     )
-    const screen = render(renderControl())
-    const findCaptionIcons = () =>
-      screen.queryAllByTestId('CaptionSeverityIcon', {
+
+    const control = screen.getByRole('checkbox', { name: 'Уведомления' })
+
+    expect(control).toHaveTextContent(/Проверьте настройку/)
+    expect(control.props.accessibilityHint).toBeUndefined()
+    expect(
+      screen.queryByRole('text', { name: 'Проверьте настройку' })
+    ).toBeNull()
+    expect(
+      screen.getAllByTestId('CaptionSeverityIcon', {
         includeHiddenElements: true,
-      })
-
-    expect(findCaptionIcons()).toHaveLength(0)
-
-    screen.rerender(renderControl(true))
-
-    expect(findCaptionIcons().length).toBeGreaterThan(0)
+      })[0]
+    ).toBeOnTheScreen()
   })
 
   test.each([

@@ -35,12 +35,8 @@ export function Notifications() {
 - `disabled` — блокирует взаимодействие. По умолчанию `false`
 - `danger` — оформление ошибки. По умолчанию `false`
 - `label` — текст справа от квадрата
-- `caption` — дополнительная подпись. Отображается и без label
-- `captionVariant` — оформление подписи. Варианты `base` (по умолчанию), `info`,
-  `success`, `warning` и `danger`. Prop `danger` управляет состоянием чекбокса
-  независимо от оформления подписи.
-- `captionShowIcon` — показывает иконку выбранного варианта подписи. По
-  умолчанию `false`.
+- `caption` — дополнительная подпись. Отображается и без `label`. Для статуса и
+  иконки передайте [CaptionSeverity](../CaptionSeverity/CaptionSeverity.md).
 
 Чекбокс и label всегда выровнены по верхнему краю.
 
@@ -55,8 +51,10 @@ export function Notifications() {
 ## Доступность
 
 Вся строка — один элемент с ролью checkbox и состояниями checked/mixed и
-disabled. Label задаёт доступное имя, caption — подсказку. Их можно
-переопределить через `accessibilityLabel` и `accessibilityHint`.
+disabled. `label` по умолчанию задаёт доступное имя, строковый `caption` —
+подсказку. Имя можно переопределить через `accessibilityLabel`. При передаче
+готового `CaptionSeverity` задайте `accessibilityHint`, если текст нужен
+скринридеру.
 
 Без label передайте доступное имя через `accessibilityLabel` или свяжите чекбокс
 с внешним текстом через `accessibilityLabelledBy` на Android. При использовании
