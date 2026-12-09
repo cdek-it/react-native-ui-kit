@@ -91,7 +91,7 @@ export const ToggleSwitch = memo<ToggleSwitchProps>(
         accessibilityState={{ ...accessibilityState, checked, disabled }}
         disabled={disabled}
         style={(state) => [
-          styles.root,
+          styles.root(label !== undefined),
           typeof style === 'function' ? style(state) : style,
         ]}
         onBlur={(event) => {
