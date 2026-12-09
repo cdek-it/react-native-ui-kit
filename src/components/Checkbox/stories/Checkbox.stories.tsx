@@ -1,9 +1,18 @@
 import { useArgs } from '@storybook/preview-api'
 import type { Meta, StoryObj } from '@storybook/react'
 
+import {
+  captionArgs,
+  captionArgTypes,
+  getCaptionStoryProps,
+  type CaptionStoryArgs,
+} from '../../CaptionSeverity/stories/captionControls'
+
 import { Checkbox, type CheckboxProps } from '../Checkbox'
 
-const meta: Meta<CheckboxProps> = {
+type StoryArgs = Omit<CheckboxProps, 'caption'> & CaptionStoryArgs
+
+const meta: Meta<StoryArgs> = {
   title: 'Form/Checkbox',
   tags: ['version:2.0', 'design:pending'],
   component: Checkbox,
@@ -13,9 +22,8 @@ const meta: Meta<CheckboxProps> = {
     disabled: false,
     danger: false,
     label: 'Получать уведомления',
-    caption: 'Сообщать об изменении статуса заказа',
-    captionVariant: 'base',
-    captionShowIcon: false,
+    ...captionArgs,
+    'caption.text': 'Сообщать об изменении статуса заказа',
   },
   argTypes: {
     checked: { control: 'boolean' },
@@ -23,12 +31,7 @@ const meta: Meta<CheckboxProps> = {
     disabled: { control: 'boolean' },
     danger: { control: 'boolean' },
     label: { control: 'text' },
-    caption: { control: 'text' },
-    captionVariant: {
-      control: 'select',
-      options: ['base', 'info', 'success', 'warning', 'danger'],
-    },
-    captionShowIcon: { control: 'boolean' },
+    ...captionArgTypes,
     onCheckedChange: { action: 'onCheckedChange' },
     onPress: { action: 'onPress' },
   },
@@ -40,23 +43,23 @@ const meta: Meta<CheckboxProps> = {
         'disabled',
         'danger',
         'label',
-        'caption',
-        'captionVariant',
-        'captionShowIcon',
+        ...Object.keys(captionArgTypes),
       ],
     },
   },
-  render: ({ label, caption, ...args }) => {
-    const [, updateArgs] = useArgs<CheckboxProps>()
+  render: ({ label, ...args }) => {
+    const [, updateArgs] = useArgs<StoryArgs>()
+    const { props, caption, captionHint } = getCaptionStoryProps(args)
 
     return (
       <Checkbox
-        {...args}
+        {...props}
+        accessibilityHint={props.accessibilityHint ?? captionHint}
         accessibilityLabel={label ? undefined : 'Получать уведомления'}
-        caption={caption || undefined}
+        caption={caption}
         label={label || undefined}
         onCheckedChange={(checked) => {
-          args.onCheckedChange?.(checked)
+          props.onCheckedChange?.(checked)
           updateArgs({ checked, indeterminate: false })
         }}
       />
@@ -66,7 +69,7 @@ const meta: Meta<CheckboxProps> = {
 
 export default meta
 
-type Story = StoryObj<CheckboxProps>
+type Story = StoryObj<StoryArgs>
 
 const CheckboxStory: Story = {}
 

@@ -1,6 +1,7 @@
 import { fireEvent, render, userEvent } from '@testing-library/react-native'
 
 import { ToggleSwitch } from '..'
+import { CaptionSeverity } from '../../CaptionSeverity'
 
 describe('ToggleSwitch', () => {
   test.each([
@@ -125,6 +126,34 @@ describe('ToggleSwitch', () => {
     expect(screen.getByRole('switch')).toHaveTextContent(
       'УведомленияСообщать о доставке'
     )
+  })
+
+  test('показывает готовую подпись с иконкой при danger', () => {
+    const screen = render(
+      <ToggleSwitch
+        danger
+        caption={
+          <CaptionSeverity showIcon variant='warning'>
+            Проверьте настройку
+          </CaptionSeverity>
+        }
+        checked={false}
+        label='Уведомления'
+      />
+    )
+
+    const control = screen.getByRole('switch', { name: 'Уведомления' })
+
+    expect(control).toHaveTextContent(/Проверьте настройку/)
+    expect(control.props.accessibilityHint).toBeUndefined()
+    expect(
+      screen.queryByRole('text', { name: 'Проверьте настройку' })
+    ).toBeNull()
+    expect(
+      screen.getAllByTestId('CaptionSeverityIcon', {
+        includeHiddenElements: true,
+      })[0]
+    ).toBeOnTheScreen()
   })
 
   test('не показывает caption при отсутствии label', () => {
