@@ -219,7 +219,7 @@
     "root": {
       "borderRadius": 100,
       "padding": 8,
-      "fontSize": 12,
+      "fontSize": 10,
       "fontWeight": 400,
       "minWidth": 24,
       "height": 24
@@ -227,7 +227,7 @@
     "dot": { "size": 8 },
     "sm": { "fontSize": 12, "minWidth": 0, "height": 0 },
     "lg": { "fontSize": 12, "minWidth": 28, "height": 28 },
-    "xl": { "fontSize": 12, "minWidth": 32, "height": 32 }
+    "xl": { "fontSize": 14, "minWidth": 32, "height": 32 }
   },
   "breadcrumb": {
     "extend": {
