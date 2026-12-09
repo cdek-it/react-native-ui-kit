@@ -67,7 +67,7 @@ const styles = StyleSheet.create(({ semantic, fonts }) => ({
     includeFontPadding: false,
     verticalAlign: 'middle',
     fontFamily: fonts.fontFamily.base,
-    lineHeight: fonts.lineHeight[300],
+    lineHeight: fonts.lineHeight[200],
     letterSpacing: fonts.letterSpacing[200],
   },
   textWithIcon: { flexShrink: 1 },

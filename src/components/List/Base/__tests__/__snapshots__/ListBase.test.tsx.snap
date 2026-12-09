@@ -340,7 +340,7 @@ exports[`ListBase tests ListBase centered and full divider 1`] = `
                   "fontSize": 14,
                   "includeFontPadding": false,
                   "letterSpacing": -0.32,
-                  "lineHeight": 18,
+                  "lineHeight": 14,
                   "verticalAlign": "middle",
                 },
                 {
@@ -897,7 +897,7 @@ exports[`ListBase tests ListBase full disabled 1`] = `
                   "fontSize": 14,
                   "includeFontPadding": false,
                   "letterSpacing": -0.32,
-                  "lineHeight": 18,
+                  "lineHeight": 14,
                   "verticalAlign": "middle",
                 },
                 {
@@ -1461,7 +1461,7 @@ exports[`ListBase tests ListBase maximal config 1`] = `
                   "fontSize": 14,
                   "includeFontPadding": false,
                   "letterSpacing": -0.32,
-                  "lineHeight": 18,
+                  "lineHeight": 14,
                   "verticalAlign": "middle",
                 },
                 {
