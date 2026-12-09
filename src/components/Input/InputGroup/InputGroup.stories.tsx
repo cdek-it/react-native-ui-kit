@@ -13,9 +13,9 @@ import {
   type InputStoryMeta,
 } from '../../../../.storybook/inputLabelControls'
 import {
-  InputCaption,
-  type InputCaptionProps,
-} from '../InputCaption/InputCaption'
+  CaptionSeverity,
+  type CaptionSeverityProps,
+} from '../../CaptionSeverity'
 
 import { InputGroup, type InputGroupProps } from './InputGroup'
 import { InputGroupAddon } from './InputGroupAddon'
@@ -48,7 +48,7 @@ const rightAddons = {
 
 type StoryArgs = Omit<InputLabelStoryArgs<InputGroupProps>, 'rightAddon'> & {
   rightAddon: keyof typeof rightAddons
-  captionVariant: InputCaptionProps['variant']
+  captionVariant: CaptionSeverityProps['variant']
   captionShowIcon: boolean
 }
 
@@ -147,9 +147,12 @@ const meta = {
         {...labelProps}
         caption={
           props.caption ? (
-            <InputCaption showIcon={captionShowIcon} variant={captionVariant}>
+            <CaptionSeverity
+              showIcon={captionShowIcon}
+              variant={captionVariant}
+            >
               {props.caption}
-            </InputCaption>
+            </CaptionSeverity>
           ) : undefined
         }
         rightAddon={rightAddons[rightAddon]}

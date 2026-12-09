@@ -2,7 +2,7 @@ import { useMemo, type ReactNode } from 'react'
 import { Pressable, View } from 'react-native'
 
 import { useMakeTestId } from '../../../hooks/useMakeTestId'
-import { InputCaption } from '../InputCaption/InputCaption'
+import { CaptionSeverity } from '../../CaptionSeverity'
 import { InputGroupAddon } from '../InputGroup/InputGroupAddon'
 
 import { InputControl } from './InputControl'
@@ -38,7 +38,7 @@ const captionContent = (node: ReactNode) => {
   if (node === '') return null
 
   return typeof node === 'string' || typeof node === 'number' ? (
-    <InputCaption>{node}</InputCaption>
+    <CaptionSeverity>{node}</CaptionSeverity>
   ) : (
     node
   )
