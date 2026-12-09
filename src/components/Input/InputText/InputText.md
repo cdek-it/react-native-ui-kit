@@ -46,9 +46,9 @@ export function InputFields({ showInfo }: { showInfo: () => void }) {
 ## Props
 
 - `caption` — дополнительное сообщение (`ReactNode`). Для статуса и иконки можно
-  использовать [InputCaption](../InputCaption/InputCaption.md). Строка и число
-  оформляются автоматически, пустая строка не занимает место. Статус подписи
-  задаётся независимо от `state` поля.
+  использовать [CaptionSeverity](../../CaptionSeverity/CaptionSeverity.md).
+  Строка и число оформляются автоматически, пустая строка не занимает место.
+  Статус подписи задаётся независимо от `state` поля.
 - `state` — `default | danger`, по умолчанию `default`. Ошибка не запрещает
   ввод.
 - `disabled` — отключает ввод и встроенные действия. `readOnly` запрещает ввод и
@@ -78,7 +78,8 @@ export function InputFields({ showInfo }: { showInfo: () => void }) {
 кнопкой «Текст label. Подробнее» и сохраняется в имени поля. Название действия
 «Подробнее» меняется через `labelInfo.accessibilityLabel`.
 
-InputCaption озвучивается отдельно, `accessibilityHint` задаётся явно.
+Сообщение под полем озвучивается отдельно. Подсказку поля можно задать через
+`accessibilityHint`.
 
 Увеличенный системный шрифт может увеличивать высоту поля.
 

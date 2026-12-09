@@ -10,11 +10,12 @@ import { View, type ViewProps } from 'react-native'
 
 import { StyleSheet } from 'react-native-unistyles'
 
-import { useMakeTestId } from '../../../hooks/useMakeTestId'
-import { SvgUniversal, type SvgSource } from '../../../utils/SvgUniversal'
-import { Caption } from '../../Typography/Caption'
+import { useMakeTestId } from '../../hooks/useMakeTestId'
+import { SvgUniversal, type SvgSource } from '../../utils/SvgUniversal'
+import { Caption } from '../Typography/Caption'
 
-export interface InputCaptionProps extends ViewProps {
+export interface CaptionSeverityProps extends ViewProps {
+  /** Содержимое подписи */
   readonly children: ReactNode
   /**
    * Оформление подписи и стандартная иконка
@@ -28,6 +29,7 @@ export interface InputCaptionProps extends ViewProps {
   readonly showIcon?: boolean
   /** Переопределяет стандартную иконку выбранного variant */
   readonly Icon?: SvgSource
+  /** @default 'CaptionSeverity' */
   readonly testID?: string
 }
 
@@ -37,22 +39,22 @@ const icons = {
   success: IconCircleCheck,
   warning: IconAlertTriangle,
   danger: IconCircleX,
-} satisfies Record<NonNullable<InputCaptionProps['variant']>, SvgSource>
+} satisfies Record<NonNullable<CaptionSeverityProps['variant']>, SvgSource>
 
 /**
- * Подпись поля ввода
+ * Подпись с вариантом оформления и необязательной иконкой
  *
- * @link https://www.figma.com/design/Q1BWgZ7zoV5UzlBOnjW0cM/?node-id=25178-77704
+ * @see https://www.figma.com/design/Q1BWgZ7zoV5UzlBOnjW0cM/?node-id=25178-77704
  */
-export const InputCaption = ({
+export const CaptionSeverity = ({
   children,
   variant = 'base',
   showIcon = false,
   Icon,
-  testID = 'InputCaption',
+  testID = 'CaptionSeverity',
   style,
   ...props
-}: InputCaptionProps) => {
+}: CaptionSeverityProps) => {
   const { makeTestId } = useMakeTestId(testID)
 
   return (

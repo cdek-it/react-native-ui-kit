@@ -2,7 +2,8 @@ import { render, userEvent } from '@testing-library/react-native'
 import { createRef } from 'react'
 import type { View } from 'react-native'
 
-import { InputCaption, InputText, InputGroup, Password } from '../..'
+import { InputText, InputGroup, Password } from '../..'
+import { CaptionSeverity } from '../../../CaptionSeverity'
 
 const components = [
   { name: 'InputText', Component: InputText },
@@ -145,7 +146,7 @@ describe('Input: подпись', () => {
         <Component
           required
           accessibilityHint={accessibilityHint}
-          caption={<InputCaption>Введите рабочий email</InputCaption>}
+          caption={<CaptionSeverity>Введите рабочий email</CaptionSeverity>}
           label='Email'
           labelInfo={{ onPress: jest.fn() }}
         />

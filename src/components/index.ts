@@ -1,5 +1,6 @@
 export * from './Button'
 export * from './Typography'
+export * from './CaptionSeverity'
 export * from './Avatar'
 export * from './Badge'
 export * from './Checkbox'
