@@ -279,7 +279,7 @@ exports[`MenuItemTemplate tests MenuItemTemplate full disabled 1`] = `
                   "fontSize": 14,
                   "includeFontPadding": false,
                   "letterSpacing": -0.32,
-                  "lineHeight": 18,
+                  "lineHeight": 14,
                   "verticalAlign": "middle",
                 },
                 {
@@ -846,7 +846,7 @@ exports[`MenuItemTemplate tests MenuItemTemplate prefix,suffix = right 1`] = `
                   "fontSize": 14,
                   "includeFontPadding": false,
                   "letterSpacing": -0.32,
-                  "lineHeight": 18,
+                  "lineHeight": 14,
                   "verticalAlign": "middle",
                 },
                 {
