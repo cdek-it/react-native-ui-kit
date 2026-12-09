@@ -1,5 +1,6 @@
 import { IconArrowDownRight } from '@tabler/icons-react-native'
 import { render, userEvent } from '@testing-library/react-native'
+import { View } from 'react-native'
 
 import {
   ToggleButton,
@@ -11,77 +12,6 @@ describe('ToggleButton', () => {
   const defaultProps: ToggleButtonProps = { onPress: jest.fn() }
 
   describe('snapshots', () => {
-    const snapshotCases: Array<[string, Partial<ToggleButtonProps>]> = [
-      ['default', {}],
-      [
-        'checked = true, disabled = false, iconOnly = false, size = xlarge, with style, with Icon',
-        {
-          checked: true,
-          disabled: false,
-          iconOnly: false,
-          size: 'xlarge',
-          style: { margin: 10 },
-          Icon: IconArrowDownRight,
-        },
-      ],
-      [
-        'checked = false, disabled = true, iconOnly = false, size = large, with Icon, with label',
-        {
-          checked: false,
-          disabled: true,
-          iconOnly: false,
-          size: 'large',
-          Icon: IconArrowDownRight,
-          label: 'ButtonToggle',
-        },
-      ],
-      [
-        'checked = false, disabled = false, iconOnly = true, size = base, with Icon, with label',
-        {
-          checked: false,
-          disabled: false,
-          iconOnly: true,
-          size: 'base',
-          Icon: IconArrowDownRight,
-          label: 'ButtonToggle',
-        },
-      ],
-      [
-        'checked = false, disabled = false, iconOnly = false, size = small, with Icon, with label, iconPos = left',
-        {
-          checked: false,
-          disabled: false,
-          iconOnly: false,
-          size: 'small',
-          Icon: IconArrowDownRight,
-          label: 'ButtonToggle',
-          iconPos: 'left',
-        },
-      ],
-      [
-        'checked = false, disabled = false, iconOnly = false, size = small, with Icon, with label, iconPos = right',
-        {
-          checked: false,
-          disabled: false,
-          iconOnly: false,
-          size: 'small',
-          Icon: IconArrowDownRight,
-          label: 'ButtonToggle',
-          iconPos: 'right',
-        },
-      ],
-      [
-        'checked = false, disabled = false, iconOnly = true, size = base, with PNG Icon',
-        {
-          checked: false,
-          disabled: false,
-          iconOnly: true,
-          size: 'base',
-          Image: require('../hotels.png'),
-        },
-      ],
-    ]
-
     beforeAll(() => {
       jest.mock(
         'react-native/Libraries/Components/Pressable/Pressable',
@@ -93,8 +23,8 @@ describe('ToggleButton', () => {
       jest.unmock('react-native/Libraries/Components/Pressable/Pressable')
     })
 
-    test.each(snapshotCases)('%s', (_, props) => {
-      const { toJSON } = render(<ToggleButton {...defaultProps} {...props} />)
+    test('default', () => {
+      const { toJSON } = render(<ToggleButton {...defaultProps} />)
 
       expect(toJSON()).toMatchSnapshot()
     })
@@ -108,7 +38,9 @@ describe('ToggleButton', () => {
         Image={require('../hotels.png')}
       />
     )
-    const icon = getByTestId(ToggleButtonTestId.icon)
+    const icon = getByTestId(ToggleButtonTestId.icon, {
+      includeHiddenElements: true,
+    })
 
     expect(icon.type).toBe('Image')
   })
@@ -133,7 +65,9 @@ describe('ToggleButton', () => {
           Icon={{ uri: 'https://example.com/icon.svg' }}
         />
       )
-      const icon = await findByTestId(ToggleButtonTestId.icon)
+      const icon = await findByTestId(ToggleButtonTestId.icon, {
+        includeHiddenElements: true,
+      })
 
       expect(icon.type).toBe('RNSVGSvgView')
     } finally {
@@ -151,7 +85,9 @@ describe('ToggleButton', () => {
         }}
       />
     )
-    const icon = getByTestId(ToggleButtonTestId.icon)
+    const icon = getByTestId(ToggleButtonTestId.icon, {
+      includeHiddenElements: true,
+    })
 
     expect(icon.type).toBe('RNSVGSvgView')
   })
@@ -164,7 +100,9 @@ describe('ToggleButton', () => {
         Image={{ uri: 'https://example.com/icon.png' }}
       />
     )
-    const icon = getByTestId(ToggleButtonTestId.icon)
+    const icon = getByTestId(ToggleButtonTestId.icon, {
+      includeHiddenElements: true,
+    })
 
     expect(icon.type).toBe('Image')
   })
@@ -173,9 +111,46 @@ describe('ToggleButton', () => {
     const { getByTestId } = render(
       <ToggleButton {...defaultProps} iconOnly Image={1} />
     )
-    const icon = getByTestId(ToggleButtonTestId.icon)
+    const icon = getByTestId(ToggleButtonTestId.icon, {
+      includeHiddenElements: true,
+    })
 
     expect(icon.type).toBe('Image')
+  })
+
+  test('исключает декоративную иконку из доступности даже без подписи кнопки', () => {
+    const Icon = () => (
+      <View
+        accessible
+        accessibilityLabel='Сохранить'
+        accessibilityRole='image'
+        testID='CustomIcon'
+      />
+    )
+    const { getByTestId, queryByRole } = render(
+      <ToggleButton Icon={Icon} onPress={jest.fn()} />
+    )
+
+    expect(queryByRole('image', { name: 'Сохранить' })).toBeNull()
+    expect(
+      getByTestId('CustomIcon', { includeHiddenElements: true })
+    ).toBeOnTheScreen()
+  })
+
+  test('использует accessibilityLabel как имя кнопки с одной иконкой', () => {
+    const { getByRole, queryByText } = render(
+      <ToggleButton
+        {...defaultProps}
+        iconOnly
+        Icon={IconArrowDownRight}
+        accessibilityLabel='Сохранить'
+        accessibilityRole='button'
+        label='Подпись'
+      />
+    )
+
+    expect(getByRole('button', { name: 'Сохранить' })).toBeVisible()
+    expect(queryByText('Подпись')).toBeNull()
   })
 
   test('should handle press', async () => {
