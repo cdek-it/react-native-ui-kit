@@ -11,6 +11,7 @@ const meta: Meta<typeof ToggleButton> = {
   title: 'Form/ToggleButton',
   component: ToggleButton,
   args: {
+    accessibilityLabel: 'Переключить фильтр',
     checked: false,
     disabled: false,
     iconOnly: false,
