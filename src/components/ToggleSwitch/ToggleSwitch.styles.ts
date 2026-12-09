@@ -2,15 +2,15 @@ import { StyleSheet } from 'react-native-unistyles'
 
 export const styles = StyleSheet.create(
   ({ components: { toggleswitch }, semantic, fonts }) => ({
-    root: {
+    root: (hasLabel: boolean) => ({
       flexDirection: 'row',
-      alignItems: 'center',
+      alignItems: hasLabel ? 'flex-start' : 'center',
       alignSelf: 'flex-start',
       flexShrink: 1,
       gap: semantic.dimension.space[350],
       minHeight: 44,
       minWidth: 44,
-    },
+    }),
     track: (
       checked: boolean,
       active: boolean,
