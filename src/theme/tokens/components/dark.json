@@ -2261,7 +2261,7 @@
     },
     "colorScheme": {
       "root": { "invalidBorderColor": "#f47f77" },
-      "extend": { "background": "#e2e2e4" }
+      "extend": { "background": "#404348", "color": "#ffffff" }
     },
     "root": { "borderRadius": 12 }
   },

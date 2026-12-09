@@ -272,10 +272,7 @@ export const SelectButton = memo<SelectButtonProps>((props) => (
   <SelectButtonStrict {...normalizeSelectButtonProps(props)} />
 ))
 
-// Осознанный обход слоя components: цвет невыбранного пункта — семантическая
-// роль «приглушённый текст». Собственного токена у selectbutton нет, а то же
-// значение приходит в tabs.tab.color и menu.item.color.
-const styles = StyleSheet.create(({ components, semantic }) => ({
+const styles = StyleSheet.create(({ components }) => ({
   container: {
     flexDirection: 'row',
     padding: components.selectbutton.extend.paddingX,
@@ -287,11 +284,8 @@ const styles = StyleSheet.create(({ components, semantic }) => ({
     position: 'absolute',
     top: components.selectbutton.extend.paddingY,
     bottom: components.selectbutton.extend.paddingY,
-    left: components.selectbutton.extend.paddingX,
     borderRadius: components.selectbutton.extend.ext.borderRadius,
     backgroundColor: components.selectbutton.extend.checkedBackground,
     zIndex: -1,
   },
-  textColor: { color: semantic.colorScheme.color.fg.muted },
-  checkedTextColor: { color: components.selectbutton.extend.checkedColor },
 }))
