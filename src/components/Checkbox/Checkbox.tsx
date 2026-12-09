@@ -1,5 +1,5 @@
 import { IconCheck, IconMinus } from '@tabler/icons-react-native'
-import { memo, useState } from 'react'
+import { memo, useState, type ReactElement } from 'react'
 import { Pressable, type PressableProps, View } from 'react-native'
 
 import { SvgUniversal } from '../../utils'
@@ -39,18 +39,12 @@ export interface CheckboxProps extends Omit<
   onCheckedChange?: (checked: boolean) => void
   /** Текст справа от квадрата. По умолчанию задаёт доступное имя */
   label?: string
-  /** Дополнительная подпись. Отображается и без label */
-  caption?: string
   /**
-   * Оформление подписи
-   * @default 'base'
+   * Дополнительная подпись. Отображается и без label.
+   * Для подписи со статусом передайте {@link CaptionSeverity}.
+   * Строка становится подсказкой. Для элемента можно задать accessibilityHint.
    */
-  captionVariant?: CaptionSeverityProps['variant']
-  /**
-   * Показывает иконку выбранного варианта подписи
-   * @default false
-   */
-  captionShowIcon?: boolean
+  caption?: string | ReactElement<CaptionSeverityProps, typeof CaptionSeverity>
   /**
    * Расширяет область нажатия без изменения размера компонента.
    * Ограничена границами родителя
@@ -74,8 +68,6 @@ export const Checkbox = memo<CheckboxProps>(
     onCheckedChange,
     label,
     caption,
-    captionVariant,
-    captionShowIcon,
     style,
     testID = 'CheckboxButton_Pressable',
     hitSlop = 10,
@@ -99,6 +91,7 @@ export const Checkbox = memo<CheckboxProps>(
       accessibilityLabel ??
       (accessibilityLabelledBy === undefined ? label : undefined)
 
+    const captionText = typeof caption === 'string' ? caption : undefined
     const textContent = (label !== undefined || caption !== undefined) && (
       <View
         accessibilityElementsHidden
@@ -111,14 +104,10 @@ export const Checkbox = memo<CheckboxProps>(
             {label}
           </Body>
         )}
-        {caption !== undefined && (
-          <CaptionSeverity
-            accessible={false}
-            showIcon={captionShowIcon}
-            variant={captionVariant}
-          >
-            {caption}
-          </CaptionSeverity>
+        {captionText === undefined ? (
+          caption
+        ) : (
+          <CaptionSeverity accessible={false}>{captionText}</CaptionSeverity>
         )}
       </View>
     )
@@ -127,7 +116,7 @@ export const Checkbox = memo<CheckboxProps>(
       <Pressable
         {...rest}
         accessible
-        accessibilityHint={accessibilityHint ?? caption}
+        accessibilityHint={accessibilityHint ?? captionText}
         accessibilityLabel={resolvedAccessibilityLabel}
         accessibilityLabelledBy={accessibilityLabelledBy}
         accessibilityRole='checkbox'

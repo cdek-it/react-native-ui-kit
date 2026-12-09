@@ -1,4 +1,7 @@
+import type { ReactElement } from 'react'
 import type { PressableProps } from 'react-native'
+
+import type { CaptionSeverity, CaptionSeverityProps } from '../CaptionSeverity'
 
 export interface ToggleSwitchProps extends Omit<
   PressableProps,
@@ -27,8 +30,9 @@ export interface ToggleSwitchProps extends Omit<
    */
   label?: string
   /**
-   * Подпись под label. Без label не отображается
-   * Добавляется accessibilityHint по умолчанию
+   * Подпись под label. Отображается при заданном label.
+   * Для подписи со статусом передайте {@link CaptionSeverity}.
+   * Строка становится подсказкой. Для элемента можно задать accessibilityHint.
    */
-  caption?: string
+  caption?: string | ReactElement<CaptionSeverityProps, typeof CaptionSeverity>
 }

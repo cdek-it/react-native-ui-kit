@@ -1,9 +1,18 @@
 import { useArgs } from '@storybook/preview-api'
 import type { Meta, StoryObj } from '@storybook/react'
 
+import {
+  captionArgs,
+  captionArgTypes,
+  getCaptionStoryProps,
+  type CaptionStoryArgs,
+} from '../../CaptionSeverity/stories/captionControls'
+
 import { RadioButton, type RadioButtonProps } from '../RadioButton'
 
-const meta: Meta<RadioButtonProps> = {
+type StoryArgs = Omit<RadioButtonProps, 'caption'> & CaptionStoryArgs
+
+const meta: Meta<StoryArgs> = {
   title: 'Form/RadioButton',
   tags: ['version:2.0', 'design:pending'],
   component: RadioButton,
@@ -12,32 +21,41 @@ const meta: Meta<RadioButtonProps> = {
     disabled: false,
     danger: false,
     label: 'Курьером',
-    caption: 'Привезём заказ по указанному адресу',
+    ...captionArgs,
+    'caption.text': 'Привезём заказ по указанному адресу',
   },
   argTypes: {
     checked: { control: 'boolean' },
     disabled: { control: 'boolean' },
     danger: { control: 'boolean' },
     label: { control: 'text' },
-    caption: { control: 'text' },
+    ...captionArgTypes,
     onPress: { action: 'onPress' },
   },
   parameters: {
     controls: {
-      include: ['checked', 'disabled', 'danger', 'label', 'caption'],
+      include: [
+        'checked',
+        'disabled',
+        'danger',
+        'label',
+        ...Object.keys(captionArgTypes),
+      ],
     },
   },
-  render: ({ label, caption, ...args }) => {
-    const [, updateArgs] = useArgs<RadioButtonProps>()
+  render: ({ label, ...args }) => {
+    const [, updateArgs] = useArgs<StoryArgs>()
+    const { props, caption, captionHint } = getCaptionStoryProps(args)
 
     return (
       <RadioButton
-        {...args}
+        {...props}
+        accessibilityHint={props.accessibilityHint ?? captionHint}
         accessibilityLabel={label ? undefined : 'Курьером'}
-        caption={caption || undefined}
+        caption={caption}
         label={label || undefined}
         onPress={(event) => {
-          args.onPress?.(event)
+          props.onPress?.(event)
           updateArgs({ checked: true })
         }}
       />
@@ -47,7 +65,7 @@ const meta: Meta<RadioButtonProps> = {
 
 export default meta
 
-type Story = StoryObj<RadioButtonProps>
+type Story = StoryObj<StoryArgs>
 
 const RadioButtonStory: Story = { name: 'RadioButton' }
 

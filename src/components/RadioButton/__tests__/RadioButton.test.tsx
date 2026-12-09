@@ -1,8 +1,37 @@
 import { fireEvent, render, userEvent } from '@testing-library/react-native'
 
 import { RadioButton, type RadioButtonProps } from '..'
+import { CaptionSeverity } from '../../CaptionSeverity'
 
 describe('RadioButton', () => {
+  test('показывает готовую подпись с иконкой при danger', () => {
+    const screen = render(
+      <RadioButton
+        danger
+        caption={
+          <CaptionSeverity showIcon variant='warning'>
+            Проверьте настройку
+          </CaptionSeverity>
+        }
+        checked={false}
+        label='Уведомления'
+      />
+    )
+
+    const control = screen.getByRole('radio', { name: 'Уведомления' })
+
+    expect(control).toHaveTextContent(/Проверьте настройку/)
+    expect(control.props.accessibilityHint).toBeUndefined()
+    expect(
+      screen.queryByRole('text', { name: 'Проверьте настройку' })
+    ).toBeNull()
+    expect(
+      screen.getAllByTestId('CaptionSeverityIcon', {
+        includeHiddenElements: true,
+      })[0]
+    ).toBeOnTheScreen()
+  })
+
   test.each([false, true])(
     'вызывает onPress без самостоятельного изменения checked при checked=%s',
     async (checked) => {
