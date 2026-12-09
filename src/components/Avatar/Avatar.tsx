@@ -4,6 +4,7 @@ import {
   type ColorValue,
   Image,
   type ImageSourcePropType,
+  Platform,
   type StyleProp,
   Text,
   View,
@@ -291,8 +292,8 @@ const styles = StyleSheet.create(({ components, semantic, fonts }) => {
       justifyContent: 'center',
       alignItems: 'center',
       borderRadius: components.avatar.root.borderRadius,
-      borderWidth: semantic.dimension.borderWidth[100],
-      borderColor: components.avatar.extend.borderColor,
+      outlineWidth: semantic.dimension.borderWidth[100],
+      outlineColor: components.avatar.extend.borderColor,
       backgroundColor: components.avatar.root.background,
       overflow: 'hidden',
     },
@@ -319,6 +320,7 @@ const styles = StyleSheet.create(({ components, semantic, fonts }) => {
     backgroundFill: { backgroundColor: components.avatar.root.background },
     text: (size: AvatarSize | number) => {
       const normalizedSize = normalizeSize(size)
+      const isXLarge = normalizedSize === 'xlarge'
 
       let fontSize = components.avatar.root.fontSize
 
@@ -341,10 +343,14 @@ const styles = StyleSheet.create(({ components, semantic, fonts }) => {
         verticalAlign: 'middle',
         fontFamily: fonts.fontFamily.base,
         fontWeight: fonts.fontWeight.demibold,
-        lineHeight: fonts.lineHeight[normalizedSize === 'xlarge' ? 350 : 200],
+        lineHeight: fonts.lineHeight[isXLarge ? 350 : 200],
+        // На iOS отступ до глифа зависит от высоты строки и отличается от Figma.
+        transform: Platform.select({
+          ios: [{ translateY: isXLarge ? 0.5 : 2 }],
+        }),
       }
     },
-    badgeContainer: { position: 'absolute', top: -10, right: -9.5 },
+    badgeContainer: { position: 'absolute', top: -9.5, right: -10 },
     icon: { width: components.avatar.icon.size },
     iconXLarge: { width: components.avatar.xl.icon.size },
   }

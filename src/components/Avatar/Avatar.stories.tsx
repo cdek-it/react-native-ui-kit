@@ -33,7 +33,7 @@ const AvatarConsumer = ({
   const common = {
     size,
     shape,
-    badge: isBadgeVisible ? <Badge severity='danger'>3</Badge> : null,
+    badge: isBadgeVisible ? <Badge severity='danger'>1</Badge> : null,
     showBadge,
     accessibilityLabel,
   }
@@ -71,6 +71,7 @@ const meta: Omit<Meta<StoryArgs>, 'component'> &
     children: 'U',
     Icon: IconUser,
     showBadge: true,
+    isBadgeVisible: true,
     imageSource: 'local',
     accessibilityLabel: 'Открыть профиль',
   },
