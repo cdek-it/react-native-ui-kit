@@ -219,7 +219,7 @@ const styles = StyleSheet.create(
       height: progressspinner.extend.xlarge,
       width: progressspinner.extend.xlarge,
     },
-    geometry: { borderWidth: 4 },
+    geometry: { borderWidth: progressspinner.root.borderWidth },
     primary: { color: progressspinner.colorScheme.root.colorOne },
     white: { color: semantic.colorScheme.color.fg.on.fill.default },
   })
