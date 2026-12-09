@@ -334,13 +334,14 @@ const styles = StyleSheet.create(({ components, semantic, fonts }) => {
 
       return {
         fontSize,
+        textAlign: 'center',
         textTransform: 'uppercase',
         color: components.avatar.root.color,
         includeFontPadding: false,
         verticalAlign: 'middle',
         fontFamily: fonts.fontFamily.base,
         fontWeight: fonts.fontWeight.demibold,
-        lineHeight: fonts.lineHeight[300],
+        lineHeight: fonts.lineHeight[normalizedSize === 'xlarge' ? 350 : 200],
       }
     },
     badgeContainer: { position: 'absolute', top: -10, right: -9.5 },
