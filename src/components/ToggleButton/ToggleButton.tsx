@@ -1,4 +1,4 @@
-import { memo, useCallback, useMemo, useState } from 'react'
+import { memo, useCallback, useState } from 'react'
 import {
   type AccessibilityProps,
   Image,
@@ -52,7 +52,9 @@ export interface ToggleButtonProps
 }
 
 /**
- * Используется для выбора нескольких значений с помощью кнопки
+ * Используется для выбора нескольких значений с помощью кнопки.
+ * Иконка и изображение декоративны. Для кнопки без текста задайте
+ * `accessibilityLabel`, чтобы скринридер озвучивал её назначение.
  * @see https://www.figma.com/design/4TYeki0MDLhfPGJstbIicf/UI-kit-PrimeFace-(DS)?node-id=484-4821
  * @see https://www.figma.com/design/Q1BWgZ7zoV5UzlBOnjW0cM/UI-Kit--DS--v2.1?node-id=24035-60
  */
@@ -75,25 +77,30 @@ export const ToggleButton = memo<ToggleButtonProps>(
 
     toggleStyles.useVariants({ size, checked, pressed, disabled })
 
-    const iconOnly = useMemo(
-      () => iconOnlyProp || !label,
-      [iconOnlyProp, label]
-    )
+    const iconOnly = iconOnlyProp || !label
 
-    const icon = Icon ? (
-      <SvgUniversal
-        {...toggleStyles.icon}
-        source={Icon}
-        testID={ToggleButtonTestId.icon}
-      />
-    ) : imageSource ? (
-      <Image
-        resizeMode='contain'
-        source={imageSource}
-        style={toggleStyles.icon}
-        testID={ToggleButtonTestId.icon}
-      />
-    ) : null
+    const icon =
+      Icon || imageSource ? (
+        <View
+          accessibilityElementsHidden
+          importantForAccessibility='no-hide-descendants'
+        >
+          {Icon ? (
+            <SvgUniversal
+              {...toggleStyles.icon}
+              source={Icon}
+              testID={ToggleButtonTestId.icon}
+            />
+          ) : (
+            <Image
+              resizeMode='contain'
+              source={imageSource}
+              style={toggleStyles.icon}
+              testID={ToggleButtonTestId.icon}
+            />
+          )}
+        </View>
+      ) : null
 
     const onPressIn = useCallback(() => setPressed(true), [])
     const onPressOut = useCallback(() => setPressed(false), [])
