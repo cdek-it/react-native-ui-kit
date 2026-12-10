@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.4.1](https://github.com/cdek-it/react-native-ui-kit/compare/v1.4.0...v1.4.1) (2026-12-10)
+
+### 🐛 Исправления багов
+
+* **styles:** заменён absoluteFillObject на absoluteFill ([0cfdab1](https://github.com/cdek-it/react-native-ui-kit/commit/0cfdab14d8d6bd36c07043b619ef5f2c0c45f120))
+
 ## [1.4.0](https://github.com/cdek-it/react-native-ui-kit/compare/v1.3.1...v1.4.0) (2026-12-03)
 
 ### 🚀 Новый функционал
