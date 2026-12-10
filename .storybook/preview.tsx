@@ -20,7 +20,12 @@ const preview: Preview = {
         <>
           <StorybookToolbar title={title} />
           <TooltipProvider>
-            <View style={styles.container}>
+            <View
+              style={[
+                styles.container,
+                context.parameters.layout === 'fullscreen' && styles.fullWidth,
+              ]}
+            >
               <Story />
             </View>
           </TooltipProvider>
@@ -52,4 +57,5 @@ const styles = StyleSheet.create(({ semantic }, rt) => ({
         ? semantic.colorScheme.color.bg.surface.canvas.default
         : semantic.colorScheme.color.bg.surface.default.default,
   },
+  fullWidth: { padding: 0 },
 }))

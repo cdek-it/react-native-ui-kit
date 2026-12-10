@@ -10,6 +10,7 @@ import { Body } from '../../Typography'
 import { Button } from '../Button'
 import type { ButtonBaseVariant, ButtonProps } from '../types'
 
+import { ButtonOverview } from './ButtonOverview'
 import {
   badgeArgs,
   badgeArgTypes,
@@ -106,6 +107,11 @@ const meta: Meta<StoryArgs> = {
 export default meta
 
 type Story = StoryObj<StoryArgs>
+
+export const Overview: Story = {
+  parameters: { layout: 'fullscreen', controls: { include: ['theme'] } },
+  render: ({ onPress }: StoryArgs) => <ButtonOverview onPress={onPress} />,
+}
 
 const ButtonStory: Story = { args: {}, argTypes: {} }
 
