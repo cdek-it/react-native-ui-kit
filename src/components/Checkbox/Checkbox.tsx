@@ -114,7 +114,7 @@ const styles = StyleSheet.create(({ theme, border, sizing }) => ({
     width: theme.Form.Checkbox.checkboxWidth,
     height: theme.Form.Checkbox.checkboxHeight,
   },
-  background: { ...RNStyleSheet.absoluteFillObject },
+  background: { ...RNStyleSheet.absoluteFill },
   backgroundState: {
     borderRadius: border.Radius['rounded-lg'],
     borderWidth: border.Width.border,
