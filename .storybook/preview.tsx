@@ -57,5 +57,5 @@ const styles = StyleSheet.create(({ semantic }, rt) => ({
         ? semantic.colorScheme.color.bg.surface.canvas.default
         : semantic.colorScheme.color.bg.surface.default.default,
   },
-  fullWidth: { paddingHorizontal: 0 },
+  fullWidth: { padding: 0 },
 }))
