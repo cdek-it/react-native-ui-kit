@@ -2,19 +2,14 @@ import { useState } from 'react'
 import { View } from 'react-native'
 import { StyleSheet } from 'react-native-unistyles'
 
-import { Button } from '../../Button'
 import { Body } from '../../Typography'
 
 import { Checkbox, type CheckboxProps } from '../Checkbox'
 
-const notificationOptions = [
-  {
-    value: 'status',
-    label: 'О статусе заказа',
-    caption: 'Сообщать об изменениях в доставке',
-  },
-  { value: 'offers', label: 'О новых предложениях' },
-  { value: 'promotions', label: 'О специальных акциях', disabled: true },
+const orderStatuses = [
+  { value: 'accepted', label: 'Заказ принят' },
+  { value: 'in-transit', label: 'Заказ передан курьеру' },
+  { value: 'delivered', label: 'Заказ доставлен' },
 ]
 
 type ExampleProps = Pick<CheckboxProps, 'onCheckedChange' | 'onPress'>
@@ -23,19 +18,33 @@ export const CheckboxGroupExample = ({
   onCheckedChange,
   onPress,
 }: ExampleProps) => {
-  const [selectedValues, setSelectedValues] = useState<string[]>([])
+  const [selectedValues, setSelectedValues] = useState(['in-transit'])
+  const allSelected = selectedValues.length === orderStatuses.length
+  const partlySelected = selectedValues.length > 0 && !allSelected
 
   return (
     <View style={styles.root}>
-      <Body size='base' weight='bold'>
-        Уведомления
-      </Body>
+      <View style={styles.summary}>
+        <Checkbox
+          checked={allSelected}
+          indeterminate={partlySelected}
+          label='Выбрать всё'
+          onCheckedChange={(checked) => {
+            onCheckedChange?.(checked)
+            setSelectedValues(
+              checked ? orderStatuses.map(({ value }) => value) : []
+            )
+          }}
+          onPress={onPress}
+        />
+        <Body color='secondary' size='base'>
+          {selectedValues.length} из {orderStatuses.length}
+        </Body>
+      </View>
       <View style={styles.group}>
-        {notificationOptions.map(({ value, label, caption, disabled }) => (
+        {orderStatuses.map(({ value, label }) => (
           <Checkbox
-            caption={caption}
             checked={selectedValues.includes(value)}
-            disabled={disabled}
             key={value}
             label={label}
             onCheckedChange={(checked) => {
@@ -50,18 +59,27 @@ export const CheckboxGroupExample = ({
           />
         ))}
       </View>
-      <Button
-        disabled={selectedValues.length === 0}
-        label='Сбросить выбор'
-        size='small'
-        variant='secondary'
-        onPress={() => setSelectedValues([])}
-      />
     </View>
   )
 }
 
 const styles = StyleSheet.create(({ semantic }) => ({
-  root: { alignSelf: 'stretch', gap: semantic.dimension.space[200] },
-  group: { alignSelf: 'stretch', gap: semantic.dimension.space[200] },
+  root: {
+    gap: semantic.dimension.space[200],
+    padding: semantic.dimension.space[300],
+    borderWidth: semantic.dimension.borderWidth[100],
+    borderColor: semantic.colorScheme.color.border.neutral.default,
+    borderRadius: semantic.dimension.borderRadius[300],
+  },
+  summary: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: semantic.dimension.space[200],
+  },
+  group: {
+    gap: semantic.dimension.space[200],
+    paddingStart: semantic.dimension.space[300],
+  },
 }))
