@@ -1,15 +1,19 @@
 import { useArgs } from '@storybook/preview-api'
 import type { Meta, StoryObj } from '@storybook/react'
 
+import { overviewParameters } from '../../../../.storybook/overviewPreset'
+
 import {
   captionArgs,
   captionArgTypes,
   getCaptionStoryProps,
   type CaptionStoryArgs,
-} from '../CaptionSeverity/stories/captionControls'
+} from '../../CaptionSeverity/stories/captionControls'
 
-import { ToggleSwitch } from './ToggleSwitch'
-import type { ToggleSwitchProps } from './types'
+import { ToggleSwitch } from '../ToggleSwitch'
+import type { ToggleSwitchProps } from '../types'
+
+import { ToggleSwitchOverview } from './ToggleSwitchOverview'
 
 type StoryArgs = Omit<ToggleSwitchProps, 'caption'> & CaptionStoryArgs
 
@@ -69,6 +73,11 @@ const meta: Meta<StoryArgs> = {
 export default meta
 
 type Story = StoryObj<StoryArgs>
+
+export const Overview: Story = {
+  parameters: overviewParameters,
+  render: () => <ToggleSwitchOverview />,
+}
 
 const ToggleSwitchStory: Story = {}
 
