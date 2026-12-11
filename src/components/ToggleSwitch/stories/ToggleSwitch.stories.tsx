@@ -13,6 +13,7 @@ import {
 import { ToggleSwitch } from '../ToggleSwitch'
 import type { ToggleSwitchProps } from '../types'
 
+import { ToggleSwitchLoadingComparison } from './ToggleSwitchLoadingComparison'
 import { ToggleSwitchOverview } from './ToggleSwitchOverview'
 
 type StoryArgs = Omit<ToggleSwitchProps, 'caption'> & CaptionStoryArgs
@@ -77,6 +78,13 @@ type Story = StoryObj<StoryArgs>
 export const Overview: Story = {
   parameters: overviewParameters,
   render: () => <ToggleSwitchOverview />,
+}
+
+export const LoadingComparison: Story = {
+  name: 'Сравнение загрузки',
+  args: { checked: true },
+  parameters: { ...overviewParameters, controls: { include: ['checked'] } },
+  render: ({ checked }) => <ToggleSwitchLoadingComparison checked={checked} />,
 }
 
 const ToggleSwitchStory: Story = {}
