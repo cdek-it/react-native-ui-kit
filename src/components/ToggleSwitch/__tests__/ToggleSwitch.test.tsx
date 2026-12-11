@@ -65,6 +65,49 @@ describe('ToggleSwitch', () => {
     }
   )
 
+  test.each([
+    { checked: false, confirmed: true, result: 'включение' },
+    { checked: true, confirmed: false, result: 'выключение' },
+    { checked: false, confirmed: false, result: 'ошибка сохранения' },
+  ])(
+    'сохраняет прежнее значение до ответа и блокирует повторные нажатия ($result)',
+    async ({ checked, confirmed }) => {
+      const onCheckedChange = jest.fn()
+      const onPress = jest.fn()
+      const props = { checked, label: 'СМС о заказе', onCheckedChange, onPress }
+      const screen = render(<ToggleSwitch {...props} />)
+
+      await userEvent.press(screen.getByRole('switch', { checked }))
+      screen.rerender(<ToggleSwitch {...props} loading />)
+
+      const control = screen.getByRole('switch', { checked, busy: true })
+
+      expect(control).toBeDisabled()
+      expect(
+        screen.getByTestId('ToggleSwitchSpinner', {
+          includeHiddenElements: true,
+        })
+      ).toBeOnTheScreen()
+
+      await userEvent.press(control)
+
+      expect(onCheckedChange).toHaveBeenCalledExactlyOnceWith(!checked)
+      expect(onPress).toHaveBeenCalledOnce()
+
+      screen.rerender(<ToggleSwitch {...props} checked={confirmed} />)
+
+      expect(
+        screen.queryByTestId('ToggleSwitchSpinner', {
+          includeHiddenElements: true,
+        })
+      ).toBeNull()
+
+      expect(
+        screen.getByRole('switch', { checked: confirmed, busy: false })
+      ).toBeEnabled()
+    }
+  )
+
   test('вызывает onCheckedChange и нативные обработчики с исходными событиями при нажатии', () => {
     const onCheckedChange = jest.fn()
     const onPress = jest.fn()

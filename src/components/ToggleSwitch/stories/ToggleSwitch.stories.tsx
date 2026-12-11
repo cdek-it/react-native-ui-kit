@@ -23,6 +23,7 @@ const meta: Meta<StoryArgs> = {
   component: ToggleSwitch,
   args: {
     checked: false,
+    loading: false,
     disabled: false,
     danger: false,
     label: 'Уведомления',
@@ -31,6 +32,7 @@ const meta: Meta<StoryArgs> = {
   },
   argTypes: {
     checked: { control: 'boolean' },
+    loading: { control: 'boolean' },
     disabled: { control: 'boolean' },
     danger: { control: 'boolean' },
     label: { control: 'text' },
@@ -41,6 +43,7 @@ const meta: Meta<StoryArgs> = {
     controls: {
       include: [
         'checked',
+        'loading',
         'disabled',
         'danger',
         'label',

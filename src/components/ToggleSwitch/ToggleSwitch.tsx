@@ -8,6 +8,7 @@ import Animated, {
 import { useUnistyles } from 'react-native-unistyles'
 
 import { ControlCaption } from '../CaptionSeverity/CaptionSeverity'
+import { ProgressSpinnerBase } from '../ProgressSpinner/ProgressSpinner'
 import { Body } from '../Typography'
 
 import { styles } from './ToggleSwitch.styles'
@@ -23,6 +24,7 @@ export const ToggleSwitch = memo<ToggleSwitchProps>(
     checked,
     onCheckedChange,
     disabled = false,
+    loading = false,
     danger = false,
     label,
     caption,
@@ -43,6 +45,7 @@ export const ToggleSwitch = memo<ToggleSwitchProps>(
     const [hovered, setHovered] = useState(false)
     const { theme } = useUnistyles()
     const { root, handle } = theme.components.toggleswitch
+    const interactionDisabled = disabled || loading
     const position = useSharedValue(checked ? 1 : 0)
     const visibleCaption = label === undefined ? undefined : caption
     const captionText =
@@ -88,8 +91,13 @@ export const ToggleSwitch = memo<ToggleSwitchProps>(
         accessibilityHint={accessibilityHint ?? captionText}
         accessibilityLabel={accessibilityLabel ?? label}
         accessibilityRole='switch'
-        accessibilityState={{ ...accessibilityState, checked, disabled }}
-        disabled={disabled}
+        accessibilityState={{
+          ...accessibilityState,
+          checked,
+          disabled: interactionDisabled,
+        }}
+        aria-busy={loading || rest['aria-busy']}
+        disabled={interactionDisabled}
         style={(state) => [
           styles.root(label !== undefined),
           typeof style === 'function' ? style(state) : style,
@@ -117,31 +125,38 @@ export const ToggleSwitch = memo<ToggleSwitchProps>(
         onPressIn={onPressIn}
         onPressOut={onPressOut}
       >
-        {({ pressed }) => (
-          <>
-            <View
-              accessible={false}
-              importantForAccessibility='no-hide-descendants'
-              style={styles.track(
-                checked,
-                pressed || hovered,
-                disabled,
-                focused
-              )}
-            >
-              {!disabled && (danger || focused) ? (
-                <View pointerEvents='none' style={styles.ring(danger)} />
-              ) : null}
-              <Animated.View
-                style={[
-                  styles.handle(checked, pressed || hovered, disabled),
-                  handleAnimation,
-                ]}
-              />
-            </View>
-            {textContent}
-          </>
-        )}
+        {({ pressed }) => {
+          const active = !interactionDisabled && (pressed || hovered)
+          const handleStyle = styles.handle(checked, active, disabled)
+
+          return (
+            <>
+              <View
+                accessibilityElementsHidden
+                accessible={false}
+                importantForAccessibility='no-hide-descendants'
+                style={styles.track(checked, active, disabled, focused)}
+              >
+                {!disabled && (danger || focused) ? (
+                  <View pointerEvents='none' style={styles.ring(danger)} />
+                ) : null}
+                {loading ? (
+                  <View style={styles.spinnerSlot(checked)}>
+                    <ProgressSpinnerBase
+                      accessible={false}
+                      color={handleStyle.backgroundColor}
+                      sizeStyle={styles.spinner}
+                      strokeWidth={theme.semantic.dimension.borderWidth[200]}
+                      testID='ToggleSwitchSpinner'
+                    />
+                  </View>
+                ) : null}
+                <Animated.View style={[handleStyle, handleAnimation]} />
+              </View>
+              {textContent}
+            </>
+          )
+        }}
       </Pressable>
     )
   }

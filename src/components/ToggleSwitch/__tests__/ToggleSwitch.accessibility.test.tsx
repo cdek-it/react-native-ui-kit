@@ -47,6 +47,28 @@ describe('ToggleSwitch — доступность', () => {
     ).toBeDisabled()
   })
 
+  test('при загрузке сохраняет имя и подсказку, не озвучивает индикатор отдельно', () => {
+    const screen = render(
+      <ToggleSwitch
+        checked
+        loading
+        aria-busy={false}
+        caption='Только при задержке'
+        label='СМС о заказе'
+      />
+    )
+
+    expect(
+      screen.getByRole('switch', {
+        name: 'СМС о заказе',
+        checked: true,
+        busy: true,
+      })
+    ).toBeDisabled()
+    expect(screen.getByHintText('Только при задержке')).toBeOnTheScreen()
+    expect(screen.queryByRole('progressbar')).toBeNull()
+  })
+
   test('переопределяет доступное имя и подсказку при передаче accessibilityLabel и accessibilityHint', () => {
     const screen = render(
       <ToggleSwitch

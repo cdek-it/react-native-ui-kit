@@ -59,6 +59,18 @@ export const styles = StyleSheet.create(
             ? toggleswitch.colorScheme.handle.hoverBackground
             : toggleswitch.colorScheme.handle.background,
     }),
+    spinnerSlot: (checked: boolean) => ({
+      alignSelf: checked ? 'flex-start' : 'flex-end',
+      height: '100%',
+      width: toggleswitch.handle.size,
+      marginHorizontal: toggleswitch.root.gap - toggleswitch.root.borderWidth,
+      alignItems: 'center',
+      justifyContent: 'center',
+    }),
+    spinner: {
+      width: semantic.dimension.size[350],
+      height: semantic.dimension.size[350],
+    },
     ring: (danger: boolean) => ({
       position: 'absolute',
       inset:
