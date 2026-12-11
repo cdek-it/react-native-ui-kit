@@ -7,7 +7,7 @@ import Animated, {
 } from 'react-native-reanimated'
 import { useUnistyles } from 'react-native-unistyles'
 
-import { CaptionSeverity } from '../CaptionSeverity'
+import { ControlCaption } from '../CaptionSeverity/CaptionSeverity'
 import { Body } from '../Typography'
 
 import { styles } from './ToggleSwitch.styles'
@@ -76,7 +76,7 @@ export const ToggleSwitch = memo<ToggleSwitchProps>(
         {captionText === undefined ? (
           visibleCaption
         ) : (
-          <CaptionSeverity accessible={false}>{captionText}</CaptionSeverity>
+          <ControlCaption>{captionText}</ControlCaption>
         )}
       </View>
     )

@@ -32,8 +32,9 @@ export function Example() {
 - `disabled` — блокирует взаимодействие. По умолчанию `false`
 - `danger` — оформление ошибки. По умолчанию `false`
 - `label` — текст справа от круга
-- `caption` — дополнительная подпись. Отображается и без `label`. Для статуса и
-  иконки передайте [CaptionSeverity](../CaptionSeverity/CaptionSeverity.md).
+- `caption` — дополнительная подпись. Отображается и без `label`. Строка
+  отображается серым текстом со стандартной иконкой. Для своего оформления
+  передайте [CaptionSeverity](../CaptionSeverity/CaptionSeverity.md).
 
 Радиокнопка и label всегда выровнены по верхнему краю.
 
