@@ -109,7 +109,7 @@ describe('ToggleSwitch', () => {
     )
   })
 
-  test('показывает подпись при добавлении caption к label', () => {
+  test('показывает подпись со стандартной иконкой при добавлении строки в caption', () => {
     const screen = render(<ToggleSwitch checked={false} label='Уведомления' />)
     const control = screen.getByRole('switch', { name: 'Уведомления' })
 
@@ -126,6 +126,11 @@ describe('ToggleSwitch', () => {
     expect(screen.getByRole('switch')).toHaveTextContent(
       'УведомленияСообщать о доставке'
     )
+    expect(
+      screen.getAllByTestId('CaptionSeverityIcon', {
+        includeHiddenElements: true,
+      })[0]
+    ).toBeOnTheScreen()
   })
 
   test('показывает готовую подпись с иконкой при danger', () => {

@@ -41,12 +41,7 @@ const icons = {
   danger: IconCircleX,
 } satisfies Record<NonNullable<CaptionSeverityProps['variant']>, SvgSource>
 
-/**
- * Подпись с вариантом оформления и необязательной иконкой
- *
- * @see https://www.figma.com/design/Q1BWgZ7zoV5UzlBOnjW0cM/?node-id=25178-77704
- */
-export const CaptionSeverity = ({
+const CaptionSeverityContent = ({
   children,
   variant = 'base',
   showIcon = false,
@@ -54,7 +49,9 @@ export const CaptionSeverity = ({
   testID = 'CaptionSeverity',
   style,
   ...props
-}: CaptionSeverityProps) => {
+}: Omit<CaptionSeverityProps, 'variant'> & {
+  readonly variant?: CaptionSeverityProps['variant'] | 'muted'
+}) => {
   const { makeTestId } = useMakeTestId(testID)
 
   return (
@@ -68,7 +65,7 @@ export const CaptionSeverity = ({
       {showIcon ? (
         <SvgUniversal
           accessible={false}
-          source={Icon ?? icons[variant]}
+          source={Icon ?? icons[variant === 'muted' ? 'base' : variant]}
           testID={makeTestId('Icon')}
           uniProps={({ semantic }) => ({
             width: semantic.dimension.size[400],
@@ -76,7 +73,9 @@ export const CaptionSeverity = ({
             color:
               variant === 'base'
                 ? semantic.colorScheme.color.fg.default
-                : semantic.colorScheme.color.fg.status[variant].default,
+                : variant === 'muted'
+                  ? semantic.colorScheme.color.fg.muted
+                  : semantic.colorScheme.color.fg.status[variant].default,
           })}
         />
       ) : null}
@@ -87,14 +86,30 @@ export const CaptionSeverity = ({
   )
 }
 
+/**
+ * Подпись с вариантом оформления и необязательной иконкой
+ *
+ * @see https://www.figma.com/design/Q1BWgZ7zoV5UzlBOnjW0cM/?node-id=25178-77704
+ */
+export const CaptionSeverity = (props: CaptionSeverityProps) => (
+  <CaptionSeverityContent {...props} />
+)
+
+export const ControlCaption = ({ children }: { readonly children: string }) => (
+  <CaptionSeverityContent showIcon accessible={false} variant='muted'>
+    {children}
+  </CaptionSeverityContent>
+)
+
 const styles = StyleSheet.create(({ semantic }) => ({
   row: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     gap: semantic.dimension.space[50],
   },
   text: { flexShrink: 1 },
   base: { color: semantic.colorScheme.color.fg.default },
+  muted: { color: semantic.colorScheme.color.fg.muted },
   success: { color: semantic.colorScheme.color.fg.status.success.default },
   warning: { color: semantic.colorScheme.color.fg.status.warning.default },
   danger: { color: semantic.colorScheme.color.fg.status.danger.default },

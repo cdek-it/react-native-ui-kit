@@ -31,7 +31,8 @@ export interface ToggleSwitchProps extends Omit<
   label?: string
   /**
    * Подпись под label. Отображается при заданном label.
-   * Для подписи со статусом передайте {@link CaptionSeverity}.
+   * Строка отображается серым текстом со стандартной иконкой.
+   * Для своего оформления передайте {@link CaptionSeverity}.
    * Строка становится подсказкой. Для элемента можно задать accessibilityHint.
    */
   caption?: string | ReactElement<CaptionSeverityProps, typeof CaptionSeverity>

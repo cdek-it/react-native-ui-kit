@@ -30,9 +30,9 @@ export function Notifications() {
   после нажатия.
 - `label` — строка справа от переключателя. Без `label` отображается только
   переключатель.
-- `caption` — подпись под `label`. Отображается при заданном `label`. Для
-  статуса и иконки передайте
-  [CaptionSeverity](../CaptionSeverity/CaptionSeverity.md).
+- `caption` — подпись под `label`. Отображается при заданном `label`. Строка
+  отображается серым текстом со стандартной иконкой. Для своего оформления
+  передайте [CaptionSeverity](../CaptionSeverity/CaptionSeverity.md).
 - `disabled` — блокирует нажатия. По умолчанию `false`.
 - `danger` — выделяет переключатель как ошибочный. По умолчанию `false`.
 

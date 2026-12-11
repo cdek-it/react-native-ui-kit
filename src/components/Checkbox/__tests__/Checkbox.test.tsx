@@ -173,6 +173,11 @@ describe('Checkbox', () => {
     const screen = render(<Checkbox {...props} />)
 
     expect(screen.getByRole('checkbox')).toHaveTextContent(text)
+    expect(
+      screen.queryAllByTestId('CaptionSeverityIcon', {
+        includeHiddenElements: true,
+      }).length > 0
+    ).toBe('caption' in props)
   })
 
   test.each([

@@ -35,8 +35,9 @@ export function Notifications() {
 - `disabled` — блокирует взаимодействие. По умолчанию `false`
 - `danger` — оформление ошибки. По умолчанию `false`
 - `label` — текст справа от квадрата
-- `caption` — дополнительная подпись. Отображается и без `label`. Для статуса и
-  иконки передайте [CaptionSeverity](../CaptionSeverity/CaptionSeverity.md).
+- `caption` — дополнительная подпись. Отображается и без `label`. Строка
+  отображается серым текстом со стандартной иконкой. Для своего оформления
+  передайте [CaptionSeverity](../CaptionSeverity/CaptionSeverity.md).
 
 Чекбокс и label всегда выровнены по верхнему краю.
 
