@@ -152,6 +152,11 @@ describe('RadioButton', () => {
     const screen = render(<RadioButton {...props} />)
 
     expect(screen.getByRole('radio')).toHaveTextContent(text)
+    expect(
+      screen.queryAllByTestId('CaptionSeverityIcon', {
+        includeHiddenElements: true,
+      }).length > 0
+    ).toBe('caption' in props)
   })
 
   test('передаёт нативные props при их указании', () => {

@@ -5,14 +5,14 @@ import { CaptionSeverity, type CaptionSeverityProps } from '..'
 export interface CaptionStoryArgs {
   showCaption: boolean
   'caption.text': string
-  'caption.variant': NonNullable<CaptionSeverityProps['variant']>
+  'caption.variant': 'text' | NonNullable<CaptionSeverityProps['variant']>
   'caption.showIcon': boolean
 }
 
 export const captionArgs: CaptionStoryArgs = {
   showCaption: false,
   'caption.text': '',
-  'caption.variant': 'base',
+  'caption.variant': 'text',
   'caption.showIcon': false,
 }
 
@@ -21,10 +21,14 @@ export const captionArgTypes: ArgTypes<CaptionStoryArgs> = {
   'caption.text': { control: 'text', if: { arg: 'showCaption' } },
   'caption.variant': {
     control: 'select',
-    options: ['base', 'info', 'success', 'warning', 'danger'],
+    options: ['text', 'base', 'info', 'success', 'warning', 'danger'],
     if: { arg: 'showCaption' },
   },
-  'caption.showIcon': { control: 'boolean', if: { arg: 'showCaption' } },
+  'caption.showIcon': {
+    control: 'boolean',
+    if: { arg: 'showCaption' },
+    description: 'Управляет иконкой у готового CaptionSeverity.',
+  },
 }
 
 export const getCaptionStoryProps = <T extends CaptionStoryArgs>({
@@ -33,13 +37,22 @@ export const getCaptionStoryProps = <T extends CaptionStoryArgs>({
   'caption.variant': variant,
   'caption.showIcon': showIcon,
   ...props
-}: T) => ({
-  props,
-  caption:
-    showCaption && text ? (
+}: T) => {
+  if (!showCaption || !text) {
+    return { props, caption: undefined, captionHint: undefined }
+  }
+
+  if (variant === 'text') {
+    return { props, caption: text, captionHint: undefined }
+  }
+
+  return {
+    props,
+    caption: (
       <CaptionSeverity showIcon={showIcon} variant={variant}>
         {text}
       </CaptionSeverity>
-    ) : undefined,
-  captionHint: showCaption ? text || undefined : undefined,
-})
+    ),
+    captionHint: text,
+  }
+}
