@@ -5,6 +5,8 @@ import {
 } from '@tabler/icons-react-native'
 import { StyleSheet, View } from 'react-native'
 
+import { overviewParameters } from '../../../../.storybook/overviewPreset'
+
 import { Body } from '../../Typography'
 
 import { Button } from '../Button'
@@ -109,7 +111,7 @@ export default meta
 type Story = StoryObj<StoryArgs>
 
 export const Overview: Story = {
-  parameters: { layout: 'fullscreen', controls: { include: ['theme'] } },
+  parameters: overviewParameters,
   render: ({ onPress }: StoryArgs) => <ButtonOverview onPress={onPress} />,
 }
 

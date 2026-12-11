@@ -33,6 +33,56 @@ handlers, read [controls-and-render.md](references/controls-and-render.md).
 - Follow `AGENTS.md` for JSX and story extensions. Keep wrappers needed to
   demonstrate real usage, without unrelated interactions.
 
+## Overview Stories
+
+Use the Button and ToggleSwitch overviews as on-device references. Keep the
+story and its overview together under the component's `stories/` directory.
+
+### Design Coverage
+
+- Review the design page's description, usage guidance, variants, states, and
+  behavior blocks together with agreed designer feedback and the current
+  implementation. Inspect the exact nodes when needed with `ui-kit-figma`.
+- Before shortening, map each supported variant, relevant state, and behavior to
+  an example or a note in the story. Preserve the trigger, what the user sees,
+  the outcome, and the reason when it changes the design decision. Keep
+  implementation limits that affect the design, such as text wrapping or
+  supported gestures.
+- Give lifecycle and dependent states their own example or a note next to the
+  preview. For async settings, show the value during the wait, how duplicate
+  requests are prevented, and how the previous value and error explanation
+  appear together after rejection. For dependent settings, say what happens to
+  their values while the controls are unavailable. Identify behavior owned by
+  the screen in the scenario.
+- Recheck coverage against the design source after editing. A state gallery or
+  error-copy comparison covers its own topic. Check the interaction rules
+  separately. Record unconfirmed design or behavior in the existing designer
+  questions and use confirmed details in the story.
+
+### Layout And Examples
+
+- Export a named `Overview`. Reuse `overviewParameters` and `overviewStyles`
+  from `.storybook/overviewPreset.ts` for the fullscreen layout, theme control,
+  and scroll/column insets. Use a vertical `ScrollView` and keep any required
+  edge-to-edge preview outside the centered column.
+- Start with a short description of the component's purpose. During the current
+  overview series, focus on supported variants, states, and implementation
+  details that affect the design. Keep the standalone «Как использовать» section
+  and copywriting for a later pass.
+- Use `Title` with `level='h4'` for example headings and give headings
+  accessibility semantics.
+- Use real examples and public component props. Place brief gray notes about
+  behavior next to the relevant example. Link to the related component's story
+  when people need to try its variants or controls.
+- Use `OverviewComparison` from `.storybook/OverviewComparison.tsx` for paired
+  examples. Start with one short bold rule, add an explanation when it clarifies
+  the decision, then show the paired examples and their captions. Keep «Можно»
+  and «Не стоит» as defaults or use short captions that explain each example.
+  Use the stacked layout for examples that need the full column width.
+- Use `space[800]` between sections, `space[500]` between rules or examples,
+  `space[200]` between text and preview, and `space[100]` between a heading and
+  its description unless the example requires a different arrangement.
+
 ## Status And Cleanup
 
 - Remove obsolete duplicate stories and temporary QA matrices unless their
@@ -47,7 +97,6 @@ handlers, read [controls-and-render.md](references/controls-and-render.md).
   neighbouring stories, or absence of usages.
 - Do not duplicate component Markdown or public API JSDoc in story `notes`. Keep
   notes specific to operating the demo.
-- Add README or documentation links when requested, preserving existing format.
 
 ## Verification
 

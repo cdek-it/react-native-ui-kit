@@ -9,6 +9,8 @@ import { type ReactNode, useRef, useState } from 'react'
 import { ScrollView, View } from 'react-native'
 import { StyleSheet } from 'react-native-unistyles'
 
+import { overviewStyles } from '../../../../.storybook/overviewPreset'
+
 import { Badge } from '../../Badge'
 import { Tooltip } from '../../Tooltip'
 import { Body, Caption, Title } from '../../Typography'
@@ -147,15 +149,15 @@ const ButtonLabelExample = ({ onPress }: ButtonOverviewProps) => {
 }
 
 export const ButtonOverview = ({ onPress }: ButtonOverviewProps) => (
-  <ScrollView contentContainerStyle={styles.content}>
-    <View style={styles.column}>
+  <ScrollView contentContainerStyle={[overviewStyles.content, styles.content]}>
+    <View style={overviewStyles.column}>
       <Body paragraph>
         Button запускает действие. Кнопкой можно отправить форму, подтвердить
         операцию или открыть диалог.
       </Body>
     </View>
 
-    <View style={[styles.column, styles.section]}>
+    <View style={[overviewStyles.column, styles.section]}>
       <ButtonExample
         description='В одном блоке выделяйте одно действие. К primary или secondary подбирайте дополнение с меньшим акцентом.'
         title='Варианты и сочетания'
@@ -242,7 +244,7 @@ export const ButtonOverview = ({ onPress }: ButtonOverviewProps) => (
       <ButtonLabelExample onPress={onPress} />
     </View>
 
-    <View style={[styles.column, styles.section]}>
+    <View style={[overviewStyles.column, styles.section]}>
       <Title accessibilityRole='header' level='h2'>
         Как использовать
       </Title>
@@ -261,17 +263,7 @@ export const ButtonOverview = ({ onPress }: ButtonOverviewProps) => (
 )
 
 const styles = StyleSheet.create(({ semantic }) => ({
-  content: {
-    paddingTop: semantic.dimension.space[400],
-    paddingBottom: semantic.dimension.space[800],
-    gap: semantic.dimension.space[800],
-  },
-  column: {
-    alignSelf: 'center',
-    width: '100%',
-    maxWidth: 400,
-    paddingHorizontal: semantic.dimension.space[400],
-  },
+  content: { gap: semantic.dimension.space[800] },
   section: { gap: semantic.dimension.space[500] },
   example: { gap: semantic.dimension.space[200] },
   textBlock: { gap: semantic.dimension.space[100] },
