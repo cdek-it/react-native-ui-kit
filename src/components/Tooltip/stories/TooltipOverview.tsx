@@ -1,11 +1,16 @@
 import { ScrollView, View } from 'react-native'
 import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 
-import { Body, Caption } from '../../Typography'
+import { overviewStyles } from '../../../../.storybook/overviewPreset'
+
+import { Body, Caption, Title } from '../../Typography'
 import { TooltipBubble } from '../internal/TooltipBubble'
 import type { TooltipPosition } from '../types'
 
-const positions: TooltipPosition[] = ['top', 'bottom', 'left', 'right']
+const positionRows = [
+  ['top', 'bottom'],
+  ['left', 'right'],
+] satisfies readonly TooltipPosition[][]
 const sideLabels = {
   top: 'Сверху',
   bottom: 'Снизу',
@@ -37,56 +42,71 @@ export const TooltipOverview = ({ text }: { readonly text: string }) => {
 
   return (
     <ScrollView
-      contentContainerStyle={styles.overviewContent}
+      contentContainerStyle={[overviewStyles.content, styles.content]}
       style={styles.root}
     >
-      <View style={styles.section}>
-        <Caption color='secondary'>
-          Только текст — без кнопок, ссылок и изображений.
-        </Caption>
-        <Caption color='secondary'>
-          Размер стрелки, отступы и скругление заданы компонентом.
-        </Caption>
-        <Caption color='secondary'>
-          Ошибки и обязательные инструкции показывайте сразу на экране.
-        </Caption>
+      <View style={[overviewStyles.column, styles.section]}>
+        <Body paragraph>
+          Tooltip показывает короткое текстовое пояснение к элементу интерфейса.
+        </Body>
+        <Body paragraph size='base' style={styles.note}>
+          Внутри подсказки размещайте только текст. Ошибки и обязательные
+          инструкции показывайте сразу на экране.
+        </Body>
       </View>
 
-      <View style={styles.section}>
-        <Body weight='bold'>Расположение</Body>
+      <View style={[overviewStyles.column, styles.section]}>
+        <Title accessibilityRole='header' level='h4'>
+          Расположение
+        </Title>
         <View style={styles.gallery}>
-          {positions.map((position) => (
-            <View key={position} style={styles.example}>
-              <Caption color='secondary'>{sideLabels[position]}</Caption>
-              <TooltipBubble
-                maxHeight={theme.semantic.dimension.size[1600]}
-                maxWidth={theme.components.tooltip.root.maxWidth}
-                position={position}
-                text={text}
-              />
+          {positionRows.map((row) => (
+            <View key={row[0]} style={styles.galleryRow}>
+              {row.map((position) => (
+                <View key={position} style={styles.example}>
+                  <Body size='base'>{sideLabels[position]}</Body>
+                  <TooltipBubble
+                    maxHeight={theme.semantic.dimension.size[1600]}
+                    maxWidth={theme.components.tooltip.root.maxWidth}
+                    position={position}
+                    text={text}
+                  />
+                </View>
+              ))}
             </View>
           ))}
         </View>
+        <Body paragraph size='base' style={styles.note}>
+          Размер стрелки, отступы и скругление задаёт компонент.
+        </Body>
       </View>
 
-      <View style={styles.section}>
-        <Body weight='bold'>Перенос у границы</Body>
-        <Caption color='secondary'>
-          Нет места снизу — подсказка показана сверху.
-        </Caption>
+      <View style={[overviewStyles.column, styles.section]}>
+        <View style={styles.sectionHeader}>
+          <Title accessibilityRole='header' level='h4'>
+            Перенос у границы
+          </Title>
+          <Body paragraph size='base'>
+            При нехватке места подсказка сначала пробует противоположную
+            сторону. В примере она показана сверху.
+          </Body>
+        </View>
         <TooltipEdgeExample text={text} />
       </View>
 
-      <View style={styles.section}>
-        <Body weight='bold'>Длинный текст</Body>
+      <View style={[overviewStyles.column, styles.section]}>
+        <Title accessibilityRole='header' level='h4'>
+          Длинный текст
+        </Title>
         <TooltipBubble
           maxWidth={theme.components.tooltip.root.maxWidth}
           position='top'
           text='По этому номеру можно отслеживать отправление в приложении или на сайте'
         />
-        <Caption color='secondary'>
-          Ширина и высота блока зависят от текста.
-        </Caption>
+        <Body paragraph size='base' style={styles.note}>
+          При ограниченной ширине текст переносится. Когда высоты не хватает,
+          содержимое можно прокрутить внутри подсказки.
+        </Body>
       </View>
     </ScrollView>
   )
@@ -94,8 +114,10 @@ export const TooltipOverview = ({ text }: { readonly text: string }) => {
 
 const styles = StyleSheet.create(({ semantic }, rt) => ({
   root: { flex: 1 },
-  overviewContent: { gap: semantic.dimension.space[600] },
+  content: { gap: semantic.dimension.space[800] },
   section: { gap: semantic.dimension.space[200] },
+  sectionHeader: { gap: semantic.dimension.space[100] },
+  note: { color: semantic.colorScheme.color.fg.subtle },
   edgePreview: {
     minHeight: semantic.dimension.size[1500],
     alignItems: 'center',
@@ -116,10 +138,12 @@ const styles = StyleSheet.create(({ semantic }, rt) => ({
         ? semantic.colorScheme.color.bg.surface.default.default
         : semantic.colorScheme.color.bg.surface.canvas.default,
   },
-  gallery: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: semantic.dimension.space[500],
+  gallery: { gap: semantic.dimension.space[500] },
+  galleryRow: { flexDirection: 'row', gap: semantic.dimension.space[500] },
+  example: {
+    flex: 1,
+    minWidth: 0,
+    alignItems: 'flex-start',
+    gap: semantic.dimension.space[200],
   },
-  example: { gap: semantic.dimension.space[200], maxWidth: '100%' },
 }))
