@@ -1,13 +1,12 @@
-import { type ReactNode, useState } from 'react'
+import { type ReactNode, useEffect, useState } from 'react'
 import { ScrollView, View } from 'react-native'
 import { StyleSheet } from 'react-native-unistyles'
-import { SET_CURRENT_STORY } from 'storybook/internal/core-events'
-import { addons } from 'storybook/preview-api'
 
 import {
   OverviewComparison,
   type OverviewComparisonRow,
 } from '../../../../.storybook/OverviewComparison'
+import { StoryLink } from '../../../../.storybook/StoryLink'
 import { overviewStyles } from '../../../../.storybook/overviewPreset'
 
 import { CaptionSeverity } from '../../CaptionSeverity'
@@ -16,15 +15,7 @@ import { Body, Title } from '../../Typography'
 import { ToggleSwitch } from '../ToggleSwitch'
 import type { ToggleSwitchProps } from '../types'
 
-import { ToggleSwitchUsage } from './ToggleSwitchUsage'
-
-const openCaptionSeverity = () => {
-  addons
-    .getChannel()
-    .emit(SET_CURRENT_STORY, {
-      storyId: 'typography-captionseverity--caption-severity',
-    })
-}
+const reminderCaption = 'За час до доставки'
 
 const FailedSetting = ({ message }: { readonly message: string }) => (
   <ToggleSwitch
@@ -62,8 +53,8 @@ const OverviewSection = ({
   readonly description?: string
   readonly children: ReactNode
 }) => (
-  <View style={styles.section}>
-    <View style={styles.sectionHeader}>
+  <View style={overviewStyles.section}>
+    <View style={overviewStyles.sectionHeader}>
       <Title accessibilityRole='header' level='h4'>
         {title}
       </Title>
@@ -87,6 +78,37 @@ const SettingExample = ({
 
   return (
     <ToggleSwitch {...props} checked={checked} onCheckedChange={setChecked} />
+  )
+}
+
+const SavingSetting = ({
+  label,
+  isInitiallyEnabled = false,
+}: {
+  readonly label: string
+  readonly isInitiallyEnabled?: boolean
+}) => {
+  const [checked, setChecked] = useState(isInitiallyEnabled)
+  const [pending, setPending] = useState<boolean>()
+
+  useEffect(() => {
+    if (pending === undefined) return
+
+    const timer = setTimeout(() => {
+      setChecked(pending)
+      setPending(undefined)
+    }, 2000)
+
+    return () => clearTimeout(timer)
+  }, [pending])
+
+  return (
+    <ToggleSwitch
+      checked={checked}
+      label={label}
+      loading={pending !== undefined}
+      onCheckedChange={setPending}
+    />
   )
 }
 
@@ -122,19 +144,17 @@ const NotificationSettingsExample = () => {
 
 export const ToggleSwitchOverview = () => (
   <ScrollView contentContainerStyle={overviewStyles.content}>
-    <View style={[overviewStyles.column, styles.column]}>
+    <View style={[overviewStyles.column, overviewStyles.sections]}>
       <Body paragraph>
-        Переключатель включает или выключает одну настройку, например
-        уведомления о доставке. Изменение применяется без кнопки «Сохранить».
+        Переключатель меняет одну настройку без кнопки «Сохранить».
       </Body>
 
       <OverviewSection
-        description='По умолчанию пояснение серое, со значком «!» в кружке. Статус и
-            иконку можно настроить.'
+        description='Пояснение доступно только с подписью. По умолчанию оно серое, с иконкой. Статус и иконку можно изменить.'
         title='Подпись и пояснение'
       >
         <View>
-          <SettingExample label='Сообщать о новых предложениях (без caption)' />
+          <SettingExample label='Сообщать о новых предложениях' />
           <SettingExample
             isInitiallyEnabled
             caption='Только при изменении статуса доставки'
@@ -144,81 +164,67 @@ export const ToggleSwitchOverview = () => (
           <SettingExample
             isInitiallyEnabled
             caption={
-              // eslint-disable-next-line react-native/no-raw-text
-              <CaptionSeverity variant='danger'>
-                Недоступно при выключенных уведомлениях
+              <CaptionSeverity showIcon variant='info'>
+                {reminderCaption}
               </CaptionSeverity>
             }
-            label='Присылать уведомления о заказах'
+            label='Напоминать о приезде курьера'
           />
         </View>
-        <View style={styles.sectionHeader}>
-          <Body
-            accessibilityRole='link'
-            size='base'
-            style={styles.link}
-            onPress={openCaptionSeverity}
-          >
-            Открыть компонент подписи CaptionSeverity →
-          </Body>
-        </View>
-        <Body size='base' style={styles.note}>
+        <StoryLink
+          isStandalone
+          label='Варианты CaptionSeverity'
+          to='CaptionSeverity'
+        />
+        <Body paragraph size='base' style={overviewStyles.note}>
           Нажатие в любом месте строки меняет значение. Перетаскивание бегунка
-          не поддерживается. Пояснение отображается только вместе с подписью.
+          не поддерживается.
         </Body>
       </OverviewSection>
 
       <OverviewSection
-        description='При выключении группы вложенные настройки сохраняют свои значения.'
+        description='Когда уведомления выключены, настройки каналов недоступны, но их значения сохраняются.'
         title='Группа переключателей'
       >
         <NotificationSettingsExample />
-        <Body paragraph size='base' style={styles.note}>
-          Готовой группы в UI Kit нет. Соберите её из отдельных ToggleSwitch.
+        <Body paragraph size='base' style={overviewStyles.note}>
+          В UI Kit нет готовой группы. Соберите её из отдельных ToggleSwitch.
         </Body>
       </OverviewSection>
 
       <OverviewSection title='Асинхронное сохранение'>
-        <View style={styles.phases}>
-          <View style={styles.phase}>
+        <View style={overviewStyles.examples}>
+          <View style={overviewStyles.section}>
             <Body accessibilityRole='header' size='base' weight='bold'>
               Ожидание ответа сервера
             </Body>
-            <Body paragraph size='base' style={styles.note}>
-              Сразу покажите новое значение и заблокируйте переключатель до
-              ответа сервера. Это предотвратит повторные запросы.
+            <View>
+              <SavingSetting label='СМС о заказе' />
+              <SavingSetting isInitiallyEnabled label='Письма о заказе' />
+            </View>
+            <Body paragraph size='base' style={overviewStyles.note}>
+              Нажмите на переключатель. Пока идёт загрузка, повторные нажатия
+              заблокированы. Бегунок сдвинется только после успешного ответа
+              сервера.
             </Body>
-            <ToggleSwitch
-              checked
-              disabled
-              accessibilityState={{ busy: true }}
-              label='СМС о заказе'
-            />
           </View>
-          <View style={styles.phase}>
+          <View style={overviewStyles.section}>
             <Body accessibilityRole='header' size='base' weight='bold'>
-              Откат после ошибки
+              Ошибка сохранения
             </Body>
-            <Body paragraph size='base' style={styles.note}>
-              Верните прежнее значение и сразу покажите сообщение об ошибке,
-              чтобы откат не выглядел как несработавшее нажатие.
+            <Body paragraph size='base' style={overviewStyles.note}>
+              Оставьте прежнее значение и объясните причину ошибки. Иначе
+              покажется, что нажатие не сработало.
             </Body>
             <OverviewComparison rows={errorExamples} />
           </View>
         </View>
       </OverviewSection>
-
-      <ToggleSwitchUsage />
     </View>
   </ScrollView>
 )
 
 const styles = StyleSheet.create(({ semantic }) => ({
-  column: { gap: semantic.dimension.space[600] },
-  section: { gap: semantic.dimension.space[200] },
-  sectionHeader: { gap: semantic.dimension.space[100] },
-  note: { color: semantic.colorScheme.color.fg.subtle },
-  link: { textDecorationLine: 'underline' },
   settings: {
     paddingHorizontal: semantic.dimension.space[300],
     paddingTop: semantic.dimension.space[300],
@@ -228,6 +234,4 @@ const styles = StyleSheet.create(({ semantic }) => ({
     borderRadius: semantic.dimension.borderRadius[300],
   },
   channels: { paddingStart: semantic.dimension.space[700] },
-  phases: { gap: semantic.dimension.space[400] },
-  phase: { gap: semantic.dimension.space[150] },
 }))

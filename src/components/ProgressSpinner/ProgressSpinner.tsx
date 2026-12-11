@@ -1,4 +1,4 @@
-import { memo, useEffect, useMemo, useState } from 'react'
+import { memo, useEffect, useState } from 'react'
 import {
   AccessibilityInfo,
   type AccessibilityProps,
@@ -52,9 +52,34 @@ export interface ProgressSpinnerProps
  * @see https://www.figma.com/design/Q1BWgZ7zoV5UzlBOnjW0cM/UI-Kit--DS--v2.1?node-id=24043-15392
  */
 export const ProgressSpinner = memo<ProgressSpinnerProps>(
+  ({ size = 'base', fill = 'primary', ...props }) => {
+    const canonicalSize: ProgressSpinnerSize =
+      size in legacySizes
+        ? legacySizes[size as DeprecatedProgressSpinnerSize]
+        : (size as ProgressSpinnerSize)
+
+    return (
+      <ProgressSpinnerBase
+        {...props}
+        color={styles[fill].color}
+        sizeStyle={styles[canonicalSize]}
+        strokeWidth={styles.geometry.borderWidth}
+      />
+    )
+  }
+)
+
+type ProgressSpinnerBaseProps = Omit<ProgressSpinnerProps, 'size' | 'fill'> & {
+  color: string
+  sizeStyle: { width: number; height: number }
+  strokeWidth: number
+}
+
+export const ProgressSpinnerBase = memo<ProgressSpinnerBaseProps>(
   ({
-    size = 'base',
-    fill = 'primary',
+    color,
+    sizeStyle,
+    strokeWidth,
     testID = TestId.ProgressSpinner,
     accessible = true,
     accessibilityRole = 'progressbar',
@@ -64,24 +89,6 @@ export const ProgressSpinner = memo<ProgressSpinnerProps>(
     const [reduceMotion, setReduceMotion] = useState(false)
     const circleAnimation = useSharedValue(0)
     const containerAnimation = useSharedValue(0)
-
-    const canonicalSize: ProgressSpinnerSize =
-      size in legacySizes
-        ? legacySizes[size as DeprecatedProgressSpinnerSize]
-        : (size as ProgressSpinnerSize)
-
-    const sizeStyle = styles[canonicalSize]
-    const strokeWidth = styles.geometry.borderWidth
-
-    const color = useMemo(() => {
-      switch (fill) {
-        case 'primary':
-          return styles.primary.color
-
-        case 'white':
-          return styles.white.color
-      }
-    }, [fill])
 
     const center = sizeStyle.width / 2
     const radius = (sizeStyle.width - strokeWidth) / 2
