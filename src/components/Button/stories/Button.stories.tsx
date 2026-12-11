@@ -111,6 +111,7 @@ export default meta
 type Story = StoryObj<StoryArgs>
 
 export const Overview: Story = {
+  tags: ['design:pending'],
   parameters: overviewParameters,
   render: ({ onPress }: StoryArgs) => <ButtonOverview onPress={onPress} />,
 }
