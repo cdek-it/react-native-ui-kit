@@ -24,65 +24,55 @@ export const CheckboxCardGroupExample = ({
   const [selectedValues, setSelectedValues] = useState<string[]>([])
 
   return (
-    <View style={styles.root}>
-      <Body size='base' weight='bold'>
-        Составные карточки
-      </Body>
-      <Caption color='secondary'>
-        Составные карточки не предусмотрены DS. Это исключительный сценарий;
-        возможность сохранена на случай необходимости.
-      </Caption>
-      <View style={styles.group}>
-        {serviceOptions.map(({ value, label, caption }) => (
-          <Pressable
-            accessible
-            accessibilityLabel={`${label}, ${caption}`}
-            accessibilityRole='checkbox'
-            accessibilityState={{ checked: selectedValues.includes(value) }}
-            key={value}
-            style={styles.card}
-            onPress={(event) => {
-              const checked = !selectedValues.includes(value)
-              onCheckedChange?.(checked)
-              setSelectedValues((values) =>
-                checked
-                  ? [...values, value]
-                  : values.filter((selected) => selected !== value)
-              )
-              onPress?.(event)
-            }}
+    <View style={styles.group}>
+      {serviceOptions.map(({ value, label, caption }) => (
+        <Pressable
+          accessible
+          accessibilityLabel={`${label}, ${caption}`}
+          accessibilityRole='checkbox'
+          accessibilityState={{ checked: selectedValues.includes(value) }}
+          key={value}
+          style={styles.card}
+          onPress={(event) => {
+            const checked = !selectedValues.includes(value)
+            onCheckedChange?.(checked)
+            setSelectedValues((values) =>
+              checked
+                ? [...values, value]
+                : values.filter((selected) => selected !== value)
+            )
+            onPress?.(event)
+          }}
+        >
+          <View
+            accessibilityElementsHidden
+            accessible={false}
+            importantForAccessibility='no-hide-descendants'
+            style={styles.cardText}
           >
-            <View
-              accessibilityElementsHidden
-              accessible={false}
-              importantForAccessibility='no-hide-descendants'
-              style={styles.cardText}
-            >
-              <Body size='base' weight='bold'>
-                {label}
-              </Body>
-              <Caption>{caption}</Caption>
-            </View>
-            <View
-              accessibilityElementsHidden
-              accessible={false}
-              importantForAccessibility='no-hide-descendants'
-              pointerEvents='none'
-            >
-              <Checkbox
-                checked={selectedValues.includes(value)}
-                focusable={false}
-              />
-            </View>
-          </Pressable>
-        ))}
-      </View>
+            <Body size='base' weight='bold'>
+              {label}
+            </Body>
+            <Caption>{caption}</Caption>
+          </View>
+          <View
+            accessibilityElementsHidden
+            accessible={false}
+            importantForAccessibility='no-hide-descendants'
+            pointerEvents='none'
+          >
+            <Checkbox
+              checked={selectedValues.includes(value)}
+              focusable={false}
+            />
+          </View>
+        </Pressable>
+      ))}
     </View>
   )
 }
 
 const styles = StyleSheet.create(({ semantic }) => ({
-  root: { alignSelf: 'stretch', gap: semantic.dimension.space[200] },
   group: { gap: semantic.dimension.space[200] },
   card: {
     alignSelf: 'stretch',
@@ -94,5 +84,5 @@ const styles = StyleSheet.create(({ semantic }) => ({
     borderRadius: semantic.dimension.borderRadius[200],
     borderColor: semantic.colorScheme.color.border.neutral.strong,
   },
-  cardText: { flex: 1 },
+  cardText: { flex: 1, gap: semantic.dimension.space[100] },
 }))
