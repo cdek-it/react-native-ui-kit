@@ -10,13 +10,16 @@ import { Fragment, useRef, useState } from 'react'
 import { ScrollView, View } from 'react-native'
 import { StyleSheet } from 'react-native-unistyles'
 
-import { Button } from '../Button'
-import { Caption } from '../Typography'
+import { overviewParameters } from '../../../../.storybook/overviewPreset'
 
-import { Tooltip as TooltipComponent } from './Tooltip'
-import { TooltipProvider } from './TooltipProvider'
-import { TooltipOverview } from './stories/TooltipOverview'
-import type { TooltipPosition, TooltipProps } from './types'
+import { Button } from '../../Button'
+import { Caption } from '../../Typography'
+
+import { Tooltip as TooltipComponent } from '../Tooltip'
+import { TooltipProvider } from '../TooltipProvider'
+import type { TooltipPosition, TooltipProps } from '../types'
+
+import { TooltipOverview } from './TooltipOverview'
 
 type StoryArgs = Omit<TooltipProps, 'anchorRef' | 'isVisible' | 'position'>
 
@@ -167,6 +170,7 @@ const meta: Meta<StoryArgs> = {
 export default meta
 
 export const Overview: StoryObj<StoryArgs> = {
+  parameters: overviewParameters,
   render: () => <TooltipOverview text={sampleText} />,
 }
 
