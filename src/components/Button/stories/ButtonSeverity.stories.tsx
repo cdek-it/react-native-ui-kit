@@ -5,6 +5,8 @@ import {
 } from '@tabler/icons-react-native'
 import { StyleSheet, View } from 'react-native'
 
+import { overviewParameters } from '../../../../.storybook/overviewPreset'
+
 import { Body } from '../../Typography'
 
 import { ButtonSeverity } from '../ButtonSeverity'
@@ -14,6 +16,7 @@ import type {
   ButtonSeverityVariant,
 } from '../types'
 
+import { ButtonSeverityOverview } from './ButtonSeverityOverview'
 import {
   badgeArgs,
   badgeArgTypes,
@@ -112,6 +115,12 @@ const meta: Meta<StoryArgs> = {
 export default meta
 
 type Story = StoryObj<StoryArgs>
+
+export const Overview: Story = {
+  tags: ['design:pending'],
+  parameters: overviewParameters,
+  render: () => <ButtonSeverityOverview />,
+}
 
 const ButtonStory: Story = { args: {}, argTypes: {} }
 
