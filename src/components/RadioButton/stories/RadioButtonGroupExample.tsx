@@ -3,38 +3,58 @@ import { View } from 'react-native'
 import { StyleSheet } from 'react-native-unistyles'
 
 import { Button } from '../../Button'
+import { CaptionSeverity } from '../../CaptionSeverity'
+import { ToggleSwitch } from '../../ToggleSwitch'
 
 import { RadioButton, type RadioButtonProps } from '../RadioButton'
 
 const deliveryOptions = [
+  { value: 'pickup', label: 'Самовывоз', caption: 'Сегодня, бесплатно' },
   {
     value: 'courier',
-    label: 'Курьером',
-    caption: 'Привезём заказ по указанному адресу',
+    label: 'Курьерская доставка',
+    caption: 'Завтра, 350 ₽',
+    longLabel: 'Доставка курьером до двери с примеркой перед оплатой',
   },
-  { value: 'pickup', label: 'В пункт выдачи' },
-  { value: 'post', label: 'Почтой России', disabled: true },
 ]
 
-type ExampleProps = Pick<RadioButtonProps, 'onPress'>
+const deliveryError = 'Выберите способ доставки'
 
-export const RadioButtonGroupExample = ({ onPress }: ExampleProps) => {
-  const [selectedValue, setSelectedValue] = useState<string | null>(null)
+type ExampleProps = Pick<RadioButtonProps, 'onPress'> & {
+  readonly withCaption?: boolean
+  readonly withLock?: boolean
+  readonly withReset?: boolean
+  readonly isRequired?: boolean
+}
+
+export const RadioButtonGroupExample = ({
+  onPress,
+  withCaption = false,
+  withLock = false,
+  withReset = false,
+  isRequired = false,
+}: ExampleProps) => {
+  const [selectedValue, setSelectedValue] = useState<string | null>(
+    withLock ? 'courier' : withCaption ? 'pickup' : null
+  )
+  const [locked, setLocked] = useState(withLock)
+  const hasError = isRequired && selectedValue === null
 
   return (
-    <View style={styles.root}>
+    <View style={styles.group}>
       <View
         accessibilityLabel='Способ доставки'
         accessibilityRole='radiogroup'
         style={styles.group}
       >
-        {deliveryOptions.map(({ value, label, caption, disabled }) => (
+        {deliveryOptions.map(({ value, label, caption, longLabel }) => (
           <RadioButton
-            caption={caption}
+            caption={withCaption ? caption : undefined}
             checked={selectedValue === value}
-            disabled={disabled}
+            danger={hasError}
+            disabled={locked}
             key={value}
-            label={label}
+            label={withLock && longLabel ? longLabel : label}
             onPress={(event) => {
               onPress?.(event)
               setSelectedValue(value)
@@ -42,18 +62,33 @@ export const RadioButtonGroupExample = ({ onPress }: ExampleProps) => {
           />
         ))}
       </View>
-      <Button
-        disabled={selectedValue === null}
-        label='Сбросить выбор'
-        size='small'
-        variant='secondary'
-        onPress={() => setSelectedValue(null)}
-      />
+      {withLock ? (
+        <ToggleSwitch
+          checked={locked}
+          label='Заблокировать выбор'
+          onCheckedChange={setLocked}
+        />
+      ) : null}
+      {hasError ? (
+        <CaptionSeverity showIcon variant='danger'>
+          {deliveryError}
+        </CaptionSeverity>
+      ) : null}
+      {withReset ? (
+        <Button
+          disabled={selectedValue === null}
+          label='Сбросить выбор'
+          size='small'
+          style={styles.reset}
+          variant='text'
+          onPress={() => setSelectedValue(null)}
+        />
+      ) : null}
     </View>
   )
 }
 
 const styles = StyleSheet.create(({ semantic }) => ({
-  root: { alignItems: 'flex-start', gap: semantic.dimension.space[200] },
   group: { gap: semantic.dimension.space[200] },
+  reset: { alignSelf: 'flex-start' },
 }))
