@@ -120,7 +120,7 @@ export const AvatarOverview = ({
         Бейдж выступает за правый верхний край аватара. Оставьте для него место
         и укажите важные события в доступном имени.
       </Body>
-      <StoryLink isStandalone label='Размеры и цвета Badge' to='Badge' />
+      <StoryLink isStandalone to='Badge' />
     </View>
   </ScrollView>
 )

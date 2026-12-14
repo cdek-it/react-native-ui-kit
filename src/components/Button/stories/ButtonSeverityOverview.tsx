@@ -111,7 +111,7 @@ export const ButtonSeverityOverview = () => (
       </View>
       <Body paragraph size='base' style={overviewStyles.note}>
         Для обычного действия подойдёт <StoryLink to='Button' />, для перехода —{' '}
-        <StoryLink label='ссылка' to='Anchor' />.
+        <StoryLink to='Anchor' />.
       </Body>
     </View>
 
@@ -158,8 +158,8 @@ export const ButtonSeverityOverview = () => (
       </View>
       <Body paragraph size='base' style={overviewStyles.note}>
         Иконку выбирают отдельно от цвета. Кнопке без подписи нужны{' '}
-        <StoryLink label='подсказка' to='Tooltip' /> и доступное имя. Нажатие
-        работает по всей площади кнопки.
+        <StoryLink to='Tooltip' /> и доступное имя. Нажатие работает по всей
+        площади кнопки.
       </Body>
     </View>
 
