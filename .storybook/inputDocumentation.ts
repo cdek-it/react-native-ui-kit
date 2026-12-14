@@ -1,7 +1,0 @@
-const documentationRoot =
-  'https://github.com/cdek-it/react-native-ui-kit/blob/main/src/components/Input'
-
-export const inputDocumentationNotes = {
-  InputGroup: `[Документация InputGroup](${documentationRoot}/InputGroup/InputGroup.md)`,
-  Password: `[Документация Password](${documentationRoot}/Password/Password.md)`,
-}

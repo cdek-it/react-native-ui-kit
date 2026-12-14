@@ -8,18 +8,6 @@ const meta: Meta<typeof RatingItem> = {
   component: RatingItem,
   args: { checked: false, disabled: false, paddings: false },
   argTypes: { onPress: { action: 'onPress' } },
-  parameters: {
-    notes: `
-      Компонент элемента рейтинга. Предоставляет функционал отображения и обработки нажатий на "звёздочки"
-      Используется компонентом Rating
-
-      <RatingItem
-        checked={checked}
-        paddings={paddings}
-        onPress={handleItemPress}
-      />
-    `,
-  },
 }
 
 export default meta

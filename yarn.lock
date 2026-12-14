@@ -2832,7 +2832,6 @@ __metadata:
     "@storybook/addon-controls": "npm:9.0.8"
     "@storybook/addon-ondevice-actions": "npm:10.3.2"
     "@storybook/addon-ondevice-controls": "npm:10.3.2"
-    "@storybook/addon-ondevice-notes": "npm:10.3.2"
     "@storybook/core": "npm:8.6.14"
     "@storybook/preview-api": "npm:8.6.14"
     "@storybook/react-native": "npm:10.3.2"
@@ -5525,20 +5524,6 @@ __metadata:
     "@gorhom/bottom-sheet":
       optional: true
   checksum: 10/73425576bb7b350290c1069498ee66e07d7919e8d7666476f26d092f142cb6adf24269c537cda9dd1bd23ba0afb9195d388f8279d0303c69919b0793c50d842b
-  languageName: node
-  linkType: hard
-
-"@storybook/addon-ondevice-notes@npm:10.3.2":
-  version: 10.3.2
-  resolution: "@storybook/addon-ondevice-notes@npm:10.3.2"
-  dependencies:
-    "@storybook/react-native-theming": "npm:^10.3.2"
-  peerDependencies:
-    "@storybook/react": ^10
-    react: "*"
-    react-native: "*"
-    storybook: ">=10 || ^10"
-  checksum: 10/818d4618c3d7e8b191229ab5291edb022843d35415c9981506c360b1b55448cc789b1f917610191ee6d46600935e0df6c012fab6a2e1f4743ef0ea19e689cf93
   languageName: node
   linkType: hard
 
