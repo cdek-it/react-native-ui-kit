@@ -5,6 +5,11 @@ export const overviewParameters = {
   controls: { include: ['theme'] },
 }
 
+export const overviewFormScrollProps = {
+  automaticallyAdjustKeyboardInsets: true,
+  keyboardShouldPersistTaps: 'handled',
+} as const
+
 export const overviewStyles = StyleSheet.create(({ semantic }) => ({
   content: {
     paddingTop: semantic.dimension.space[400],
@@ -13,7 +18,13 @@ export const overviewStyles = StyleSheet.create(({ semantic }) => ({
   column: {
     alignSelf: 'center',
     width: '100%',
-    maxWidth: 400,
+    maxWidth: 480,
     paddingHorizontal: semantic.dimension.space[400],
   },
+  sections: { gap: semantic.dimension.space[800] },
+  section: { gap: semantic.dimension.space[200] },
+  sectionHeader: { gap: semantic.dimension.space[100] },
+  examples: { gap: semantic.dimension.space[500] },
+  note: { color: semantic.colorScheme.color.fg.subtle },
+  link: { textDecorationLine: 'underline' },
 }))
