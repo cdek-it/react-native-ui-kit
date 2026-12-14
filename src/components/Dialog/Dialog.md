@@ -77,10 +77,9 @@ Dialog не компенсирует перекрытие клавиатурой
 полю. Фокус, прокрутку и размещение формы при появлении клавиатуры настраивает
 потребитель. На Android окно также может менять размер средствами системы.
 
-В Storybook есть отдельная история «Dialog with input»: она собирает нативный
-`Modal`, `KeyboardAvoidingView` и `DialogComponent`. Это пример потребительской
-композиции, а не дополнительное поведение Dialog или отдельный публичный
-компонент. [Исходник примера](./stories/DialogInputExample.tsx).
+В Storybook откройте Dialog → Overview → «Диалог с полем ввода». В
+[примере](./stories/DialogInputExample.tsx) экран поднимает окно над клавиатурой
+с помощью `Modal`, `KeyboardAvoidingView` и `DialogComponent`.
 
 ## Немодальный вариант — DialogComponent
 

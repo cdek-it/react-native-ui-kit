@@ -8,6 +8,8 @@ import {
 } from 'react-native'
 import { StyleSheet } from 'react-native-unistyles'
 
+import { overviewStyles } from '../../../../.storybook/overviewPreset'
+
 import { Button } from '../../Button'
 import { InputText } from '../../Input'
 import { Body } from '../../Typography'
@@ -18,16 +20,27 @@ import { DialogHeader } from '../DialogHeader'
 
 export const DialogInputExample = () => {
   const [visible, setVisible] = useState(false)
-  const [value, setValue] = useState('')
+  const [comment, setComment] = useState('')
+  const [draft, setDraft] = useState('')
   const close = () => setVisible(false)
+  const open = () => {
+    setDraft(comment)
+    setVisible(true)
+  }
+  const save = () => {
+    setComment(draft.trim())
+    close()
+  }
 
   return (
-    <View style={styles.example}>
-      <Body>
-        Пример управления клавиатурой на стороне потребителя. Dialog не
-        реализует это поведение.
-      </Body>
-      <Button label='Открыть пример' onPress={() => setVisible(true)} />
+    <View style={overviewStyles.section}>
+      <Button
+        label={comment ? 'Изменить комментарий' : 'Добавить комментарий'}
+        style={styles.trigger}
+        variant='secondary'
+        onPress={open}
+      />
+      {comment ? <Body paragraph>{comment}</Body> : null}
       <Modal
         transparent
         animationType='fade'
@@ -58,19 +71,21 @@ export const DialogInputExample = () => {
               <DialogComponent
                 footer={
                   <DialogActions
-                    actions={[{ key: 'done', label: 'Готово', onPress: close }]}
+                    actions={[{ key: 'done', label: 'Готово', onPress: save }]}
                   />
                 }
-                header={<DialogHeader title='Комментарий' onClose={close} />}
+                header={
+                  <DialogHeader title='Комментарий к заказу' onClose={close} />
+                }
               >
                 <InputText
+                  autoFocus
                   accessibilityLabel='Комментарий к заказу'
-                  label='Комментарий'
                   placeholder='Например, позвонить заранее'
                   returnKeyType='done'
-                  value={value}
-                  onChangeText={setValue}
-                  onSubmitEditing={close}
+                  value={draft}
+                  onChangeText={setDraft}
+                  onSubmitEditing={save}
                 />
               </DialogComponent>
             </View>
@@ -82,7 +97,7 @@ export const DialogInputExample = () => {
 }
 
 const styles = StyleSheet.create(({ components, semantic }, rt) => ({
-  example: { gap: semantic.dimension.size[450] },
+  trigger: { alignSelf: 'flex-start' },
   keyboard: { flex: 1 },
   viewport: {
     flex: 1,
