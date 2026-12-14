@@ -2746,7 +2746,7 @@
   },
   "togglebutton": {
     "extend": {
-      "ext": { "gap": 14 },
+      "ext": { "gap": 10 },
       "iconSize": { "sm": 16, "md": 20, "lg": 24 },
       "iconOnlyWidth": 40,
       "hoverBorderColor": "#56595f",
@@ -2775,14 +2775,14 @@
         "checkedBorderColor": "#f0f0f1",
         "disabledBackground": "#404348",
         "disabledBorderColor": "#404348",
-        "disabledColor": "#85888e",
+        "disabledColor": "#a2a5a9",
         "invalidBorderColor": "#f47f77"
       },
       "icon": {
         "color": "#ffffff",
         "hoverColor": "#ffffff",
         "checkedColor": "#2b2e33",
-        "disabledColor": "#85888e"
+        "disabledColor": "#a2a5a9"
       },
       "content": { "checkedBackground": "transparent" }
     },

@@ -11,23 +11,114 @@ import {
 describe('ToggleButton', () => {
   const defaultProps: ToggleButtonProps = { onPress: jest.fn() }
 
-  describe('snapshots', () => {
-    beforeAll(() => {
-      jest.mock(
-        'react-native/Libraries/Components/Pressable/Pressable',
-        () => ({ default: 'Pressable' })
+  test('после нажатия ждёт новое значение checked от родителя', async () => {
+    const onPress = jest.fn()
+    const user = userEvent.setup()
+    const { getByRole, rerender } = render(
+      <ToggleButton label='В наличии' onPress={onPress} />
+    )
+
+    const button = () => getByRole('togglebutton', { name: 'В наличии' })
+
+    expect(button()).toHaveProp(
+      'accessibilityState',
+      expect.objectContaining({ checked: false })
+    )
+
+    await user.press(button())
+
+    expect(onPress).toHaveBeenCalledOnce()
+    expect(button()).toHaveProp(
+      'accessibilityState',
+      expect.objectContaining({ checked: false })
+    )
+
+    rerender(<ToggleButton checked label='В наличии' onPress={onPress} />)
+
+    expect(button()).toHaveProp(
+      'accessibilityState',
+      expect.objectContaining({ checked: true })
+    )
+  })
+
+  test('при блокировке сохраняет значение и доступное имя', () => {
+    const { getByRole } = render(
+      <ToggleButton {...defaultProps} checked disabled label='Со скидкой' />
+    )
+    const button = getByRole('togglebutton', { name: 'Со скидкой' })
+
+    expect(button).toBeDisabled()
+    expect(button).toHaveProp(
+      'accessibilityState',
+      expect.objectContaining({ checked: true })
+    )
+  })
+
+  test('в режиме только с иконкой скрывает текст и сохраняет доступное имя', () => {
+    const { getByRole, queryByText } = render(
+      <ToggleButton
+        {...defaultProps}
+        iconOnly
+        Icon={IconArrowDownRight}
+        accessibilityLabel='Избранное'
+        label='Скрытая подпись'
+      />
+    )
+
+    expect(getByRole('togglebutton', { name: 'Избранное' })).toBeOnTheScreen()
+    expect(queryByText('Скрытая подпись')).toBeNull()
+  })
+
+  test.each(['left', 'right'] as const)(
+    'показывает изображение рядом с подписью при iconPos=%s',
+    (iconPos) => {
+      const { getByTestId, getByText } = render(
+        <ToggleButton
+          {...defaultProps}
+          Image={1}
+          iconPos={iconPos}
+          label='Отели'
+        />
       )
-    })
 
-    afterAll(() => {
-      jest.unmock('react-native/Libraries/Components/Pressable/Pressable')
-    })
+      expect(
+        getByTestId(ToggleButtonTestId.icon, { includeHiddenElements: true })
+      ).toBeOnTheScreen()
+      expect(getByText('Отели')).toBeOnTheScreen()
+    }
+  )
 
-    test('default', () => {
-      const { toJSON } = render(<ToggleButton {...defaultProps} />)
+  test('при iconPos=null оставляет только подпись', () => {
+    const { queryByTestId, getByText } = render(
+      <ToggleButton
+        {...defaultProps}
+        Icon={IconArrowDownRight}
+        iconPos={null}
+        label='Маршрут'
+      />
+    )
 
-      expect(toJSON()).toMatchSnapshot()
-    })
+    expect(
+      queryByTestId(ToggleButtonTestId.icon, { includeHiddenElements: true })
+    ).toBeNull()
+    expect(getByText('Маршрут')).toBeOnTheScreen()
+  })
+
+  test('сохраняет переданную роль и дополнительные поля доступности', () => {
+    const { getByRole } = render(
+      <ToggleButton
+        {...defaultProps}
+        checked
+        accessibilityRole='button'
+        accessibilityState={{ busy: true }}
+        label='В наличии'
+      />
+    )
+
+    expect(getByRole('button', { busy: true })).toHaveProp(
+      'accessibilityState',
+      expect.objectContaining({ checked: true })
+    )
   })
 
   test('should render PNG Icon as Image', () => {
