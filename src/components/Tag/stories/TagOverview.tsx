@@ -43,7 +43,7 @@ export const TagOverview = () => (
       </View>
       <Body paragraph size='base' style={overviewStyles.note}>
         Вариант задаёт цвет и иконку. Тег не реагирует на нажатие. Для действия
-        используйте <StoryLink label='кнопку' to='Button' />.
+        используйте <StoryLink to='Button' />.
       </Body>
     </View>
 

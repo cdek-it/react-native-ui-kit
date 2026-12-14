@@ -171,11 +171,7 @@ export const ToggleSwitchOverview = () => (
             label='Напоминать о приезде курьера'
           />
         </View>
-        <StoryLink
-          isStandalone
-          label='Варианты CaptionSeverity'
-          to='CaptionSeverity'
-        />
+        <StoryLink isStandalone to='CaptionSeverity' />
         <Body paragraph size='base' style={overviewStyles.note}>
           Нажатие в любом месте строки меняет значение. Перетаскивание бегунка
           не поддерживается.

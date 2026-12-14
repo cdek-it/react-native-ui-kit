@@ -120,11 +120,7 @@ export const CheckboxOverview = ({
       <Body paragraph size='base' style={overviewStyles.note}>
         Нажатие в любом месте строки меняет выбор.
       </Body>
-      <StoryLink
-        isStandalone
-        label='Варианты CaptionSeverity'
-        to='CaptionSeverity'
-      />
+      <StoryLink isStandalone to='CaptionSeverity' />
     </View>
 
     <View style={[overviewStyles.column, overviewStyles.section]}>

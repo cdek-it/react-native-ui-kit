@@ -67,9 +67,9 @@ export const InputTextOverview = ({
             вводится в одну строку.
           </Body>
           <Body paragraph size='base' style={overviewStyles.note}>
-            <StoryLink label='Маска' to='InputTextMasked' /> задаёт формат
-            ввода, <StoryLink to='InputGroup' /> добавляет элементы по краям
-            поля, а <StoryLink to='Password' /> скрывает введённый текст.
+            В примере <StoryLink to='Input Text With Mask' /> маска задаёт
+            формат ввода. <StoryLink to='InputGroup' /> добавляет элементы по
+            краям поля, а <StoryLink to='Password' /> скрывает введённый текст.
           </Body>
         </View>
 
@@ -218,11 +218,7 @@ export const InputTextOverview = ({
             При фокусе ошибка исчезает. Допишите шестую цифру и нажмите за
             пределами поля. Если индекс неполный, форма снова покажет ошибку.
           </Body>
-          <StoryLink
-            isStandalone
-            label='Варианты CaptionSeverity'
-            to='CaptionSeverity'
-          />
+          <StoryLink isStandalone to='CaptionSeverity' />
         </View>
       </View>
       <Tooltip

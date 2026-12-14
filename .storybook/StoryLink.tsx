@@ -18,7 +18,7 @@ const storyIds = {
   Dialog: 'overlay-dialog--overview',
   InputGroup: 'form-input-inputgroup--overview',
   InputText: 'form-input-inputtext--overview',
-  InputTextMasked: 'form-input-input-text-with-mask--overview',
+  'Input Text With Mask': 'form-input-input-text-with-mask--overview',
   Password: 'form-input-password--overview',
   RadioButton: 'form-radiobutton--overview',
   SelectButton: 'form-selectbutton--overview',
@@ -35,14 +35,13 @@ export type StoryName = keyof typeof storyIds
 
 interface StoryLinkProps {
   readonly to: StoryName
-  readonly label?: string
   readonly isStandalone?: boolean
 }
 
-export const StoryLink = ({ to, label = to, isStandalone }: StoryLinkProps) => {
-  const text = `${label}\u00a0→`
+export const StoryLink = ({ to, isStandalone }: StoryLinkProps) => {
+  const text = `${to}\u00a0→`
   const linkProps = {
-    accessibilityLabel: label,
+    accessibilityLabel: to,
     accessibilityRole: 'link' as const,
     style: overviewStyles.link,
     onPress: () =>

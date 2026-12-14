@@ -81,7 +81,7 @@ const ButtonLabelExample = ({ onPress }: ButtonOverviewProps) => {
       description={
         <Text>
           Если места мало, сократите подпись или оставьте узнаваемую иконку с{' '}
-          <StoryLink label='подсказкой' to='Tooltip' />.
+          <StoryLink to='Tooltip' />.
         </Text>
       }
       title='Иконка и длинная подпись'
@@ -133,7 +133,7 @@ export const ButtonOverview = ({ onPress }: ButtonOverviewProps) => (
     <View style={overviewStyles.column}>
       <Body paragraph>
         Кнопка запускает действие, например отправляет форму или открывает{' '}
-        <StoryLink label='диалог' to='Dialog' />.
+        <StoryLink to='Dialog' />.
       </Body>
     </View>
 
@@ -214,7 +214,7 @@ export const ButtonOverview = ({ onPress }: ButtonOverviewProps) => (
           <Text>
             Иконка может стоять до или после текста. Для кнопки без подписи
             задайте доступное имя и включите в него важное значение{' '}
-            <StoryLink label='бейджа' to='Badge' />.
+            <StoryLink to='Badge' />.
           </Text>
         }
         title='Иконки и бейдж'

@@ -89,9 +89,10 @@ export const DialogOverview = () => {
               «Отмена» сохранит прежний.
             </Body>
             <Body paragraph size='base' style={overviewStyles.note}>
-              Две <StoryLink label='кнопки' to='Button' /> делят ширину поровну.
-              Если подписи не помещаются или шрифт увеличен вдвое и более,
-              кнопки встают друг под другом в том же порядке.
+              Для обоих действий используется <StoryLink to='Button' />. Кнопки
+              делят ширину поровну. Если подписи не помещаются или шрифт
+              увеличен вдвое и более, кнопки встают друг под другом в том же
+              порядке.
             </Body>
           </View>
         </View>
@@ -125,9 +126,8 @@ export const DialogOverview = () => {
         <DialogInputExample />
         <Body paragraph size='base' style={overviewStyles.note}>
           Диалог сам не поднимается над клавиатурой. В этом примере приложение
-          сдвигает окно вверх, чтобы{' '}
-          <StoryLink label='поле ввода' to='InputText' /> и кнопка оставались
-          видны.
+          сдвигает окно вверх, чтобы <StoryLink to='InputText' /> и кнопка
+          оставались видны.
         </Body>
       </View>
 

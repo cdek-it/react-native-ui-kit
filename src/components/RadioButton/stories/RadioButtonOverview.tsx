@@ -38,11 +38,7 @@ export const RadioButtonOverview = ({
             С пояснениями
           </Body>
           <RadioButtonGroupExample withCaption onPress={onPress} />
-          <StoryLink
-            isStandalone
-            label='Варианты CaptionSeverity'
-            to='CaptionSeverity'
-          />
+          <StoryLink isStandalone to='CaptionSeverity' />
         </View>
       </View>
       <Body paragraph size='base' style={overviewStyles.note}>
