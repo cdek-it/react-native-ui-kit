@@ -178,8 +178,8 @@ export const ButtonSeverityOverview = () => (
           severity='success'
         />
         <Body paragraph size='base' style={overviewStyles.note}>
-          Лоудер заменяет иконку. Повторные нажатия заблокированы. Подпись
-          задаёт экран.
+          Индикатор загрузки заменяет иконку. Повторные нажатия заблокированы.
+          Подпись задаёт экран.
         </Body>
       </View>
       <View style={styles.example}>
