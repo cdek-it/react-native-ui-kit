@@ -2746,7 +2746,7 @@
   },
   "togglebutton": {
     "extend": {
-      "ext": { "gap": 14 },
+      "ext": { "gap": 10 },
       "iconSize": { "sm": 16, "md": 20, "lg": 24 },
       "iconOnlyWidth": 40,
       "hoverBorderColor": "#cecfd2",

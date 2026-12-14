@@ -1,4 +1,4 @@
-import { memo, useCallback, useState } from 'react'
+import { memo, useState } from 'react'
 import {
   type AccessibilityProps,
   Image,
@@ -11,16 +11,16 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { StyleSheet } from 'react-native-unistyles'
+import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 
 import { type SvgSource, SvgUniversal } from '../../utils/SvgUniversal'
 
 export interface ToggleButtonProps
   extends AccessibilityProps, Pick<ViewProps, 'testID'> {
-  /** Обработчик нажатия на кнопку */
+  /** Вызывается при нажатии. Для переключения обновите checked в родителе. */
   onPress: () => void
   /**
-   * true, если необходим компонент в активном состоянии
+   * Включена ли кнопка.
    * @default false
    */
   checked?: boolean
@@ -29,7 +29,7 @@ export interface ToggleButtonProps
    * @default false
    */
   disabled?: boolean
-  /** Отображение только иконки без текста */
+  /** Скрывает текст. Передайте Icon или Image и постоянное имя в accessibilityLabel. */
   iconOnly?: boolean
   /**
    * Выбор позиции иконки. 'left' - иконка слева, 'right' - иконка справа, null - иконка скрыта
@@ -51,12 +51,30 @@ export interface ToggleButtonProps
   Image?: ImageSourcePropType
 }
 
+const iconSizes = {
+  small: 'sm',
+  base: 'md',
+  large: 'lg',
+  xlarge: 'lg',
+} as const
+
+const getButtonState = (
+  checked: boolean,
+  active: boolean,
+  disabled: boolean
+) => {
+  if (disabled) return 'disabled'
+
+  if (checked) return active ? 'checkedHover' : 'checked'
+
+  return active ? 'hover' : 'unchecked'
+}
+
 /**
- * Используется для выбора нескольких значений с помощью кнопки.
- * Иконка и изображение декоративны. Для кнопки без текста задайте
- * `accessibilityLabel`, чтобы скринридер озвучивал её назначение.
- * @see https://www.figma.com/design/4TYeki0MDLhfPGJstbIicf/UI-kit-PrimeFace-(DS)?node-id=484-4821
- * @see https://www.figma.com/design/Q1BWgZ7zoV5UzlBOnjW0cM/UI-Kit--DS--v2.1?node-id=24035-60
+ * Кнопка с двумя состояниями. Иконка и изображение декоративны.
+ * Для кнопки без текста задайте `accessibilityLabel`, чтобы скринридер
+ * озвучивал её назначение.
+ * @see https://www.figma.com/design/Q1BWgZ7zoV5UzlBOnjW0cM/Extra-UI-Kit--DS---alpha-?node-id=24035-60
  */
 export const ToggleButton = memo<ToggleButtonProps>(
   ({
@@ -71,48 +89,72 @@ export const ToggleButton = memo<ToggleButtonProps>(
     Icon,
     Image: imageSource,
     testID,
+    accessibilityState,
     ...rest
   }) => {
     const [pressed, setPressed] = useState(false)
+    const [hovered, setHovered] = useState(false)
+    const [focused, setFocused] = useState(false)
+    const { theme } = useUnistyles()
+    const { togglebutton } = theme.components
+    const state = getButtonState(checked, pressed || hovered, disabled)
 
-    toggleStyles.useVariants({ size, checked, pressed, disabled })
+    toggleStyles.useVariants({ size, state })
 
     const iconOnly = iconOnlyProp || !label
+    const iconSize = togglebutton.extend.iconSize[iconSizes[size]]
+    const iconColors = togglebutton.colorScheme.icon
+    const iconColor = {
+      unchecked: iconColors.color,
+      hover: iconColors.hoverColor,
+      checked: iconColors.checkedColor,
+      checkedHover: togglebutton.extend.checkedHoverColor,
+      disabled: iconColors.disabledColor,
+    }[state]
 
-    const icon =
-      Icon || imageSource ? (
-        <View
-          accessibilityElementsHidden
-          importantForAccessibility='no-hide-descendants'
-        >
-          {Icon ? (
-            <SvgUniversal
-              {...toggleStyles.icon}
-              source={Icon}
-              testID={ToggleButtonTestId.icon}
-            />
-          ) : (
-            <Image
-              resizeMode='contain'
-              source={imageSource}
-              style={toggleStyles.icon}
-              testID={ToggleButtonTestId.icon}
-            />
-          )}
-        </View>
-      ) : null
-
-    const onPressIn = useCallback(() => setPressed(true), [])
-    const onPressOut = useCallback(() => setPressed(false), [])
+    const iconContent = Icon ? (
+      <SvgUniversal
+        color={iconColor}
+        height={iconSize}
+        source={Icon}
+        testID={ToggleButtonTestId.icon}
+        width={iconSize}
+      />
+    ) : imageSource ? (
+      <Image
+        resizeMode='contain'
+        source={imageSource}
+        style={toggleStyles.image(iconSize)}
+        testID={ToggleButtonTestId.icon}
+      />
+    ) : null
+    const icon = iconContent && (
+      <View
+        accessibilityElementsHidden
+        importantForAccessibility='no-hide-descendants'
+      >
+        {iconContent}
+      </View>
+    )
 
     return (
       <Pressable
+        accessibilityRole='togglebutton'
+        accessibilityState={{ checked, disabled, ...accessibilityState }}
         disabled={disabled}
-        style={[toggleStyles.container, style]}
+        style={[
+          toggleStyles.container,
+          focused && !disabled && toggleStyles.focused,
+          style,
+        ]}
         testID={testID || ToggleButtonTestId.root}
+        onBlur={() => setFocused(false)}
+        onFocus={() => setFocused(true)}
+        onHoverIn={() => setHovered(true)}
+        onHoverOut={() => setHovered(false)}
         onPress={onPress}
-        onPressIn={onPressIn}
-        onPressOut={onPressOut}
+        onPressIn={() => setPressed(true)}
+        onPressOut={() => setPressed(false)}
         {...rest}
       >
         <View
@@ -130,7 +172,7 @@ export const ToggleButton = memo<ToggleButtonProps>(
               <Text style={toggleStyles.label} testID={ToggleButtonTestId.text}>
                 {label}
               </Text>
-              {Icon && iconPos === 'right' ? icon : null}
+              {iconPos === 'right' && icon}
             </>
           )}
         </View>
@@ -139,186 +181,127 @@ export const ToggleButton = memo<ToggleButtonProps>(
   }
 )
 
-const toggleStyles = StyleSheet.create(({ components, semantic, fonts }) => ({
-  container: {
-    alignSelf: 'flex-start',
-    borderRadius: components.togglebutton.root.borderRadius,
-    borderWidth: semantic.dimension.borderWidth[100],
-    overflow: 'hidden',
-    variants: {
-      checked: {
-        true: {
-          borderColor:
-            components.togglebutton.colorScheme.root.checkedBorderColor,
+const toggleStyles = StyleSheet.create(({ components, semantic, fonts }) => {
+  const { root, extend, colorScheme } = components.togglebutton
+  const colors = colorScheme.root
+  const { space, size, borderWidth, focusRing } = semantic.dimension
+  const { neutral } = semantic.colorScheme.color.border
+
+  return {
+    container: {
+      alignSelf: 'flex-start',
+      maxWidth: '100%',
+      borderRadius: root.borderRadius,
+      borderWidth: borderWidth[100],
+      variants: {
+        state: {
+          unchecked: {
+            backgroundColor: colors.background,
+            borderColor: colors.borderColor,
+          },
+          hover: {
+            backgroundColor: colors.hoverBackground,
+            borderColor: extend.hoverBorderColor,
+          },
+          checked: {
+            backgroundColor: colors.checkedBackground,
+            borderColor: colors.checkedBorderColor,
+          },
+          checkedHover: {
+            backgroundColor: extend.checkedHoverBackground,
+            borderColor: extend.checkedHoverBorderColor,
+          },
+          disabled: {
+            backgroundColor: colors.disabledBackground,
+            borderColor: colors.disabledBorderColor,
+          },
         },
-        false: {
-          borderColor: components.togglebutton.colorScheme.root.borderColor,
-        },
-      },
-      pressed: {
-        true: { borderColor: components.togglebutton.extend.hoverBorderColor },
-        false: {},
-      },
-      disabled: {
-        true: {
-          borderColor:
-            components.togglebutton.colorScheme.root.disabledBorderColor,
-          opacity: semantic.effects.opacity[60],
-        },
-        false: {},
       },
     },
-    compoundVariants: [
-      {
-        checked: 'true',
-        pressed: 'true',
-        styles: {
-          borderColor: components.togglebutton.extend.checkedHoverBorderColor,
+    focused: {
+      boxShadow: [
+        {
+          offsetX: size.none,
+          offsetY: size.none,
+          spreadDistance: borderWidth[100],
+          color: neutral.strong,
         },
-      },
-    ],
-  },
-  contentContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    borderRadius: components.togglebutton.root.borderRadius,
-    paddingVertical: components.togglebutton.root.paddingTop,
-    paddingHorizontal: semantic.dimension.space[600],
-    gap: components.togglebutton.extend.ext.gap,
-    variants: {
-      size: {
-        xlarge: { minHeight: semantic.dimension.size[1400] },
-        large: { minHeight: semantic.dimension.size[1300] },
-        base: {
-          minHeight: semantic.dimension.size[1100],
-          paddingHorizontal: components.togglebutton.root.paddingLeft,
-          gap: components.togglebutton.root.gap,
+        {
+          offsetX: size.none,
+          offsetY: size.none,
+          spreadDistance: focusRing.width,
+          color: neutral.focus,
         },
-        small: {
-          minHeight: semantic.dimension.size[800],
-          paddingHorizontal: components.togglebutton.root.sm.paddingRight,
-          gap: components.togglebutton.root.gap,
+      ],
+    },
+    contentContainer: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingHorizontal: space[400],
+      paddingVertical: space[200],
+      gap: root.gap,
+      variants: {
+        size: {
+          small: { minHeight: fonts.lineHeight[300] + 2 * space[200] },
+          base: { minHeight: fonts.lineHeight[500] + 2 * space[200] },
+          large: {
+            minHeight: fonts.lineHeight[500] + 2 * space[350],
+            paddingHorizontal: space[700],
+            paddingVertical: space[350],
+            gap: extend.ext.gap,
+          },
+          xlarge: {
+            minHeight: fonts.lineHeight[550] + 2 * space[400],
+            paddingHorizontal: space[700],
+            paddingVertical: space[400],
+            gap: extend.ext.gap,
+          },
         },
-      },
-      checked: {
-        true: {
-          backgroundColor:
-            components.togglebutton.colorScheme.root.checkedBackground,
-        },
-        false: {
-          backgroundColor: components.togglebutton.colorScheme.root.background,
-        },
-      },
-      pressed: {
-        true: {
-          backgroundColor:
-            components.togglebutton.colorScheme.root.hoverBackground,
-        },
-        false: {},
-      },
-      disabled: {
-        true: {
-          backgroundColor:
-            components.togglebutton.colorScheme.root.disabledBackground,
-        },
-        false: {},
       },
     },
-    compoundVariants: [
-      {
-        checked: 'true',
-        pressed: 'true',
-        styles: {
-          backgroundColor:
-            components.togglebutton.extend.checkedHoverBackground,
+    iconOnly: {
+      aspectRatio: 1,
+      paddingHorizontal: space.none,
+      paddingVertical: space.none,
+    },
+    image: (iconSize: number) => ({ width: iconSize, height: iconSize }),
+    label: {
+      flexShrink: 1,
+      textAlign: 'center',
+      fontFamily: fonts.fontFamily.heading,
+      fontWeight: fonts.fontWeight.demibold,
+      includeFontPadding: false,
+      variants: {
+        size: {
+          small: {
+            fontSize: fonts.fontSize[200],
+            lineHeight: fonts.lineHeight[300],
+          },
+          base: {
+            fontSize: fonts.fontSize[300],
+            lineHeight: fonts.lineHeight[500],
+          },
+          large: {
+            fontSize: fonts.fontSize[400],
+            lineHeight: fonts.lineHeight[500],
+          },
+          xlarge: {
+            fontSize: fonts.fontSize[400],
+            lineHeight: fonts.lineHeight[550],
+          },
         },
-      },
-    ],
-  },
-  iconOnly: {
-    aspectRatio: 1,
-    paddingHorizontal: semantic.dimension.space.none,
-    paddingVertical: semantic.dimension.space.none,
-    justifyContent: 'center',
-  },
-  icon: {
-    variants: {
-      size: {
-        xlarge: {
-          // Токена iconSize.xlg в дизайн-системе нет — размер взят semantic-ролью.
-          width: semantic.dimension.size[1000],
-          height: semantic.dimension.size[1000],
+        state: {
+          unchecked: { color: colors.color },
+          hover: { color: colors.hoverColor },
+          checked: { color: colors.checkedColor },
+          checkedHover: { color: extend.checkedHoverColor },
+          disabled: { color: colors.disabledColor },
         },
-        large: {
-          width: components.togglebutton.extend.iconSize.lg,
-          height: components.togglebutton.extend.iconSize.lg,
-        },
-        base: {
-          width: components.togglebutton.extend.iconSize.md,
-          height: components.togglebutton.extend.iconSize.md,
-        },
-        small: {
-          width: components.togglebutton.extend.iconSize.sm,
-          height: components.togglebutton.extend.iconSize.sm,
-        },
-      },
-      checked: {
-        true: { color: components.togglebutton.colorScheme.root.checkedColor },
-        false: { color: components.togglebutton.colorScheme.root.color },
-      },
-      pressed: {
-        true: { color: components.togglebutton.colorScheme.root.hoverColor },
-        false: {},
-      },
-      disabled: {
-        true: { color: components.togglebutton.colorScheme.root.disabledColor },
-        false: {},
       },
     },
-    compoundVariants: [
-      {
-        checked: 'true',
-        pressed: 'true',
-        styles: { color: components.togglebutton.extend.checkedHoverColor },
-      },
-    ],
-  },
-  label: {
-    flexShrink: 1,
-    fontFamily: fonts.fontFamily.heading,
-    fontWeight: fonts.fontWeight.demibold,
-    includeFontPadding: false,
-    verticalAlign: 'middle',
-    variants: {
-      size: {
-        xlarge: { fontSize: fonts.fontSize[600] },
-        large: { fontSize: fonts.fontSize[500] },
-        base: { fontSize: fonts.fontSize[300] },
-        small: { fontSize: fonts.fontSize[100] },
-      },
-      checked: {
-        true: { color: components.togglebutton.colorScheme.root.checkedColor },
-        false: { color: components.togglebutton.colorScheme.root.color },
-      },
-      pressed: {
-        true: { color: components.togglebutton.colorScheme.root.hoverColor },
-        false: {},
-      },
-      disabled: {
-        true: { color: components.togglebutton.colorScheme.root.disabledColor },
-        false: {},
-      },
-    },
-    compoundVariants: [
-      {
-        checked: 'true',
-        pressed: 'true',
-        styles: { color: components.togglebutton.extend.checkedHoverColor },
-      },
-    ],
-  },
-}))
+  }
+})
 
 export const ToggleButtonTestId = {
   root: 'ToggleButton',
