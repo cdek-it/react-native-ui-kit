@@ -1,6 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react'
 
-import { CaptionSeverity } from './CaptionSeverity'
+import { overviewParameters } from '../../../../.storybook/overviewPreset'
+
+import { CaptionSeverity } from '../CaptionSeverity'
+
+import { CaptionSeverityOverview } from './CaptionSeverityOverview'
 
 const meta: Meta<typeof CaptionSeverity> = {
   title: 'Typography/CaptionSeverity',
@@ -26,6 +30,11 @@ const meta: Meta<typeof CaptionSeverity> = {
 export default meta
 
 type Story = StoryObj<typeof meta>
+
+export const Overview: Story = {
+  parameters: overviewParameters,
+  render: () => <CaptionSeverityOverview />,
+}
 
 const CaptionSeverityStory: Story = { name: 'CaptionSeverity' }
 

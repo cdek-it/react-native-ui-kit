@@ -4,6 +4,8 @@ import type { ReactNode } from 'react'
 import { ScrollView, View } from 'react-native'
 import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 
+import { StoryLink, type StoryName } from '../../../.storybook/StoryLink'
+
 import { Anchor, Body, Caption, Service, Subtitle, Title } from './index'
 
 interface OverviewArgs {
@@ -36,11 +38,13 @@ const statuses = [
 const Section = ({
   number,
   title,
+  component,
   description,
   children,
 }: {
   readonly number: string
   readonly title: string
+  readonly component: StoryName
   readonly description: string
   readonly children: ReactNode
 }) => (
@@ -48,7 +52,9 @@ const Section = ({
     <View style={styles.sectionHeading}>
       <Subtitle color='primary'>{number}</Subtitle>
       <Title level='h3'>{title}</Title>
-      <Caption color='secondary'>{description}</Caption>
+      <Caption color='secondary'>
+        <StoryLink to={component} /> · {description}
+      </Caption>
     </View>
     {children}
   </View>
@@ -102,7 +108,8 @@ const TypographyOverview = ({
       </View>
 
       <Section
-        description='Title · от выразительного акцента до компактного заголовка'
+        component='Title'
+        description='от выразительного акцента до компактного заголовка'
         number='01'
         title='Заголовки'
       >
@@ -118,7 +125,8 @@ const TypographyOverview = ({
       </Section>
 
       <Section
-        description='Subtitle · навигация, рубрики и названия разделов'
+        component='Subtitle'
+        description='навигация, рубрики и названия разделов'
         number='02'
         title='Подзаголовки'
       >
@@ -134,7 +142,8 @@ const TypographyOverview = ({
       </Section>
 
       <Section
-        description='Body · три размера и два начертания'
+        component='Body'
+        description='три размера и два начертания'
         number='03'
         title='Основной текст'
       >
@@ -173,7 +182,8 @@ const TypographyOverview = ({
       </Section>
 
       <Section
-        description='Caption · пояснения и дополнительная информация'
+        component='Caption'
+        description='пояснения и дополнительная информация'
         number='04'
         title='Подписи'
       >
@@ -191,7 +201,8 @@ const TypographyOverview = ({
       </Section>
 
       <Section
-        description='Service · обратная связь и состояния'
+        component='Service'
+        description='обратная связь и состояния'
         number='05'
         title='Служебный текст'
       >
@@ -208,7 +219,8 @@ const TypographyOverview = ({
       </Section>
 
       <Section
-        description='Anchor · самостоятельные и внутри текста'
+        component='Anchor'
+        description='самостоятельные и внутри текста'
         number='06'
         title='Ссылки'
       >
