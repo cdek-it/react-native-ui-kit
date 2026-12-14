@@ -1,9 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { StyleSheet, View } from 'react-native'
 
-import { Body } from '../Typography'
+import { overviewParameters } from '../../../../.storybook/overviewPreset'
 
-import { Badge } from './Badge'
+import { Body } from '../../Typography'
+
+import { Badge } from '../Badge'
+
+import { BadgeOverview } from './BadgeOverview'
 
 const styles = StyleSheet.create({
   container: { gap: 16 },
@@ -43,6 +47,12 @@ const meta: Meta<typeof Badge> = {
 export default meta
 
 type Story = StoryObj<typeof Badge>
+
+export const Overview: Story = {
+  tags: ['design:pending'],
+  parameters: overviewParameters,
+  render: () => <BadgeOverview />,
+}
 
 const BadgeStory: Story = {}
 
