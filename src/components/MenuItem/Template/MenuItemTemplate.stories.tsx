@@ -69,24 +69,5 @@ type Story = StoryObj<typeof MenuItemTemplate>
 const MenuItemTemplateStory: Story = {
   args: { title: 'Menu item template' },
   argTypes: {},
-  parameters: {
-    notes: `
-      #### Элемент меню - полный набор свойств
-
-      <MenuItemTemplate
-        title="Menu item title"
-        caption="Menu item subtitle"
-        Icon={IconUser}
-        iconColor="#ff0000"
-        badgeSeverity="warning"
-        prefix="down"
-        suffix="right"
-        extra={IconDiamond}
-        separator={false}
-        disabled={false}
-        onPress={() => console.log("Menu item pressed)}
-      />
-  `,
-  },
 }
 export { MenuItemTemplateStory as MenuItemTemplate }

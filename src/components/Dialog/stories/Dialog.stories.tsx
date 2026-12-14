@@ -235,8 +235,6 @@ const meta: Meta<DialogStoryArgs> = {
     onHideComplete: { action: 'onHideComplete' },
   },
   parameters: {
-    notes:
-      'На маленьком экране нижняя часть диалога может не поместиться. Прокрутку тела и обработку клавиатуры задаёт потребитель.',
     controls: {
       include: [
         'closeOnBackdropPress',

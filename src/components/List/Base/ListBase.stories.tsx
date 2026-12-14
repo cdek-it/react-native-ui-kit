@@ -64,24 +64,6 @@ export default meta
 
 type Story = StoryObj<typeof ListBase>
 
-const ListBaseStory: Story = {
-  args: { text: 'ListBase' },
-  argTypes: {},
-  parameters: {
-    notes: `
-      #### Элемент списка - полный набор свойств
-
-      <ListBase
-        iconAlignment: 'top',
-        title: 'Title',
-        subtitle: 'Subtitle',
-        caption: 'Caption',
-        LeftIcon: IconList,
-        RightIcon: IconCheck,
-        extra: <IconUser />,
-      />
-  `,
-  },
-}
+const ListBaseStory: Story = { args: { text: 'ListBase' }, argTypes: {} }
 
 export { ListBaseStory as List }

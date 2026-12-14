@@ -68,9 +68,13 @@ export const DialogOverview = () => {
               onPress={() => setActiveDialog('delivery')}
             />
             <Body paragraph size='base' style={overviewStyles.note}>
-              Высоту области прокрутки задаёт экран. Прокручивается только
-              текст, заголовок и кнопка остаются на месте. Закрыть окно можно
-              крестиком, кнопкой «Понятно» или нажатием на фон.
+              На маленьком экране нижняя часть окна может не поместиться.
+              Прокрутку настраивает приложение. Здесь прокручивается только
+              текст, а заголовок и кнопка остаются на месте.
+            </Body>
+            <Body paragraph size='base' style={overviewStyles.note}>
+              Закрыть окно можно крестиком, кнопкой «Понятно» или нажатием на
+              фон.
             </Body>
           </View>
           <View style={overviewStyles.sectionHeader}>
@@ -120,7 +124,8 @@ export const DialogOverview = () => {
         </Title>
         <DialogInputExample />
         <Body paragraph size='base' style={overviewStyles.note}>
-          В этом примере экран поднимает окно над клавиатурой, чтобы{' '}
+          Диалог сам не поднимается над клавиатурой. В этом примере приложение
+          сдвигает окно вверх, чтобы{' '}
           <StoryLink label='поле ввода' to='InputText' /> и кнопка оставались
           видны.
         </Body>
