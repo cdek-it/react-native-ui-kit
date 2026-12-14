@@ -7,7 +7,11 @@ import {
   IconInfoCircle,
 } from '@tabler/icons-react-native'
 
-import { Tag } from './Tag'
+import { overviewParameters } from '../../../../.storybook/overviewPreset'
+
+import { Tag } from '../Tag'
+
+import { TagOverview } from './TagOverview'
 
 const icons = {
   IconCheck,
@@ -38,6 +42,11 @@ const meta: Meta<typeof Tag> = {
 export default meta
 
 type Story = StoryObj<typeof Tag>
+
+export const Overview: Story = {
+  parameters: overviewParameters,
+  render: () => <TagOverview />,
+}
 
 const TagStory: Story = {}
 

@@ -1,9 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { IconActivity, IconUser } from '@tabler/icons-react-native'
 
-import { Badge } from '../Badge'
+import { overviewParameters } from '../../../../.storybook/overviewPreset'
 
-import { Avatar, type AvatarProps } from './index'
+import { Badge } from '../../Badge'
+
+import { Avatar, type AvatarProps } from '../index'
+
+import { AvatarOverview } from './AvatarOverview'
 
 type StoryArgs = Omit<AvatarProps, 'badge' | 'children' | 'source' | 'Icon'> & {
   readonly children: string
@@ -13,7 +17,7 @@ type StoryArgs = Omit<AvatarProps, 'badge' | 'children' | 'source' | 'Icon'> & {
 }
 
 const Icons = { IconUser, IconActivity }
-const localSource: number = require('./testImage.png')
+const localSource: number = require('../testImage.png')
 
 const brokenSource = { uri: 'file:///__avatar_missing__.png' }
 
@@ -120,6 +124,12 @@ const meta: Omit<Meta<StoryArgs>, 'component'> &
 export default meta
 
 type Story = StoryObj<StoryArgs>
+
+export const Overview: Story = {
+  tags: ['version:2.0', 'design:pending'],
+  parameters: overviewParameters,
+  render: () => <AvatarOverview imageSource={localSource} />,
+}
 
 const AvatarStory: Story = { tags: ['version:2.0', 'design:pending'] }
 export { AvatarStory as Avatar }
