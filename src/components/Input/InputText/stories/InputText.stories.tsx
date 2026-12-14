@@ -2,46 +2,37 @@ import { useArgs } from '@storybook/preview-api'
 import type { StoryObj } from '@storybook/react'
 import { useCallback, useEffect, useState } from 'react'
 
-import { inputDocumentationNotes } from '../../../../.storybook/inputDocumentation'
 import {
   getInputLabelProps,
   inputLabelControls,
   type InputLabelStoryArgs,
   type InputStoryMeta,
-} from '../../../../.storybook/inputLabelControls'
-import {
-  CaptionSeverity,
-  type CaptionSeverityProps,
-} from '../../CaptionSeverity'
+} from '../../../../../.storybook/inputLabelControls'
+import { overviewParameters } from '../../../../../.storybook/overviewPreset'
 
-import { Password } from './Password'
-import type { PasswordProps } from './types'
+import { InputText, type InputTextProps } from '../InputText'
 
-type StoryArgs = InputLabelStoryArgs<PasswordProps> & {
-  captionVariant: CaptionSeverityProps['variant']
-  captionShowIcon: boolean
-}
+import { InputTextOverview } from './InputTextOverview'
 
-const meta: InputStoryMeta<PasswordProps, StoryArgs> = {
-  title: 'Form Input/Password',
+type StoryArgs = InputLabelStoryArgs<InputTextProps>
+
+const meta = {
+  title: 'Form Input/InputText',
   tags: ['version:2.0', 'design:pending'],
-  component: Password,
+  component: InputText,
   args: {
     labelMode: 'label',
-    labelText: 'Пароль',
-    placeholder: 'Введите пароль',
+    labelText: 'Название',
+    placeholder: 'Введите текст',
     value: '',
     size: 'base',
     state: 'default',
-    toggleMask: true,
-    clearable: false,
+    clearable: true,
     disabled: false,
     readOnly: false,
     required: false,
     labelInfo: undefined,
     caption: 'Подсказка к полю',
-    captionVariant: 'base',
-    captionShowIcon: false,
   },
   argTypes: {
     ...inputLabelControls,
@@ -49,32 +40,28 @@ const meta: InputStoryMeta<PasswordProps, StoryArgs> = {
     value: { control: 'text' },
     size: { control: 'radio', options: ['small', 'base', 'large', 'xlarge'] },
     state: { control: 'radio', options: ['default', 'danger'] },
-    toggleMask: { control: 'boolean' },
     clearable: { control: 'boolean' },
     disabled: { control: 'boolean' },
     readOnly: { control: 'boolean' },
     required: { control: 'boolean' },
     caption: { control: 'text' },
-    captionVariant: {
-      control: 'select',
-      options: ['base', 'success', 'warning', 'danger', 'info'],
-      if: { arg: 'caption' },
-    },
-    captionShowIcon: { control: 'boolean', if: { arg: 'caption' } },
     onChangeText: { action: 'onChangeText' },
   },
   parameters: {
-    notes: inputDocumentationNotes.Password,
     controls: {
-      exclude: [
-        'onChangeText',
-        'ref',
-        'renderTextInput',
-        'style',
-        'inputStyle',
-        'editable',
-        'label',
-        'floatLabel',
+      include: [
+        'labelMode',
+        'labelText',
+        'placeholder',
+        'value',
+        'size',
+        'state',
+        'clearable',
+        'disabled',
+        'readOnly',
+        'required',
+        'labelInfo',
+        'caption',
       ],
     },
   },
@@ -83,8 +70,6 @@ const meta: InputStoryMeta<PasswordProps, StoryArgs> = {
       labelMode,
       labelText,
       labelInfo,
-      captionVariant,
-      captionShowIcon,
       onChangeText: onChangeTextAction,
       ...props
     } = args
@@ -104,30 +89,34 @@ const meta: InputStoryMeta<PasswordProps, StoryArgs> = {
     )
 
     return (
-      <Password
+      <InputText
         {...props}
         {...labelProps}
-        caption={
-          props.caption ? (
-            <CaptionSeverity
-              showIcon={captionShowIcon}
-              variant={captionVariant}
-            >
-              {props.caption}
-            </CaptionSeverity>
-          ) : undefined
-        }
         value={value}
         onChangeText={onChangeText}
       />
     )
   },
-}
+} satisfies InputStoryMeta<InputTextProps, StoryArgs>
 
 export default meta
 
 type Story = StoryObj<StoryArgs>
 
-const PasswordStory: Story = { name: 'Password' }
+const InputTextStory: Story = { name: 'InputText' }
 
-export { PasswordStory as Password }
+export { InputTextStory as InputText }
+
+export const Overview: StoryObj<{ tooltipText: string }> = {
+  args: {
+    tooltipText: 'Если домофон открывается по звонку, укажите номер квартиры.',
+  },
+  argTypes: { tooltipText: { control: 'text' } },
+  parameters: {
+    ...overviewParameters,
+    controls: {
+      include: [...overviewParameters.controls.include, 'tooltipText'],
+    },
+  },
+  render: ({ tooltipText }) => <InputTextOverview tooltipText={tooltipText} />,
+}

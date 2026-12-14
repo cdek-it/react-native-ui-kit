@@ -8,13 +8,17 @@ import { type ComponentType, createRef, type Ref, type useRef } from 'react'
 import type { TextInput, TextInputProps } from 'react-native'
 import type { MaskedTextInputProps } from 'react-native-advanced-input-mask'
 
-import { Masked } from '../InputTextMasked.stories'
+import { Masked } from '../stories/InputTextMasked.stories'
 
 const MaskedExample = Masked.render
 const mockUpdateArgs = jest.fn()
 
 jest.mock('@storybook/preview-api', () => ({
   useArgs: () => [{}, mockUpdateArgs],
+}))
+
+jest.mock('../../../../../.storybook/StoryLink', () => ({
+  StoryLink: () => null,
 }))
 
 jest.mock('react-native-advanced-input-mask', () => {
