@@ -82,6 +82,28 @@ describe('SelectButton', () => {
       expect(queryByTestId('SelectButton_AnimatedFrame')).toBeNull()
     })
 
+    test('сохраняет выбор при блокировке и разблокировке группы', async () => {
+      const { getByRole, rerender } = render(<TestComponent />)
+      const user = userEvent.setup()
+      const selected = () => getByRole('button', { selected: true })
+
+      await user.press(getByRole('button', { name: 'Вторая кнопка' }))
+      await waitFor(() =>
+        expect(selected()).toHaveAccessibleName('Вторая кнопка')
+      )
+
+      rerender(<TestComponent disabled />)
+
+      expect(selected()).toBeDisabled()
+
+      await user.press(getByRole('button', { name: 'Первая кнопка' }))
+
+      rerender(<TestComponent />)
+
+      expect(selected()).toBeEnabled()
+      expect(selected()).toHaveAccessibleName('Вторая кнопка')
+    })
+
     test('не вызывает onPress, если компонент недоступен', async () => {
       const mockedOnPress = jest.fn()
       const { getByRole } = render(
