@@ -1,16 +1,22 @@
 import Slider from '@react-native-community/slider'
 import { useArgs } from '@storybook/preview-api'
 import type { Meta, StoryObj } from '@storybook/react'
-import { IconArrowDownRight } from '@tabler/icons-react-native'
+import { IconList, IconMapPin } from '@tabler/icons-react-native'
 import { View } from 'react-native'
 import { useSharedValue } from 'react-native-reanimated'
 
-import { SelectButton, type SelectButtonProps } from './SelectButton'
+import {
+  overviewParameters,
+  overviewStyles,
+} from '../../../../.storybook/overviewPreset'
+
+import { SelectButton, type SelectButtonProps } from '../SelectButton'
+
+import { SelectButtonOverview } from './SelectButtonOverview'
 
 const buttons = [
-  { label: 'Кнопка', key: '1' },
-  { label: 'Выбрана', Icon: IconArrowDownRight, key: '2' },
-  { accessibilityLabel: 'Третья кнопка', Icon: IconArrowDownRight, key: '3' },
+  { label: 'Список', Icon: IconList, key: 'list' },
+  { label: 'Карта', Icon: IconMapPin, key: 'map' },
 ]
 
 type CommonProps = Pick<
@@ -22,10 +28,11 @@ const AnimatedExample = ({ buttons, ...props }: CommonProps) => {
   const position = useSharedValue(0)
 
   return (
-    <View style={{ gap: 16 }}>
+    <View style={overviewStyles.examples}>
       <SelectButton {...props} buttons={buttons} position={position} />
       <Slider
         accessibilityLabel='Позиция выбранного сегмента'
+        disabled={props.disabled}
         maximumValue={buttons.length - 1}
         minimumValue={0}
         step={0.1}
@@ -40,7 +47,7 @@ const AnimatedExample = ({ buttons, ...props }: CommonProps) => {
 
 const meta: Meta<typeof SelectButton> = {
   title: 'Form/SelectButton',
-  tags: ['design:pending'],
+  tags: ['version:2.0', 'design:pending'],
   component: SelectButton,
   args: { buttons, size: 'base', disabled: false },
   argTypes: {
@@ -48,12 +55,17 @@ const meta: Meta<typeof SelectButton> = {
     disabled: { control: 'boolean' },
     onPress: { action: 'onPress' },
   },
-  parameters: { controls: { include: ['size', 'disabled'] } },
+  parameters: { controls: { include: ['theme', 'size', 'disabled'] } },
 }
 
 export default meta
 
 type Story = StoryObj<typeof SelectButton>
+
+export const Overview: Story = {
+  parameters: overviewParameters,
+  render: () => <SelectButtonOverview />,
+}
 
 export const Uncontrolled: Story = { args: { initialIndex: 1 } }
 
@@ -64,7 +76,9 @@ export const Controlled: Story = {
       control: { type: 'range', min: 0, max: buttons.length - 1, step: 1 },
     },
   },
-  parameters: { controls: { include: ['size', 'disabled', 'selectedIndex'] } },
+  parameters: {
+    controls: { include: ['theme', 'size', 'disabled', 'selectedIndex'] },
+  },
   render: ({
     buttons,
     disabled,
@@ -94,5 +108,12 @@ export const Controlled: Story = {
 }
 
 export const Animated: Story = {
+  args: {
+    buttons: [
+      { key: 'day', label: 'День' },
+      { key: 'week', label: 'Неделя' },
+      { key: 'month', label: 'Месяц' },
+    ],
+  },
   render: (args) => <AnimatedExample {...args} />,
 }
