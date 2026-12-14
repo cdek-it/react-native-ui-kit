@@ -2,7 +2,11 @@ import type { Meta, StoryObj } from '@storybook/react'
 
 import { StyleSheet, View } from 'react-native'
 
-import { Skeleton } from './Skeleton'
+import { overviewParameters } from '../../../../.storybook/overviewPreset'
+
+import { Skeleton } from '../Skeleton'
+
+import { SkeletonOverview } from './SkeletonOverview'
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: 10 },
@@ -46,6 +50,12 @@ const meta: Meta<typeof Skeleton> = {
 export default meta
 
 type Story = StoryObj<typeof Skeleton>
+
+export const Overview: Story = {
+  tags: ['design:pending'],
+  parameters: overviewParameters,
+  render: () => <SkeletonOverview />,
+}
 
 const SkeletonStory: Story = {}
 
