@@ -32,6 +32,7 @@ type InputControlProps = Pick<
   readonly controller: ReturnType<typeof useInputTextController>
   readonly nativeProps: TextInputProps
   readonly isEditable: boolean
+  readonly isStandalone: boolean
   readonly variant: InputVisualVariant
   readonly isDanger: boolean
   readonly testID: string
@@ -41,6 +42,19 @@ type InputControlProps = Pick<
 const renderNativeInput = ({ inputRef, ...props }: RenderTextInputArgs) => (
   <TextInput {...props} ref={inputRef} />
 )
+
+const getNativeInputProps = (
+  { 'aria-label': _ariaLabel, ...props }: TextInputProps,
+  isStandalone: boolean,
+  variant: InputVisualVariant
+) => {
+  // Явная высота строки на iOS сбрасывает нативное многоточие в конце строки.
+  if (isStandalone && variant !== 'floating' && !props.multiline) {
+    props.lineBreakModeIOS ??= 'tail'
+  }
+
+  return props
+}
 
 // VoiceOver позволяет отключить hint, поэтому обязательность и ошибка входят в имя поля
 const getAccessibilityLabel = ({
@@ -79,6 +93,7 @@ export const InputControl = ({
   controller,
   nativeProps,
   isEditable,
+  isStandalone,
   variant,
   isDanger,
   testID,
@@ -90,18 +105,20 @@ export const InputControl = ({
   const isFloating = variant === 'floating'
   const hasActions = isClearVisible || !!trailingAction
   const placeholderLayout = usePlaceholderLayout()
-  const floatingLabel = useFloatingLabel(active, nativeProps)
+  const floatingLabel = useFloatingLabel(active, nativeProps, isStandalone)
+  const metrics = isFloating
+    ? floatingLabel.inputStyle
+    : styles.regularInput(variant, isStandalone)
   const textStyle = [
     styles.input,
-    isFloating ? styles.floatInput : styles[variant],
+    metrics,
     disabled && styles.disabledText,
     hasActions && styles.inputWithActions,
     isFloating && { paddingTop: floatingLabel.inputPaddingTop },
     inputStyle,
   ]
-  const { 'aria-label': _ariaLabel, ...inputNativeProps } = nativeProps
   const textInputProps: RenderTextInputArgs = {
-    ...inputNativeProps,
+    ...getNativeInputProps(nativeProps, isStandalone, variant),
     'aria-disabled': disabled,
     accessibilityLabel: getAccessibilityLabel({
       nativeProps,
@@ -139,6 +156,7 @@ export const InputControl = ({
             hasActions={hasActions}
             isDanger={isDanger}
             isRequired={required}
+            isStandalone={isStandalone}
             label={label}
             maxFontSizeMultiplier={nativeProps.maxFontSizeMultiplier}
             testID={makeTestId('FloatingLabel')}
@@ -155,7 +173,7 @@ export const InputControl = ({
         {(renderTextInput ?? renderNativeInput)(textInputProps)}
       </View>
       {hasActions ? (
-        <InputTrailingContent variant={variant}>
+        <InputTrailingContent paddingRight={metrics.paddingHorizontal}>
           {isClearVisible ? (
             <InputIconButton
               accessibilityLabel={inputStrings.clearButton}

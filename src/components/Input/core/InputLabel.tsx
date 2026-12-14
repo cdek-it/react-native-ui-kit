@@ -15,6 +15,7 @@ interface InputLabelProps extends Pick<
   'allowFontScaling' | 'maxFontSizeMultiplier'
 > {
   readonly label: string
+  readonly isStandalone: boolean
   readonly labelInfo?: InputLabelInfo
   readonly disabled?: boolean
   readonly isRequired?: boolean
@@ -27,6 +28,7 @@ interface InputLabelProps extends Pick<
 
 export const InputLabel = ({
   label,
+  isStandalone,
   labelInfo,
   disabled = false,
   isRequired,
@@ -79,7 +81,7 @@ export const InputLabel = ({
               accessible={false}
               importantForAccessibility='no-hide-descendants'
               pointerEvents='none'
-              style={[styles.label, styles.required, styles.labelRequired]}
+              style={[styles.label(isStandalone, true), styles.required]}
             >
               *
             </Text>
@@ -92,7 +94,7 @@ export const InputLabel = ({
             accessible={false}
             importantForAccessibility='no-hide-descendants'
             pointerEvents='none'
-            style={styles.label}
+            style={styles.label(isStandalone)}
           >
             {label}
           </Text>
@@ -102,7 +104,10 @@ export const InputLabel = ({
         <View
           collapsable={false}
           ref={labelInfo.iconRef}
-          style={[styles.labelInfo, floating && styles.floatLabelInfo]}
+          style={[
+            styles.labelInfo,
+            (floating || isStandalone) && styles.compactLabelInfo,
+          ]}
         >
           <SvgUniversal
             accessible={false}
@@ -125,10 +130,10 @@ export const InputLabel = ({
         style={[
           styles.floatLabel,
           {
-            left: styles.floatInput.paddingHorizontal,
+            left: floating.inputStyle.paddingHorizontal,
             right: hasActions
               ? styles.inputWithActions.paddingRight
-              : styles.floatInput.paddingHorizontal,
+              : floating.inputStyle.paddingHorizontal,
           },
           floating.animatedContainerStyle,
         ]}

@@ -1364,6 +1364,12 @@
       "readonlyBackground": "#2b2e33",
       "iconSize": 16,
       "borderWidth": 1,
+      "standalone": {
+        "paddingX": 12,
+        "floatPaddingBottom": 8,
+        "fontSize": 16,
+        "lineHeight": { "small": 18, "base": 20, "large": 22, "xlarge": 26 }
+      },
       "extXlg": { "fontSize": 20, "paddingX": 20, "paddingY": 14 },
       "invalidFocusRing": { "color": "rgba(232, 82, 68, 0.2)" }
     },

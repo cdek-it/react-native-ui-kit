@@ -31,6 +31,7 @@ export const Password = memo<PasswordProps>(
     return (
       <InputField
         {...props}
+        isStandalone
         autoCapitalize={autoCapitalize}
         autoCorrect={autoCorrect}
         clearable={clearable}

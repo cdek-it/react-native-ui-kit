@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
-import type { LayoutChangeEvent, TextInputProps } from 'react-native'
+import {
+  Platform,
+  type LayoutChangeEvent,
+  type TextInputProps,
+} from 'react-native'
 import {
   interpolate,
   useAnimatedStyle,
@@ -14,24 +18,36 @@ export const useFloatingLabel = (
   active: boolean,
   nativeProps: Pick<
     TextInputProps,
-    'allowFontScaling' | 'maxFontSizeMultiplier'
-  >
+    'allowFontScaling' | 'maxFontSizeMultiplier' | 'multiline'
+  >,
+  isStandalone: boolean
 ) => {
   const scale = useInputFontScale(nativeProps)
   const [labelHeight, setLabelHeight] = useState(0)
   const [containerHeight, setContainerHeight] = useState(0)
-  const animation = useSharedValue(0)
+  const animation = useSharedValue(active ? 1 : 0)
 
-  const label = styles.floatText(false)
-  const fontSize = label.fontSize
-  const lineHeight = label.lineHeight
+  // В UITextField строка высотой с кегль обрезает верх цифр и скобок.
+  const nativeLineHeight =
+    isStandalone && Platform.OS === 'ios' && !nativeProps.multiline
+  const inputStyle = styles.floatInput(isStandalone, nativeLineHeight)
+  const fontSize = styles.floatResting.fontSize
+  const lineHeight = styles.floatResting.lineHeight
   const reducedFontSize = styles.floatReduced.fontSize
   const reducedLineHeight = styles.floatReduced.lineHeight
-  const reducedTop = styles.floatReduced.top
-  const centeredOffset = (reducedTop - styles.floatInput.paddingBottom) / 2
+  const reducedHeight = reducedLineHeight * scale
+  const reservedHeight =
+    scale <= 1 ? reducedHeight : Math.max(reducedHeight, labelHeight)
+  const topInset = styles.floatReduced.top
+  const centeredOffset = (topInset - inputStyle.paddingBottom) / 2
+  // Центрируем две строки макета независимо от высоты нативного ввода.
+  const reducedTop =
+    nativeLineHeight && containerHeight
+      ? (containerHeight - reservedHeight - reducedHeight) / 2 + centeredOffset
+      : topInset
   const centeredTop = containerHeight
     ? (containerHeight - labelHeight) / 2 + centeredOffset
-    : styles.floatLabel.top
+    : styles.floatResting.top
 
   const animatedContainerStyle = useAnimatedStyle(() => ({
     top: interpolate(animation.value, [0, 1], [centeredTop, reducedTop]),
@@ -56,19 +72,13 @@ export const useFloatingLabel = (
     setContainerHeight(event.nativeEvent.layout.height)
   }, [])
 
-  const reducedHeight = reducedLineHeight * scale
-  const reservedHeight =
-    scale <= 1 ? reducedHeight : Math.max(reducedHeight, labelHeight)
-
   return {
     fontScale: scale,
+    inputStyle,
     animatedContainerStyle,
     animatedTextStyle,
     onLabelLayout,
     onContainerLayout,
-    inputPaddingTop: Math.max(
-      styles.floatInput.paddingTop,
-      reducedTop + reservedHeight
-    ),
+    inputPaddingTop: Math.max(inputStyle.paddingTop, topInset + reservedHeight),
   }
 }
