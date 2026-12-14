@@ -19,6 +19,7 @@ import { useInputTextController } from './useInputTextController'
 
 type InputFieldProps = InputNativeProps &
   InputLabelProps & {
+    readonly isStandalone?: boolean
     readonly leftAddon?: ReactNode
     readonly rightAddon?: ReactNode
     readonly renderTrailingAction?: (variant: InputVisualVariant) => ReactNode
@@ -81,6 +82,7 @@ export const InputField = ({
   style,
   inputStyle,
   renderTextInput,
+  isStandalone = false,
   leftAddon,
   rightAddon,
   renderTrailingAction,
@@ -114,6 +116,7 @@ export const InputField = ({
           infoTestID={makeTestId('LabelInfo')}
           isDanger={danger}
           isRequired={required}
+          isStandalone={isStandalone}
           label={label}
           labelInfo={labelInfo}
           maxFontSizeMultiplier={nativeProps.maxFontSizeMultiplier}
@@ -147,6 +150,7 @@ export const InputField = ({
             inputStyle={inputStyle}
             isDanger={danger}
             isEditable={isEditable}
+            isStandalone={isStandalone}
             label={labelText}
             nativeProps={nativeProps}
             renderTextInput={renderTextInput}

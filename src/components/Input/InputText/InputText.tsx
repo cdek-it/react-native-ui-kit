@@ -16,5 +16,5 @@ export type { InputTextProps } from './types'
  * @link https://www.figma.com/design/Q1BWgZ7zoV5UzlBOnjW0cM/?node-id=25176-76770
  */
 export const InputText = memo<InputTextProps>((props) => (
-  <InputField {...props} />
+  <InputField {...props} isStandalone />
 ))

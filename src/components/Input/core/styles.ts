@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native-unistyles'
 
-import type { InputVisualVariant } from './types'
+import type { InputTextSize, InputVisualVariant } from './types'
 
 export const styles = StyleSheet.create(({ components, semantic, fonts }) => ({
   root: { gap: semantic.dimension.space[100] },
@@ -66,43 +66,51 @@ export const styles = StyleSheet.create(({ components, semantic, fonts }) => ({
     padding: semantic.dimension.space.none,
   },
   inputWithActions: { paddingRight: semantic.dimension.space.none },
-  small: {
-    fontSize: components.inputtext.root.sm.fontSize,
-    paddingHorizontal: components.inputtext.root.sm.paddingX,
-    paddingVertical: components.inputtext.root.sm.paddingY,
+  regularInput: (size: InputTextSize, isStandalone: boolean) => {
+    const root = components.inputtext.root
+    const field = components.inputtext.extend.standalone
+    const metrics = {
+      small: root.sm,
+      base: {
+        fontSize: fonts.fontSize[300],
+        paddingX: root.paddingX,
+        paddingY: root.paddingY,
+      },
+      large: root.lg,
+      xlarge: components.inputtext.extend.extXlg,
+    }[size]
+
+    return {
+      fontSize:
+        isStandalone && size !== 'small' ? field.fontSize : metrics.fontSize,
+      lineHeight: isStandalone ? field.lineHeight[size] : undefined,
+      paddingHorizontal: isStandalone ? field.paddingX : metrics.paddingX,
+      paddingVertical: metrics.paddingY,
+    }
   },
-  base: {
-    fontSize: fonts.fontSize[300],
-    paddingHorizontal: components.inputtext.root.paddingX,
-    paddingVertical: components.inputtext.root.paddingY,
-  },
-  large: {
-    fontSize: components.inputtext.root.lg.fontSize,
-    paddingHorizontal: components.inputtext.root.lg.paddingX,
-    paddingVertical: components.inputtext.root.lg.paddingY,
-  },
-  xlarge: {
-    fontSize: components.inputtext.extend.extXlg.fontSize,
-    paddingHorizontal: components.inputtext.extend.extXlg.paddingX,
-    paddingVertical: components.inputtext.extend.extXlg.paddingY,
-  },
-  floatInput: {
+  floatInput: (isStandalone: boolean, nativeLineHeight: boolean) => ({
     fontSize: fonts.fontSize[200],
     fontWeight: fonts.fontWeight.regular,
-    lineHeight: fonts.lineHeight[200],
+    lineHeight: nativeLineHeight ? undefined : fonts.lineHeight[200],
     paddingHorizontal: semantic.dimension.space[350],
     paddingTop: semantic.dimension.space[300] + fonts.lineHeight[200],
-    paddingBottom: components.floatlabel.inside.input.paddingBottom,
-  },
-  label: {
+    paddingBottom: isStandalone
+      ? components.inputtext.extend.standalone.floatPaddingBottom
+      : components.floatlabel.inside.input.paddingBottom,
+  }),
+  label: (isStandalone: boolean, required = false) => ({
     fontFamily: fonts.fontFamily.base,
-    fontSize: fonts.fontSize[200],
+    fontSize: required
+      ? isStandalone
+        ? fonts.fontSize[100]
+        : fonts.fontSize[300]
+      : fonts.fontSize[200],
     fontWeight: fonts.fontWeight.regular,
-    lineHeight: fonts.lineHeight[400],
+    lineHeight: isStandalone ? fonts.lineHeight[200] : fonts.lineHeight[400],
     letterSpacing: fonts.letterSpacing[500],
     color: semantic.colorScheme.color.fg.default,
     flexShrink: 1,
-  },
+  }),
   labelRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -116,18 +124,14 @@ export const styles = StyleSheet.create(({ components, semantic, fonts }) => ({
   },
   // Color/Service/text-danger из Figma соответствует strong-цвету ошибки в обеих темах
   required: { color: semantic.colorScheme.color.border.status.danger.strong },
-  labelRequired: { fontSize: fonts.fontSize[300] },
   floatLabel: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: semantic.dimension.space[50],
     position: 'absolute',
-    top: components.floatlabel.root.positionY,
     paddingVertical: semantic.dimension.space.none,
   },
   floatText: (isDanger: boolean, isRequired = false) => ({
-    fontSize: fonts.fontSize[200],
-    lineHeight: fonts.lineHeight[400],
     fontFamily: fonts.fontFamily.base,
     color:
       isDanger || isRequired
@@ -136,30 +140,26 @@ export const styles = StyleSheet.create(({ components, semantic, fonts }) => ({
     includeFontPadding: false,
     flexShrink: 1,
   }),
+  // Эти значения применяет только Reanimated, иначе смена темы сбрасывает положение подписи.
+  floatResting: {
+    top: components.floatlabel.root.positionY,
+    fontSize: fonts.fontSize[200],
+    lineHeight: fonts.lineHeight[400],
+  },
   floatReduced: {
     top: semantic.dimension.space[300],
-    paddingVertical: semantic.dimension.space.none,
     fontSize: components.floatlabel.root.active.fontSize,
     lineHeight: fonts.lineHeight[200],
-    fontFamily: fonts.fontFamily.base,
   },
-  floatLabelInfo: {
+  compactLabelInfo: {
     width: semantic.dimension.size[400],
     height: semantic.dimension.size[400],
   },
-  trailingContent: (variant: InputVisualVariant) => ({
+  trailingContent: (paddingRight: number) => ({
     flexDirection: 'row',
     alignItems: 'stretch',
     paddingLeft: semantic.dimension.space[100],
-    paddingRight:
-      variant === 'floating'
-        ? semantic.dimension.space[350]
-        : {
-            small: components.inputtext.root.sm.paddingX,
-            base: components.inputtext.root.paddingX,
-            large: components.inputtext.root.lg.paddingX,
-            xlarge: components.inputtext.extend.extXlg.paddingX,
-          }[variant],
+    paddingRight,
     gap: semantic.dimension.space[100],
   }),
   iconButton: { justifyContent: 'center', alignItems: 'center' },

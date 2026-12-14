@@ -12,6 +12,20 @@ import { InputText, type RenderTextInputArgs } from '../..'
 import { CaptionSeverity } from '../../../CaptionSeverity'
 
 describe('InputText: новый API', () => {
+  test('сохраняет многоточие в конце одной строки на iOS и учитывает заданный режим обрезки', () => {
+    const { getByLabelText, rerender } = render(<InputText label='Адрес' />)
+
+    expect(getByLabelText('Адрес')).toHaveProp('lineBreakModeIOS', 'tail')
+
+    rerender(<InputText label='Адрес' lineBreakModeIOS='middle' />)
+
+    expect(getByLabelText('Адрес')).toHaveProp('lineBreakModeIOS', 'middle')
+
+    rerender(<InputText multiline label='Адрес' />)
+
+    expect(getByLabelText('Адрес')).not.toHaveProp('lineBreakModeIOS', 'tail')
+  })
+
   test('разделяет label, placeholder и произвольный caption', () => {
     const { getByText, queryByRole, getByTestId } = render(
       <InputText

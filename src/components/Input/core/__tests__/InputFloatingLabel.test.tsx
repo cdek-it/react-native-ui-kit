@@ -1,5 +1,11 @@
-import { fireEvent, render, userEvent } from '@testing-library/react-native'
+import {
+  fireEvent,
+  render,
+  userEvent,
+  waitFor,
+} from '@testing-library/react-native'
 import type { useWindowDimensions } from 'react-native'
+import { getAnimatedStyle } from 'react-native-reanimated'
 
 import { InputText, type InputTextSize } from '../..'
 
@@ -15,6 +21,25 @@ const mockFontScale = (fontScale: number) =>
 describe('Input: floating label', () => {
   afterEach(() => {
     jest.restoreAllMocks()
+  })
+
+  test('сразу поднимает подпись заполненного поля и возвращает её на ту же высоту после очистки и повторного ввода', async () => {
+    const props = { floatLabel: 'Город', testID: 'CityInput' }
+    const { getByTestId, rerender } = render(
+      <InputText {...props} value='Казань' />
+    )
+    const label = getByTestId('CityInputFloatingLabel', {
+      includeHiddenElements: true,
+    })
+    const raisedTop = getAnimatedStyle(label).top
+
+    rerender(<InputText {...props} value='' />)
+    await waitFor(() =>
+      expect(label).not.toHaveAnimatedStyle({ top: raisedTop })
+    )
+
+    rerender(<InputText {...props} value='Самара' />)
+    await waitFor(() => expect(label).toHaveAnimatedStyle({ top: raisedTop }))
   })
 
   test('сохраняет ввод при изменении масштаба обычной подписи без перезапуска', async () => {

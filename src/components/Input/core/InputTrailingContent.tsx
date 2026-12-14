@@ -2,16 +2,15 @@ import type { ReactNode } from 'react'
 import { View } from 'react-native'
 
 import { styles } from './styles'
-import type { InputVisualVariant } from './types'
 
 interface InputTrailingContentProps {
-  readonly variant: InputVisualVariant
+  readonly paddingRight: number
   readonly children: ReactNode
 }
 
 export const InputTrailingContent = ({
-  variant,
+  paddingRight,
   children,
 }: InputTrailingContentProps) => (
-  <View style={styles.trailingContent(variant)}>{children}</View>
+  <View style={styles.trailingContent(paddingRight)}>{children}</View>
 )
