@@ -30,7 +30,7 @@ const DEFAULT_ANIMATION_DURATION = 200 // ms
 
 interface SelectButtonBaseProps
   extends AccessibilityProps, Pick<ViewProps, 'testID'> {
-  /** Массив кнопок. Должен содержать как минимум 2 кнопки. */
+  /** Минимум два сегмента. Для сегмента без текста задайте accessibilityLabel. */
   buttons: Array<
     Pick<
       SelectButtonItemProps,
@@ -38,10 +38,10 @@ interface SelectButtonBaseProps
     > & { key: string }
   >
 
-  /** true - если кнопки недоступны для нажатия */
+  /** Блокирует всю группу и скрывает выделение, сохраняя выбор. */
   disabled?: boolean
 
-  /** Вызывается при нажатии на кнопку */
+  /** Передаёт индекс нажатого сегмента, в том числе при повторном нажатии. */
   onPress?: (index: number) => void
 
   /**
@@ -254,6 +254,7 @@ const SelectButtonStrict = memo<StrictSelectButtonProps>(
         {!disabled && (
           <Animated.View
             key={frameKey}
+            pointerEvents='none'
             style={[styles.frame, framePositionStyle]}
             testID='SelectButton_AnimatedFrame'
           />
@@ -264,19 +265,19 @@ const SelectButtonStrict = memo<StrictSelectButtonProps>(
 )
 
 /**
- * Используется для маркировки элементов интерфейса
- * @see https://www.figma.com/design/4TYeki0MDLhfPGJstbIicf/UI-kit-PrimeFace-(DS)?node-id=484-4921
- * @see https://www.figma.com/design/Q1BWgZ7zoV5UzlBOnjW0cM/UI-Kit--DS--v2.1?node-id=24035-56
+ * Выбор одного варианта из группы сегментов. По умолчанию выбран первый.
+ * @see https://www.figma.com/design/Q1BWgZ7zoV5UzlBOnjW0cM/Extra-UI-Kit--DS---alpha-?node-id=24035-56
  */
 export const SelectButton = memo<SelectButtonProps>((props) => (
   <SelectButtonStrict {...normalizeSelectButtonProps(props)} />
 ))
 
-const styles = StyleSheet.create(({ components }) => ({
+const styles = StyleSheet.create(({ components, semantic }) => ({
   container: {
     flexDirection: 'row',
-    padding: components.selectbutton.extend.paddingX,
-    gap: components.selectbutton.extend.paddingX,
+    paddingHorizontal: components.selectbutton.extend.paddingX,
+    paddingVertical: components.selectbutton.extend.paddingY,
+    gap: components.selectbutton.extend.gap,
     borderRadius: components.selectbutton.root.borderRadius,
     backgroundColor: components.selectbutton.colorScheme.extend.background,
   },
@@ -286,6 +287,22 @@ const styles = StyleSheet.create(({ components }) => ({
     bottom: components.selectbutton.extend.paddingY,
     borderRadius: components.selectbutton.extend.ext.borderRadius,
     backgroundColor: components.selectbutton.extend.checkedBackground,
+    borderWidth: semantic.dimension.borderWidth[100],
+    borderColor: components.selectbutton.extend.checkedBorderColor,
+    boxShadow: [
+      {
+        offsetX: semantic.dimension.size.none,
+        offsetY: semantic.dimension.size.none,
+        blurRadius: semantic.dimension.size[50],
+        color: semantic.colorScheme.color.shadow.subtle,
+      },
+      {
+        offsetX: semantic.dimension.size.none,
+        offsetY: semantic.dimension.size[50],
+        blurRadius: semantic.dimension.size[100],
+        color: semantic.colorScheme.color.shadow.default,
+      },
+    ],
     zIndex: -1,
   },
 }))

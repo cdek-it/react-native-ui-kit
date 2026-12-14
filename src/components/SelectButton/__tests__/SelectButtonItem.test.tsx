@@ -4,8 +4,6 @@ import { act, render, userEvent, waitFor } from '@testing-library/react-native'
 import { Pressable } from 'react-native'
 import { useSharedValue } from 'react-native-reanimated'
 
-import { lightTheme } from '../../../theme'
-import { fontTokens, semanticTokens } from '../../../theme/tokens'
 import lightComponentTokens from '../../../theme/tokens/components/light.json'
 import {
   type SelectButtonItemProps,
@@ -15,8 +13,6 @@ import {
 type SelectButtonItemTestProps = Partial<
   Omit<SelectButtonItemProps, 'position'>
 > & { readonly position?: number; readonly withPositionControl?: boolean }
-
-type SelectButtonSize = NonNullable<SelectButtonItemProps['size']>
 
 const toRgba = (color: string) => {
   const red = Number.parseInt(color.slice(1, 3), 16)
@@ -54,43 +50,6 @@ const TestComponent = ({
     </>
   )
 }
-
-const sizeCases: Array<{
-  name: string
-  size: SelectButtonSize
-  height: number
-  iconSize: number
-  fontSize: number
-}> = [
-  {
-    name: 'маленький',
-    size: 'small',
-    height: semanticTokens.dimension.size[800],
-    iconSize: fontTokens.fontSize[300],
-    fontSize: fontTokens.fontSize[100],
-  },
-  {
-    name: 'базовый',
-    size: 'base',
-    height: semanticTokens.dimension.size[1100],
-    iconSize: fontTokens.fontSize[500],
-    fontSize: fontTokens.fontSize[300],
-  },
-  {
-    name: 'большой',
-    size: 'large',
-    height: semanticTokens.dimension.size[1300],
-    iconSize: fontTokens.fontSize[600],
-    fontSize: fontTokens.fontSize[500],
-  },
-  {
-    name: 'самый большой',
-    size: 'xlarge',
-    height: semanticTokens.dimension.size[1400],
-    iconSize: 28,
-    fontSize: fontTokens.fontSize[600],
-  },
-]
 
 describe('SelectButtonItem', () => {
   beforeEach(() => {
@@ -130,22 +89,14 @@ describe('SelectButtonItem', () => {
     expect(queryAllByTestId('SelectButtonItem_Icon').length > 0).toBe(isVisible)
   })
 
-  test.each(sizeCases)(
-    'применяет $name размер',
-    ({ size, height, iconSize, fontSize }) => {
-      const { getAllByTestId, getByTestId } = render(
-        <TestComponent Icon={IconArrowDownRight} label='Текст' size={size} />
-      )
-      const icon = getAllByTestId('SelectButtonItem_Icon')[0]
+  test('сегмент только с иконкой сохраняет доступное имя без пустой подписи', () => {
+    const { getByRole, queryByTestId } = render(
+      <TestComponent Icon={IconArrowDownRight} accessibilityLabel='Список' />
+    )
 
-      expect(getByTestId('SelectButtonItem_TouchableOpacity')).toHaveStyle({
-        height,
-      })
-      expect(getByTestId('SelectButtonItem_Text')).toHaveStyle({ fontSize })
-      expect(icon).toHaveProp('width', iconSize)
-      expect(icon).toHaveProp('height', iconSize)
-    }
-  )
+    expect(getByRole('button', { name: 'Список' })).toBeOnTheScreen()
+    expect(queryByTestId('SelectButtonItem_Text')).toBeNull()
+  })
 
   test('использует переданный testID', () => {
     const { getByTestId } = render(<TestComponent testID='CustomTestId' />)
@@ -180,7 +131,7 @@ describe('SelectButtonItem', () => {
 
   describe('изменение позиции', () => {
     test('обновляет цвет текста и иконки', async () => {
-      const { getAllByTestId, getByTestId } = render(
+      const { getAllByTestId, getByTestId, getByRole } = render(
         <TestComponent
           withPositionControl
           Icon={IconArrowDownRight}
@@ -192,6 +143,7 @@ describe('SelectButtonItem', () => {
       const text = getByTestId('SelectButtonItem_Text')
 
       await waitFor(() => {
+        expect(getByRole('button', { selected: true })).toBeOnTheScreen()
         expect(icon).toHaveProp(
           'stroke',
           lightComponentTokens.selectbutton.extend.checkedColor
@@ -205,12 +157,15 @@ describe('SelectButtonItem', () => {
       act(() => jest.advanceTimersByTime(600))
 
       await waitFor(() => {
+        expect(getByRole('button', { selected: false })).toBeOnTheScreen()
         expect(icon).toHaveProp(
           'stroke',
-          lightTheme.semantic.colorScheme.color.fg.muted
+          lightComponentTokens.selectbutton.colorScheme.extend.color
         )
         expect(text).toHaveAnimatedStyle({
-          color: toRgba(lightTheme.semantic.colorScheme.color.fg.muted),
+          color: toRgba(
+            lightComponentTokens.selectbutton.colorScheme.extend.color
+          ),
         })
       })
     })

@@ -1,5 +1,5 @@
-import { memo, useMemo, useState } from 'react'
-import { TouchableOpacity, type ViewProps } from 'react-native'
+import { memo, useState } from 'react'
+import { Pressable, type ViewProps } from 'react-native'
 import Animated, {
   interpolateColor,
   type SharedValue,
@@ -7,7 +7,7 @@ import Animated, {
   useAnimatedStyle,
 } from 'react-native-reanimated'
 
-import { StyleSheet } from 'react-native-unistyles'
+import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 import { scheduleOnRN } from 'react-native-worklets'
 
 import { type SvgSource, SvgUniversal } from '../../utils/SvgUniversal'
@@ -50,10 +50,16 @@ export interface SelectButtonItemProps extends Pick<
   Icon?: SvgSource
 }
 
+const iconSizes = {
+  small: 'sm',
+  base: 'md',
+  large: 'lg',
+  xlarge: 'xlg',
+} as const
+
 /**
  * Дочерний элемент компонента SelectButton. Не используется отдельно от SelectButton.
- * @see https://www.figma.com/design/4TYeki0MDLhfPGJstbIicf/UI-kit-PrimeFace-(DS)?node-id=481-4393
- * @see https://www.figma.com/design/Q1BWgZ7zoV5UzlBOnjW0cM/UI-Kit--DS--v2.1?node-id=24035-56
+ * @see https://www.figma.com/design/Q1BWgZ7zoV5UzlBOnjW0cM/Extra-UI-Kit--DS---alpha-?node-id=24035-56
  */
 export const SelectButtonItem = memo<SelectButtonItemProps>(
   ({
@@ -69,150 +75,134 @@ export const SelectButtonItem = memo<SelectButtonItemProps>(
     showIcon = true,
     Icon,
   }) => {
-    const sizeMap = useMemo(
-      () => ({
-        small: { icon: styles.iconSmall, label: styles.labelSmall },
-        base: { icon: styles.iconBase, label: styles.labelBase },
-        large: { icon: styles.iconLarge, label: styles.labelLarge },
-        xlarge: { icon: styles.iconXLarge, label: styles.labelXLarge },
-      }),
-      []
-    )
-
-    const iconSize = sizeMap[size].icon
-    const labelFontSize = sizeMap[size].label
-
-    // Extract primitive color values before the worklet closure to avoid
-    // capturing the unistyles HostObject (non-serializable) in the worklet.
-    const textColor = styles.textColor.color
-    const checkedTextColor = styles.checkedTextColor.color
-
-    const animatedColorStyle = useAnimatedStyle(() => {
-      return {
-        color: interpolateColor(
-          position.value,
-          [index - 1, index, index + 1],
-          [textColor, checkedTextColor, textColor]
-        ),
-      }
-    })
-
+    const { theme } = useUnistyles()
+    const { selectbutton, togglebutton } = theme.components
+    const [hovered, setHovered] = useState(false)
     const [isSelected, setIsSelected] = useState(false)
+    styles.useVariants({ size })
+
+    const iconSize = selectbutton.extend.iconSize[iconSizes[size]]
+    const textColor = selectbutton.colorScheme.extend.color
+    const checkedTextColor = selectbutton.extend.checkedColor
+    const disabledTextColor = togglebutton.colorScheme.root.disabledColor
+    const iconColor = disabled
+      ? togglebutton.colorScheme.icon.disabledColor
+      : isSelected
+        ? checkedTextColor
+        : textColor
+
+    const animatedColorStyle = useAnimatedStyle(() => ({
+      color: disabled
+        ? disabledTextColor
+        : interpolateColor(
+            position.value,
+            [index - 1, index, index + 1],
+            [textColor, checkedTextColor, textColor]
+          ),
+    }))
 
     useAnimatedReaction(
-      () => position.value,
-      (value, prevValue) => {
-        if (value !== prevValue) {
-          scheduleOnRN(setIsSelected, value === index)
+      () => position.value === index,
+      (selected, previous) => {
+        if (selected !== previous) {
+          scheduleOnRN(setIsSelected, selected)
         }
       }
     )
 
     return (
-      <TouchableOpacity
+      <Pressable
         accessibilityLabel={accessibilityLabel}
         accessibilityRole='button'
         accessibilityState={{ disabled, selected: isSelected }}
         disabled={disabled}
         style={[
           styles.container,
-          styles[size],
-          disabled && styles.disabledContainer,
+          hovered && !isSelected && !disabled && styles.hovered,
         ]}
         testID={testID || 'SelectButtonItem_TouchableOpacity'}
+        onHoverIn={() => setHovered(true)}
+        onHoverOut={() => setHovered(false)}
         onLayout={onLayout}
         onPress={onPress}
       >
         {Icon && showIcon ? (
           <SvgUniversal
-            {...iconSize}
+            color={iconColor}
+            height={iconSize}
             source={Icon}
             testID='SelectButtonItem_Icon'
-            uniProps={({ components, semantic }) => {
-              return {
-                color: disabled
-                  ? semantic.colorScheme.color.border.neutral.strong
-                  : isSelected
-                    ? components.selectbutton.extend.checkedColor
-                    : semantic.colorScheme.color.fg.muted,
-              }
-            }}
+            width={iconSize}
           />
         ) : null}
-        <Animated.Text
-          numberOfLines={1}
-          style={[
-            styles.label,
-            labelFontSize,
-            styles.textColor,
-            disabled ? styles.disabledTextColor : animatedColorStyle,
-          ]}
-          testID='SelectButtonItem_Text'
-        >
-          {label}
-        </Animated.Text>
-      </TouchableOpacity>
+        {label ? (
+          <Animated.Text
+            style={[styles.label, animatedColorStyle]}
+            testID='SelectButtonItem_Text'
+          >
+            {label}
+          </Animated.Text>
+        ) : null}
+      </Pressable>
     )
   }
 )
 
-// Осознанный обход слоя components: цвет невыбранного пункта — семантическая
-// роль «приглушённый текст». Собственного токена у selectbutton нет, а то же
-// значение приходит в tabs.tab.color и menu.item.color.
 const styles = StyleSheet.create(({ components, semantic, fonts }) => ({
   container: {
     flex: 1,
+    minWidth: 0,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: components.selectbutton.extend.gap,
-    borderWidth: semantic.dimension.borderWidth[100],
-    borderColor: 'transparent',
-  },
-  small: { height: semantic.dimension.size[800] },
-  base: { height: semantic.dimension.size[1100] },
-  large: {
-    height: semantic.dimension.size[1300],
-    gap: components.selectbutton.extend.gap,
-  },
-  xlarge: {
-    height: semantic.dimension.size[1400],
-    gap: components.selectbutton.extend.gap,
-  },
-  disabledContainer: {
     borderRadius: components.selectbutton.extend.ext.borderRadius,
-    borderWidth: semantic.dimension.borderWidth[100],
-    borderColor: semantic.colorScheme.color.border.neutral.strong,
+    paddingHorizontal: semantic.dimension.space[400],
+    gap: components.togglebutton.root.gap,
+    variants: {
+      size: {
+        small: { paddingVertical: semantic.dimension.space[100] },
+        base: { paddingVertical: semantic.dimension.space[200] },
+        large: {
+          paddingHorizontal: semantic.dimension.space[700],
+          paddingVertical: semantic.dimension.space[400],
+          gap: components.togglebutton.extend.ext.gap,
+        },
+        xlarge: {
+          paddingHorizontal: semantic.dimension.space[700],
+          paddingVertical: semantic.dimension.space[600],
+          gap: components.togglebutton.extend.ext.gap,
+        },
+      },
+    },
   },
-  iconSmall: {
-    width: components.selectbutton.extend.iconSize.sm,
-    height: components.selectbutton.extend.iconSize.sm,
-  },
-  iconBase: {
-    width: components.selectbutton.extend.iconSize.md,
-    height: components.selectbutton.extend.iconSize.md,
-  },
-  iconLarge: {
-    width: components.selectbutton.extend.iconSize.lg,
-    height: components.selectbutton.extend.iconSize.lg,
-  },
-  // Токена iconSize для xlarge в дизайн-системе нет — размер взят semantic-ролью.
-  iconXLarge: {
-    width: semantic.dimension.size[800],
-    height: semantic.dimension.size[800],
+  hovered: {
+    backgroundColor: components.togglebutton.colorScheme.root.hoverBackground,
   },
   label: {
     flexShrink: 1,
+    textAlign: 'center',
+    fontFamily: fonts.fontFamily.base,
     fontWeight: fonts.fontWeight.demibold,
-    fontFamily: fonts.fontFamily.heading,
-  },
-  labelSmall: { fontSize: fonts.fontSize[100] },
-  labelBase: { fontSize: fonts.fontSize[300] },
-  labelLarge: { fontSize: fonts.fontSize[500] },
-  labelXLarge: { fontSize: fonts.fontSize[600] },
-  textColor: { color: components.selectbutton.colorScheme.extend.color },
-  checkedTextColor: { color: components.selectbutton.extend.checkedColor },
-  disabledTextColor: {
-    color: semantic.colorScheme.color.border.neutral.strong,
+    includeFontPadding: false,
+    variants: {
+      size: {
+        small: {
+          fontSize: fonts.fontSize[200],
+          lineHeight: fonts.lineHeight[250],
+        },
+        base: {
+          fontSize: fonts.fontSize[300],
+          lineHeight: fonts.lineHeight[400],
+        },
+        large: {
+          fontSize: fonts.fontSize[400],
+          lineHeight: fonts.lineHeight[500],
+        },
+        xlarge: {
+          fontSize: fonts.fontSize[500],
+          lineHeight: fonts.lineHeight[600],
+        },
+      },
+    },
   },
 }))
