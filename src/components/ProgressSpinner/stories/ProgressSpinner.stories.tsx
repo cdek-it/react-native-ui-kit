@@ -2,7 +2,11 @@ import type { Meta, StoryObj } from '@storybook/react'
 import { View } from 'react-native'
 import { StyleSheet } from 'react-native-unistyles'
 
-import { ProgressSpinner } from './ProgressSpinner'
+import { overviewParameters } from '../../../../.storybook/overviewPreset'
+
+import { ProgressSpinner } from '../ProgressSpinner'
+
+import { ProgressSpinnerOverview } from './ProgressSpinnerOverview'
 
 const sizes = ['small', 'base', 'large', 'xlarge'] as const
 
@@ -21,6 +25,11 @@ const meta: Meta<typeof ProgressSpinner> = {
 export default meta
 
 type Story = StoryObj<typeof ProgressSpinner>
+
+export const Overview: Story = {
+  parameters: overviewParameters,
+  render: () => <ProgressSpinnerOverview />,
+}
 
 const ProgressSpinnerStory: Story = {
   render: (args) => (
