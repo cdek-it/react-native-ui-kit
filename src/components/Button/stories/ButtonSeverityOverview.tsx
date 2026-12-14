@@ -2,10 +2,12 @@ import { IconCircleCheck } from '@tabler/icons-react-native'
 import { ScrollView, View } from 'react-native'
 import { StyleSheet } from 'react-native-unistyles'
 
+import { StoryLink } from '../../../../.storybook/StoryLink'
 import { overviewStyles } from '../../../../.storybook/overviewPreset'
 
 import { Body, Title } from '../../Typography'
 
+import { Button } from '../Button'
 import { ButtonSeverity } from '../ButtonSeverity'
 import type { ButtonSeverityProps } from '../types'
 
@@ -13,25 +15,25 @@ const severityExamples = [
   {
     severity: 'info',
     title: 'Info',
-    description: 'Информационное действие.',
+    description: 'Показывает подробности или справку.',
     label: 'Показать условия',
   },
   {
     severity: 'success',
     title: 'Success',
-    description: 'Положительный акцент при подтверждении.',
+    description: 'Подтверждает положительный результат.',
     label: 'Подтвердить получение',
   },
   {
     severity: 'warning',
     title: 'Warning',
-    description: 'Действие, перед которым важно обратить внимание на риск.',
+    description: 'Позволяет продолжить после предупреждения.',
     label: 'Продолжить без проверки',
   },
   {
     severity: 'danger',
     title: 'Danger',
-    description: 'Удаление, отзыв или другое необратимое действие.',
+    description: 'Запускает необратимое действие.',
     label: 'Удалить черновик',
   },
 ] satisfies ReadonlyArray<{
@@ -42,82 +44,100 @@ const severityExamples = [
 }>
 
 const appearanceExamples = [
-  { appearance: 'filled', description: 'Самый заметный акцент' },
-  { appearance: 'outlined', description: 'Акцент с обводкой' },
-  { appearance: 'text', description: 'Лёгкий акцент' },
+  { appearance: 'filled', description: 'С заливкой' },
+  { appearance: 'outlined', description: 'С обводкой' },
+  { appearance: 'text', description: 'Текстовая' },
 ] satisfies ReadonlyArray<{
   appearance: NonNullable<ButtonSeverityProps['appearance']>
   description: string
 }>
 
 export const ButtonSeverityOverview = () => (
-  <ScrollView contentContainerStyle={[overviewStyles.content, styles.content]}>
+  <ScrollView
+    contentContainerStyle={[overviewStyles.content, overviewStyles.sections]}
+  >
     <View style={overviewStyles.column}>
       <Body paragraph>
-        ButtonSeverity выделяет действие по его смыслу. Цвет помогает понять
-        назначение кнопки до нажатия.
+        Сначала выберите, насколько заметной должна быть кнопка. Затем подберите
+        цвет по смыслу действия.
       </Body>
     </View>
 
-    <View style={[overviewStyles.column, styles.section]}>
-      <Title accessibilityRole='header' level='h4'>
-        Смысл действия
-      </Title>
-      {severityExamples.map(({ severity, title, description, label }) => (
-        <View key={severity} style={styles.example}>
-          <View style={styles.textBlock}>
-            <Body size='base' weight='bold'>
-              {title}
-            </Body>
-            <Body paragraph size='base'>
-              {description}
-            </Body>
-          </View>
-          <ButtonSeverity label={label} severity={severity} />
-        </View>
-      ))}
-      <Body paragraph size='base' style={styles.note}>
-        Для нейтрального действия используйте обычную кнопку. Для перехода
-        используйте ссылку.
-      </Body>
-    </View>
-
-    <View style={[overviewStyles.column, styles.section]}>
-      <View style={styles.textBlock}>
+    <View style={[overviewStyles.column, overviewStyles.section]}>
+      <View style={overviewStyles.sectionHeader}>
         <Title accessibilityRole='header' level='h4'>
           Оформление
         </Title>
         <Body paragraph size='base'>
-          У одного и того же действия может быть разная заметность в зависимости
-          от его роли на экране.
+          Заливка выделяет главное действие. Для менее заметного подойдут
+          обводка или текст без фона.
         </Body>
       </View>
-      {appearanceExamples.map(({ appearance, description }) => (
-        <View key={appearance} style={styles.example}>
-          <Body size='base'>{description}</Body>
-          <ButtonSeverity
-            appearance={appearance}
-            label='Подтвердить получение'
-            severity='success'
-          />
-        </View>
-      ))}
-      <Body size='base' style={styles.note}>
-        Размер кнопки по умолчанию — базовый.
+      <View style={overviewStyles.examples}>
+        {appearanceExamples.map(({ appearance, description }) => (
+          <View key={appearance} style={styles.example}>
+            <Body size='base'>{description}</Body>
+            <ButtonSeverity
+              appearance={appearance}
+              label='Подтвердить получение'
+              severity='success'
+            />
+          </View>
+        ))}
+      </View>
+      <Body size='base' style={overviewStyles.note}>
+        Размеры те же, что у <StoryLink to='Button' />. По умолчанию — base.
       </Body>
     </View>
 
-    <View style={[overviewStyles.column, styles.section]}>
-      <View style={styles.textBlock}>
+    <View style={[overviewStyles.column, overviewStyles.section]}>
+      <Title accessibilityRole='header' level='h4'>
+        Смысл действия
+      </Title>
+      <View style={overviewStyles.examples}>
+        {severityExamples.map(({ severity, title, description, label }) => (
+          <View key={severity} style={styles.example}>
+            <View style={overviewStyles.sectionHeader}>
+              <Body size='base' weight='bold'>
+                {title}
+              </Body>
+              <Body paragraph size='base'>
+                {description}
+              </Body>
+            </View>
+            <ButtonSeverity label={label} severity={severity} />
+          </View>
+        ))}
+      </View>
+      <Body paragraph size='base' style={overviewStyles.note}>
+        Для обычного действия подойдёт <StoryLink to='Button' />, для перехода —{' '}
+        <StoryLink label='ссылка' to='Anchor' />.
+      </Body>
+    </View>
+
+    <View style={[overviewStyles.column, overviewStyles.section]}>
+      <Title accessibilityRole='header' level='h4'>
+        Сочетание с обычной кнопкой
+      </Title>
+      <View style={styles.pair}>
+        <ButtonSeverity label='Удалить' severity='danger' />
+        <Button label='Отмена' variant='tertiary' />
+      </View>
+      <Body paragraph size='base' style={overviewStyles.note}>
+        Перед удалением объясните последствия и дайте возможность отменить
+        действие. Акцент оставьте на одной кнопке.
+      </Body>
+    </View>
+    <View style={[overviewStyles.column, overviewStyles.section]}>
+      <View style={overviewStyles.sectionHeader}>
         <Title accessibilityRole='header' level='h4'>
           Текст и иконка
         </Title>
         <Body paragraph size='base'>
-          Иконка уточняет действие. Её можно поставить перед текстом, после
-          текста или показать отдельно.
+          Иконку можно поставить до или после текста или оставить без подписи.
         </Body>
       </View>
-      <View style={styles.examples}>
+      <View style={styles.example}>
         <ButtonSeverity
           Icon={IconCircleCheck}
           label='Подтвердить получение'
@@ -136,13 +156,14 @@ export const ButtonSeverityOverview = () => (
           severity='success'
         />
       </View>
-      <Body paragraph size='base' style={styles.note}>
-        Иконка настраивается отдельно от цвета. Для кнопки с одной иконкой
-        задайте доступное имя действия. Нажатие работает по всей площади кнопки.
+      <Body paragraph size='base' style={overviewStyles.note}>
+        Иконку выбирают отдельно от цвета. Кнопке без подписи нужны{' '}
+        <StoryLink label='подсказка' to='Tooltip' /> и доступное имя. Нажатие
+        работает по всей площади кнопки.
       </Body>
     </View>
 
-    <View style={[overviewStyles.column, styles.section]}>
+    <View style={[overviewStyles.column, overviewStyles.section]}>
       <Title accessibilityRole='header' level='h4'>
         Состояния
       </Title>
@@ -156,9 +177,9 @@ export const ButtonSeverityOverview = () => (
           label='Подтвердить получение'
           severity='success'
         />
-        <Body paragraph size='base' style={styles.note}>
-          Во время загрузки кнопка блокирует повторные нажатия. Лоудер занимает
-          место иконки. Подпись задаёт экран.
+        <Body paragraph size='base' style={overviewStyles.note}>
+          Лоудер заменяет иконку. Повторные нажатия заблокированы. Подпись
+          задаёт экран.
         </Body>
       </View>
       <View style={styles.example}>
@@ -166,9 +187,9 @@ export const ButtonSeverityOverview = () => (
           Недоступное действие
         </Body>
         <ButtonSeverity disabled label='Подтвердить заказ' severity='success' />
-        <Body paragraph size='base' style={styles.note}>
-          Если действие можно разблокировать, подскажите следующий шаг.
-          Например, «Сначала выберите заказ».
+        <Body paragraph size='base' style={overviewStyles.note}>
+          Подскажите, как сделать действие доступным. Например, «Сначала
+          выберите заказ».
         </Body>
       </View>
     </View>
@@ -176,10 +197,10 @@ export const ButtonSeverityOverview = () => (
 )
 
 const styles = StyleSheet.create(({ semantic }) => ({
-  content: { gap: semantic.dimension.space[800] },
-  section: { gap: semantic.dimension.space[500] },
-  example: { gap: semantic.dimension.space[200], alignItems: 'flex-start' },
-  textBlock: { gap: semantic.dimension.space[100] },
-  examples: { gap: semantic.dimension.space[200], alignItems: 'flex-start' },
-  note: { color: semantic.colorScheme.color.fg.subtle },
+  example: { alignItems: 'flex-start', gap: semantic.dimension.space[200] },
+  pair: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: semantic.dimension.space[350],
+  },
 }))

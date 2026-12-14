@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ScrollView, View } from 'react-native'
-import { StyleSheet } from 'react-native-unistyles'
 
+import { StoryLink } from '../../../../.storybook/StoryLink'
 import { overviewStyles } from '../../../../.storybook/overviewPreset'
 
 import { CaptionSeverity } from '../../CaptionSeverity'
@@ -34,7 +34,7 @@ const RequiredSelectionExamples = () => {
 
   return (
     <>
-      <View style={styles.list}>
+      <View style={overviewStyles.section}>
         <Body size='base' weight='bold'>
           Ошибка одного флажка
         </Body>
@@ -53,14 +53,14 @@ const RequiredSelectionExamples = () => {
           onCheckedChange={setConsent}
         />
       </View>
-      <View style={styles.list}>
-        <View style={styles.header}>
+      <View style={overviewStyles.section}>
+        <View style={overviewStyles.sectionHeader}>
           <Body size='base' weight='bold'>
             Ошибка обязательной группы
           </Body>
-          <Body paragraph size='base' style={styles.note}>
-            Ошибка относится ко всей группе. Выделите все варианты и покажите
-            одно сообщение под ними.
+          <Body paragraph size='base' style={overviewStyles.note}>
+            Если ничего не выбрано, выделите все флажки и покажите одно
+            сообщение под группой.
           </Body>
         </View>
         <Body size='base' weight='bold'>
@@ -92,19 +92,21 @@ export const CheckboxOverview = ({
   onCheckedChange,
   onPress,
 }: Pick<CheckboxProps, 'onCheckedChange' | 'onPress'>) => (
-  <ScrollView contentContainerStyle={[overviewStyles.content, styles.content]}>
+  <ScrollView
+    contentContainerStyle={[overviewStyles.content, overviewStyles.sections]}
+  >
     <View style={overviewStyles.column}>
       <Body paragraph>
-        Флажок подходит для независимого выбора, согласия или выбора нескольких
-        пунктов из списка.
+        Флажком подтверждают согласие в форме. В списке можно отметить несколько
+        пунктов независимо друг от друга.
       </Body>
     </View>
 
-    <View style={[overviewStyles.column, styles.section]}>
+    <View style={[overviewStyles.column, overviewStyles.section]}>
       <Title accessibilityRole='header' level='h4'>
         Подпись и пояснение
       </Title>
-      <View style={styles.list}>
+      <View style={overviewStyles.section}>
         <CheckboxExample
           isInitiallyChecked
           label='Присылать уведомления о заказах'
@@ -115,48 +117,58 @@ export const CheckboxOverview = ({
         />
         <CheckboxExample label='Присылать уведомления об изменениях даты и времени доставки' />
       </View>
-      <Body paragraph size='base' style={styles.note}>
-        Нажатие на флажок или любую часть его подписи меняет выбор.
+      <Body paragraph size='base' style={overviewStyles.note}>
+        Нажатие в любом месте строки меняет выбор.
       </Body>
+      <StoryLink
+        isStandalone
+        label='Варианты CaptionSeverity'
+        to='CaptionSeverity'
+      />
     </View>
 
-    <View style={[overviewStyles.column, styles.section]}>
-      <Title accessibilityRole='header' level='h4'>
-        Группа флажков
-      </Title>
+    <View style={[overviewStyles.column, overviewStyles.section]}>
+      <View style={overviewStyles.sectionHeader}>
+        <Title accessibilityRole='header' level='h4'>
+          Группа флажков
+        </Title>
+        <Body paragraph size='base'>
+          Минус у «Выбрать всё» означает, что отмечена часть пунктов.
+        </Body>
+      </View>
       <CheckboxGroupExample
         onCheckedChange={onCheckedChange}
         onPress={onPress}
       />
-      <Body paragraph size='base' style={styles.note}>
-        Готовой группы в UI Kit нет. Соберите её из отдельных Checkbox.
+      <Body paragraph size='base' style={overviewStyles.note}>
+        В UI Kit нет готовой группы. Соберите её из отдельных Checkbox.
       </Body>
     </View>
 
-    <View style={[overviewStyles.column, styles.section]}>
-      <View style={styles.header}>
-        <Title accessibilityRole='header' level='h4'>
-          Недоступное состояние
-        </Title>
-        <Body paragraph size='base'>
-          При блокировке флажок сохраняет своё значение.
-        </Body>
+    <View style={[overviewStyles.column, overviewStyles.section]}>
+      <Title accessibilityRole='header' level='h4'>
+        Недоступное состояние
+      </Title>
+      <View style={overviewStyles.section}>
+        <Checkbox checked disabled label='Сообщать о статусе заказа' />
+        <Checkbox disabled label='Сообщать о новых предложениях' />
       </View>
-      <View style={styles.list}>
-        <Checkbox checked disabled label='О статусе заказа' />
-        <Checkbox disabled label='О новых предложениях' />
-      </View>
+      <Body paragraph size='base' style={overviewStyles.note}>
+        При блокировке выбор сохраняется.
+      </Body>
     </View>
 
-    <View style={[overviewStyles.column, styles.section]}>
+    <View style={[overviewStyles.column, overviewStyles.section]}>
       <Title accessibilityRole='header' level='h4'>
         Проверка выбора
       </Title>
-      <RequiredSelectionExamples />
+      <View style={overviewStyles.examples}>
+        <RequiredSelectionExamples />
+      </View>
     </View>
 
-    <View style={[overviewStyles.column, styles.section]}>
-      <View style={styles.header}>
+    <View style={[overviewStyles.column, overviewStyles.section]}>
+      <View style={overviewStyles.sectionHeader}>
         <Title accessibilityRole='header' level='h4'>
           Составные карточки
         </Title>
@@ -169,18 +181,10 @@ export const CheckboxOverview = ({
         onCheckedChange={onCheckedChange}
         onPress={onPress}
       />
-      <Body paragraph size='base' style={styles.note}>
+      <Body paragraph size='base' style={overviewStyles.note}>
         Checkbox можно использовать без встроенной подписи. В этом примере
         область нажатия — вся карточка.
       </Body>
     </View>
   </ScrollView>
 )
-
-const styles = StyleSheet.create(({ semantic }) => ({
-  content: { gap: semantic.dimension.space[800] },
-  section: { gap: semantic.dimension.space[500] },
-  header: { gap: semantic.dimension.space[100] },
-  list: { gap: semantic.dimension.space[200] },
-  note: { color: semantic.colorScheme.color.fg.subtle },
-}))

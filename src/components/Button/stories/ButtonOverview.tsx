@@ -6,14 +6,15 @@ import {
   IconShoppingCart,
 } from '@tabler/icons-react-native'
 import { type ReactNode, useRef, useState } from 'react'
-import { ScrollView, View } from 'react-native'
+import { ScrollView, Text, View } from 'react-native'
 import { StyleSheet } from 'react-native-unistyles'
 
+import { StoryLink } from '../../../../.storybook/StoryLink'
 import { overviewStyles } from '../../../../.storybook/overviewPreset'
 
 import { Badge } from '../../Badge'
 import { Tooltip } from '../../Tooltip'
-import { Body, Caption, Title } from '../../Typography'
+import { Body, Title } from '../../Typography'
 
 import { Button } from '../Button'
 import type { ButtonBaseVariant, ButtonProps, ButtonSize } from '../types'
@@ -44,37 +45,9 @@ const variantGroups = [
 
 const sizes = ['small', 'base', 'large', 'xlarge'] satisfies ButtonSize[]
 
-const usageRules = [
-  {
-    title: 'Сохраняйте высоту при изменении ширины',
-    description:
-      'Ширину кнопки можно подстроить под контейнер. Для изменения высоты выберите другой размер.',
-  },
-  {
-    title: 'Подпись действия',
-    description:
-      'Коротко назовите действие и его результат. Начинайте подпись с заглавной буквы без капслока и точки в конце.',
-  },
-  {
-    title: 'Единый термин',
-    description:
-      'Одно действие называем одинаково в пределах сценария. Не чередуйте «Удалить», «Убрать» и «Стереть» для одной операции. Не используйте жаргон.',
-  },
-  {
-    title: 'Дайте кнопке с иконкой доступное имя',
-    description:
-      'Для кнопки с одной иконкой используйте узнаваемый символ и задайте доступное имя действия. Включите в него значение бейджа, если оно важно.',
-  },
-  {
-    title: 'Различайте действие, выбор и переключение',
-    description:
-      'Используйте Button для действия, ToggleButton для включения режима и SelectButton для выбора одного варианта.',
-  },
-]
-
 interface ButtonExampleProps {
   readonly title: string
-  readonly description: string
+  readonly description: ReactNode
   readonly children: ReactNode
 }
 
@@ -83,8 +56,8 @@ const ButtonExample = ({
   description,
   children,
 }: ButtonExampleProps) => (
-  <View style={styles.example}>
-    <View style={styles.textBlock}>
+  <View style={overviewStyles.section}>
+    <View style={overviewStyles.sectionHeader}>
       <Title accessibilityRole='header' level='h4'>
         {title}
       </Title>
@@ -105,7 +78,12 @@ const ButtonLabelExample = ({ onPress }: ButtonOverviewProps) => {
 
   return (
     <ButtonExample
-      description='На узком экране сократите подпись, сохранив смысл. Если места для текста всё ещё мало, используйте узнаваемую иконку с подсказкой.'
+      description={
+        <Text>
+          Если места мало, сократите подпись или оставьте узнаваемую иконку с{' '}
+          <StoryLink label='подсказкой' to='Tooltip' />.
+        </Text>
+      }
       title='Иконка и длинная подпись'
     >
       <View style={[styles.sample, styles.fullRow]}>
@@ -134,10 +112,10 @@ const ButtonLabelExample = ({ onPress }: ButtonOverviewProps) => {
           }}
         />
       </View>
-      <Caption color='secondary' style={styles.fullRow}>
-        При нехватке места подпись переносится, так текст действия остается
-        виден даже при увеличенном шрифте.
-      </Caption>
+      <Body paragraph size='base' style={[styles.fullRow, overviewStyles.note]}>
+        При нехватке места подпись переносится. Текст действия остаётся виден
+        даже при увеличенном шрифте.
+      </Body>
       <Tooltip
         anchorRef={anchorRef}
         isVisible={tooltipVisible}
@@ -149,17 +127,25 @@ const ButtonLabelExample = ({ onPress }: ButtonOverviewProps) => {
 }
 
 export const ButtonOverview = ({ onPress }: ButtonOverviewProps) => (
-  <ScrollView contentContainerStyle={[overviewStyles.content, styles.content]}>
+  <ScrollView
+    contentContainerStyle={[overviewStyles.content, overviewStyles.sections]}
+  >
     <View style={overviewStyles.column}>
       <Body paragraph>
-        Button запускает действие. Кнопкой можно отправить форму, подтвердить
-        операцию или открыть диалог.
+        Кнопка запускает действие, например отправляет форму или открывает{' '}
+        <StoryLink label='диалог' to='Dialog' />.
       </Body>
     </View>
 
-    <View style={[overviewStyles.column, styles.section]}>
+    <View style={[overviewStyles.column, overviewStyles.sections]}>
       <ButtonExample
-        description='В одном блоке выделяйте одно действие. К primary или secondary подбирайте дополнение с меньшим акцентом.'
+        description={
+          <Text>
+            В одном блоке выделите главное действие. Рядом с primary или
+            secondary поставьте менее заметную кнопку. Цвет по смыслу действия
+            можно выбрать в <StoryLink to='ButtonSeverity' />.
+          </Text>
+        }
         title='Варианты и сочетания'
       >
         {variantGroups.map(({ name, buttons }) => (
@@ -175,7 +161,7 @@ export const ButtonOverview = ({ onPress }: ButtonOverviewProps) => (
       </ButtonExample>
 
       <ButtonExample
-        description='По умолчанию используется base.'
+        description='По умолчанию — base. Ширину можно менять отдельно, высоту задаёт размер.'
         title='Размеры'
       >
         {sizes.map((size) => (
@@ -187,14 +173,19 @@ export const ButtonOverview = ({ onPress }: ButtonOverviewProps) => (
       </ButtonExample>
 
       <ButtonExample
-        description='Существенное условие подписки можно вынести в короткое пояснение рядом.'
+        description='Сумму укажите на кнопке, условия оплаты — рядом.'
         title='Цена и условия'
       >
-        <Button label='Оплатить 1 200 ₽' onPress={onPress} />
+        <View style={styles.sample}>
+          <Button label='Оплатить 1 200 ₽' onPress={onPress} />
+          <Body paragraph size='base' style={overviewStyles.note}>
+            За год подписки без автопродления
+          </Body>
+        </View>
       </ButtonExample>
 
       <ButtonExample
-        description='Подпись процесса пишите как «Сохраняем…», «Отправляем…». Не обещайте успех до завершения фразами «Сохранено» и «Отправлено».'
+        description='Пока действие не завершилось, назовите процесс.'
         title='Состояния'
       >
         <View style={styles.sample}>
@@ -209,13 +200,24 @@ export const ButtonOverview = ({ onPress }: ButtonOverviewProps) => (
           <Body size='base'>Недоступно</Body>
           <Button disabled Icon={IconDeviceFloppy} label='Сохранить' />
         </View>
-        <Caption color='secondary' style={styles.fullRow}>
-          В состоянии загрузки - лоудер заменяет иконку
-        </Caption>
+        <Body
+          paragraph
+          size='base'
+          style={[styles.fullRow, overviewStyles.note]}
+        >
+          При загрузке лоудер заменяет иконку, а кнопка блокирует повторные
+          нажатия.
+        </Body>
       </ButtonExample>
 
       <ButtonExample
-        description='Иконка уточняет действие. Бейдж может показать счётчик, например число товаров в корзине.'
+        description={
+          <Text>
+            Иконка может стоять до или после текста. Для кнопки без подписи
+            задайте доступное имя и включите в него важное значение{' '}
+            <StoryLink label='бейджа' to='Badge' />.
+          </Text>
+        }
         title='Иконки и бейдж'
       >
         <Button
@@ -243,30 +245,10 @@ export const ButtonOverview = ({ onPress }: ButtonOverviewProps) => (
 
       <ButtonLabelExample onPress={onPress} />
     </View>
-
-    <View style={[overviewStyles.column, styles.section]}>
-      <Title accessibilityRole='header' level='h2'>
-        Как использовать
-      </Title>
-      {usageRules.map(({ title, description }) => (
-        <View key={title} style={styles.textBlock}>
-          <Title accessibilityRole='header' level='h4'>
-            {title}
-          </Title>
-          <Body paragraph size='base'>
-            {description}
-          </Body>
-        </View>
-      ))}
-    </View>
   </ScrollView>
 )
 
 const styles = StyleSheet.create(({ semantic }) => ({
-  content: { gap: semantic.dimension.space[800] },
-  section: { gap: semantic.dimension.space[500] },
-  example: { gap: semantic.dimension.space[200] },
-  textBlock: { gap: semantic.dimension.space[100] },
   preview: {
     flexDirection: 'row',
     flexWrap: 'wrap',
