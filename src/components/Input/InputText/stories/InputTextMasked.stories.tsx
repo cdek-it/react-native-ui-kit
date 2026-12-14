@@ -1,76 +1,24 @@
 import { useArgs } from '@storybook/preview-api'
 import type { StoryObj } from '@storybook/react'
-import {
-  createContext,
-  type Ref,
-  useCallback,
-  useContext,
-  useEffect,
-  useImperativeHandle,
-  useRef,
-  useState,
-} from 'react'
-import { TextInput, View, type TextInputProps } from 'react-native'
-import { MaskedTextInput } from 'react-native-advanced-input-mask'
+import { useCallback, useEffect, useState } from 'react'
+import { View } from 'react-native'
 import { StyleSheet } from 'react-native-unistyles'
 
 import {
   getInputLabelProps,
   type InputLabelStoryArgs,
   type InputStoryMeta,
-} from '../../../../.storybook/inputLabelControls'
-import { Body } from '../../Typography'
-import type { RenderTextInputArgs } from '../core/types'
+} from '../../../../../.storybook/inputLabelControls'
+import { overviewParameters } from '../../../../../.storybook/overviewPreset'
 
-import { InputText, type InputTextProps } from './InputText'
+import { Body } from '../../../Typography'
+import { InputText, type InputTextProps } from '../InputText'
+
 import inputTextMeta from './InputText.stories'
+import { InputTextMaskedOverview } from './InputTextMaskedOverview'
+import { MaskedControl, phoneMask } from './MaskedControl'
 
 type StoryArgs = InputLabelStoryArgs<InputTextProps> & { mask: string }
-
-const NativeInputRefContext = createContext<Ref<TextInput>>(null)
-
-const NativeInput = ({
-  ref: maskedRef,
-  ...props
-}: TextInputProps & { readonly ref?: Ref<TextInput> }) => {
-  const inputRef = useContext(NativeInputRefContext)
-  const nativeRef = useRef<TextInput>(null)
-
-  // У MaskedTextInput свой ограниченный ref; InputText сохраняет нативный TextInput.
-  useImperativeHandle<TextInput | null, TextInput | null>(
-    inputRef,
-    () => nativeRef.current
-  )
-  useImperativeHandle<TextInput | null, TextInput | null>(
-    maskedRef,
-    () => nativeRef.current
-  )
-
-  return <TextInput {...props} ref={nativeRef} />
-}
-
-const MaskedControl = ({
-  inputRef,
-  onChangeText,
-  onMaskResult,
-  ...props
-}: RenderTextInputArgs & {
-  readonly mask: string
-  readonly onMaskResult: (formatted: string, extracted: string) => void
-}) => (
-  <NativeInputRefContext.Provider value={inputRef}>
-    <MaskedTextInput
-      {...props}
-      autocomplete={false}
-      autocompleteOnFocus={false}
-      renderTextInputComponent={NativeInput}
-      onChangeText={(formatted, extracted) => {
-        onMaskResult(formatted, extracted)
-        onChangeText?.(formatted)
-      }}
-    />
-  </NativeInputRefContext.Provider>
-)
 
 const meta = {
   ...inputTextMeta,
@@ -81,17 +29,13 @@ const meta = {
     labelText: 'Значение',
     placeholder: 'Введите значение',
     caption: '',
-    mask: '+7 ([000]) [000]-[00]-[00]',
+    mask: phoneMask,
   },
   argTypes: {
     ...inputTextMeta.argTypes,
     mask: {
       control: 'radio',
-      options: [
-        '+7 ([000]) [000]-[00]-[00]',
-        '[00]/[00]/[0000]',
-        '[000]-[000]',
-      ],
+      options: [phoneMask, '[00]/[00]/[0000]', '[000]-[000]'],
       description:
         'Параметр примера для стороннего MaskedTextInput; не свойство InputText.',
     },
@@ -181,6 +125,11 @@ const MaskedStory = {
 } satisfies StoryObj<StoryArgs>
 
 export { MaskedStory as Masked }
+
+export const Overview: StoryObj<StoryArgs> = {
+  parameters: overviewParameters,
+  render: () => <InputTextMaskedOverview />,
+}
 
 const styles = StyleSheet.create(({ semantic }) => ({
   example: { gap: semantic.dimension.space[200] },

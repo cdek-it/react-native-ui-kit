@@ -5,20 +5,23 @@ import { useCallback, useEffect, useState } from 'react'
 
 import { Alert } from 'react-native'
 
-import { inputDocumentationNotes } from '../../../../.storybook/inputDocumentation'
+import { inputDocumentationNotes } from '../../../../../.storybook/inputDocumentation'
 import {
   getInputLabelProps,
   inputLabelControls,
   type InputLabelStoryArgs,
   type InputStoryMeta,
-} from '../../../../.storybook/inputLabelControls'
+} from '../../../../../.storybook/inputLabelControls'
+import { overviewParameters } from '../../../../../.storybook/overviewPreset'
 import {
   CaptionSeverity,
   type CaptionSeverityProps,
-} from '../../CaptionSeverity'
+} from '../../../CaptionSeverity'
 
-import { InputGroup, type InputGroupProps } from './InputGroup'
-import { InputGroupAddon } from './InputGroupAddon'
+import { InputGroup, type InputGroupProps } from '../InputGroup'
+import { InputGroupAddon } from '../InputGroupAddon'
+
+import { InputGroupOverview } from './InputGroupOverview'
 
 const searchOrder = () =>
   Alert.alert('Поиск заказа', 'Нажата кнопка дополнения')
@@ -166,6 +169,11 @@ const meta = {
 export default meta
 
 type Story = StoryObj<StoryArgs>
+
+export const Overview: Story = {
+  parameters: overviewParameters,
+  render: () => <InputGroupOverview />,
+}
 
 const InputGroupStory: Story = { name: 'InputGroup' }
 
