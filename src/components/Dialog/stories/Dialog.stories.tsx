@@ -4,6 +4,8 @@ import { useState } from 'react'
 import { ScrollView } from 'react-native'
 import { StyleSheet } from 'react-native-unistyles'
 
+import { overviewParameters } from '../../../../.storybook/overviewPreset'
+
 import { Button } from '../../Button'
 
 import { Dialog as DialogView, type DialogProps } from '../Dialog'
@@ -11,7 +13,7 @@ import { DialogActions, type DialogAction } from '../DialogActions'
 import { DialogComponent } from '../DialogComponent'
 import { DialogHeader, type DialogHeaderProps } from '../DialogHeader'
 
-import { DialogInputExample } from './DialogInputExample'
+import { DialogOverview } from './DialogOverview'
 import { DialogStoryBody, type DialogBodyVariant } from './DialogStoryBody'
 
 type ActionIconPosition = NonNullable<DialogAction['iconPosition']> | 'none'
@@ -264,17 +266,12 @@ export default meta
 
 type Story = StoryObj<DialogStoryArgs>
 
-export const Dialog: Story = {}
-
-export const WithInput: Story = {
-  name: 'Dialog with input',
-  render: () => <DialogInputExample />,
-  parameters: {
-    controls: { include: [] },
-    notes:
-      'Пример управления клавиатурой на стороне потребителя: Modal и KeyboardAvoidingView из React Native с DialogComponent. Dialog не реализует это поведение.',
-  },
+export const Overview: Story = {
+  parameters: overviewParameters,
+  render: () => <DialogOverview />,
 }
+
+export const Dialog: Story = {}
 
 const styles = StyleSheet.create(({ semantic }) => ({
   container: { alignItems: 'center', gap: semantic.dimension.size[450] },
