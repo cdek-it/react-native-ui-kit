@@ -205,8 +205,7 @@ export const ButtonOverview = ({ onPress }: ButtonOverviewProps) => (
           size='base'
           style={[styles.fullRow, overviewStyles.note]}
         >
-          При загрузке лоудер заменяет иконку, а кнопка блокирует повторные
-          нажатия.
+          Индикатор загрузки заменяет иконку. Повторные нажатия заблокированы.
         </Body>
       </ButtonExample>
 
