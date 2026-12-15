@@ -1323,9 +1323,9 @@
     "extend": { "borderWidth": 1, "iconSize": 16 },
     "colorScheme": {
       "addon": {
-        "background": "#56595f",
+        "background": "#404348",
         "borderColor": "#56595f",
-        "color": "#85888e"
+        "color": "#a2a5a9"
       }
     },
     "addon": { "borderRadius": 14, "padding": 10, "minWidth": 272 }
