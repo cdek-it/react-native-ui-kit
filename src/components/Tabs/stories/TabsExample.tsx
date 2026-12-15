@@ -85,7 +85,9 @@ export const TabsExample = ({
       {...props}
       activeIndex={activeIndex}
       contentContainerStyle={
-        withCustomSpacing ? styles.customList : styles.list
+        withCustomSpacing
+          ? styles.customList
+          : !(props.scrollable && props.showNavButtons) && styles.list
       }
       items={items.map(({ content, ...item }) => item)}
       tabStyle={withCustomSpacing ? styles.customTab : undefined}
