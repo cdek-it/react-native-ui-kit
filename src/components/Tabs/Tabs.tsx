@@ -1,36 +1,23 @@
-import { memo, useEffect, useState } from 'react'
+import { memo } from 'react'
 import {
   type AccessibilityProps,
-  type LayoutChangeEvent,
-  PixelRatio,
   ScrollView,
   View,
   type ViewProps,
 } from 'react-native'
-import Animated, {
-  useAnimatedStyle,
-  useSharedValue,
-  withTiming,
-} from 'react-native-reanimated'
-import { StyleSheet, useUnistyles } from 'react-native-unistyles'
+import { StyleSheet } from 'react-native-unistyles'
 
-import {
-  TabItem,
-  TabItemMeasurement,
-  type TabItemProps,
-} from './TabItem/TabItem'
+import { hasTabBadge, TabItem, TabItemMeasurement } from './TabItem'
+import { TabsIndicator } from './TabsIndicator'
 import { TabsNavButton } from './TabsNavButton'
+import type { TabItemData } from './types'
+import { useEqualTabWidth, useTabsLayout } from './useTabsLayout'
 import { useTabsScroll } from './useTabsScroll'
 
 export interface TabsProps
   extends AccessibilityProps, Pick<ViewProps, 'testID' | 'onLayout' | 'style'> {
   /** Вкладки со стабильными ключами, подписями и необязательными иконкой, badge и testID */
-  items: Array<
-    Pick<
-      TabItemProps,
-      'Icon' | 'label' | 'badge' | 'testID' | 'accessibilityLabel'
-    > & { key: string }
-  >
+  items: TabItemData[]
   /** Индекс выбранной вкладки */
   activeIndex: number
   /** Сообщает индекс другой нажатой вкладки. Выбор меняется только через activeIndex */
@@ -49,11 +36,6 @@ export interface TabsProps
   contentContainerStyle?: ViewProps['style']
   /** Общие стили кнопок вкладок, включая внутренние отступы. Применяются после стандартных стилей */
   tabStyle?: ViewProps['style']
-}
-
-interface TabLayout {
-  x: number
-  width: number
 }
 
 /**
@@ -77,53 +59,19 @@ export const Tabs = memo<TabsProps>(
     testID,
     ...rest
   }) => {
-    const { theme } = useUnistyles()
-    const [tabsLayouts, setTabsLayouts] = useState<Record<string, TabLayout>>(
-      {}
-    )
+    const { layout: positions, onTabLayout } = useTabsLayout(items, activeIndex)
     const measureWidth = layout === 'equal' && scrollable
-    const { equalWidth, handleContentLayout } = useEqualTabWidth(
+    const { equalWidth, onMeasure } = useEqualTabWidth(
       items,
       measureWidth,
       minTabWidth
     )
-    const getLayout = (item: TabsProps['items'][number] | undefined) =>
-      item && tabsLayouts[item.key]
-    const firstLayout = getLayout(items.at(0))
-    const lastLayout = getLayout(items.at(-1))
-    const activeLayout = getLayout(items[activeIndex])
-    const activeLeft = activeLayout?.x ?? 0
-    const activeWidth = activeLayout?.width ?? 0
-    const lineLeft = useSharedValue(0)
-    const lineWidth = useSharedValue(0)
-    const duration = theme.components.tabs.root.transitionDuration
     const scroll = useTabsScroll({
       scrollable,
       showNavButtons,
-      activeLeft,
-      activeWidth,
+      activeLeft: positions.active?.x ?? 0,
+      activeWidth: positions.active?.width ?? 0,
     })
-
-    const animatedStyles = useAnimatedStyle(() => ({
-      width: lineWidth.value,
-      left: lineLeft.value,
-    }))
-
-    useEffect(() => {
-      lineLeft.value = withTiming(activeLeft, { duration })
-      lineWidth.value = withTiming(activeWidth, { duration })
-    }, [activeLeft, activeWidth, duration, lineLeft, lineWidth])
-
-    const handleTabLayout = (event: LayoutChangeEvent, key: string) => {
-      const { x, width } = event.nativeEvent.layout
-      setTabsLayouts((current) => {
-        const previous = current[key]
-
-        if (previous?.x === x && previous.width === width) return current
-
-        return { ...current, [key]: { x, width } }
-      })
-    }
 
     return (
       <View
@@ -147,12 +95,13 @@ export const Tabs = memo<TabsProps>(
             >
               {items.map(({ key, label, Icon, badge }) => (
                 <TabItemMeasurement
-                  Icon={Icon}
-                  badge={badge}
+                  hasBadge={hasTabBadge(badge)}
+                  hasIcon={Boolean(Icon)}
                   key={key}
                   label={label}
                   style={tabStyle}
-                  onLayout={(event) => handleContentLayout(event, key)}
+                  tabKey={key}
+                  onMeasure={onMeasure}
                 />
               ))}
             </View>
@@ -167,6 +116,7 @@ export const Tabs = memo<TabsProps>(
           <ScrollView
             horizontal
             contentContainerStyle={[styles.list, contentContainerStyle]}
+            keyboardShouldPersistTaps='handled'
             ref={scroll.scrollRef}
             scrollEnabled={scrollable ? !disabled : false}
             scrollEventThrottle={16}
@@ -176,37 +126,24 @@ export const Tabs = memo<TabsProps>(
             onContentSizeChange={scroll.onContentSizeChange}
             onLayout={scroll.onViewportLayout}
             onScroll={scroll.onScroll}
+            onScrollBeginDrag={scroll.onScrollBeginDrag}
           >
             {items.map(({ key, ...item }, index) => (
               <TabItem
                 {...item}
                 active={activeIndex === index}
                 disabled={disabled}
+                equalWidth={layout === 'equal' ? equalWidth : undefined}
                 index={index}
                 key={key}
-                style={[
-                  layout === 'equal' && styles.equalWidth(equalWidth),
-                  tabStyle,
-                ]}
-                onLayout={(event) => handleTabLayout(event, key)}
-                onPress={(nextIndex) => {
-                  if (nextIndex !== activeIndex) onChange(nextIndex)
-                }}
+                style={tabStyle}
+                tabKey={key}
+                onLayout={onTabLayout}
+                onMeasure={onMeasure}
+                onPress={onChange}
               />
             ))}
-            {firstLayout && lastLayout ? (
-              <View
-                accessible={false}
-                pointerEvents='none'
-                style={styles.border(firstLayout, lastLayout)}
-              />
-            ) : null}
-            <Animated.View
-              accessible={false}
-              pointerEvents='none'
-              style={[styles.line, animatedStyles]}
-              testID='TabsIndicator'
-            />
+            <TabsIndicator {...positions} />
           </ScrollView>
           {scroll.withNavButtons ? (
             <TabsNavButton
@@ -221,63 +158,10 @@ export const Tabs = memo<TabsProps>(
   }
 )
 
-// В горизонтальной ленте Flexbox не может взять ширину самой широкой вкладки
-// как минимум для всех. Для equal + scrollable получаем её замером содержимого.
-const useEqualTabWidth = (
-  items: TabsProps['items'],
-  measureWidth: boolean,
-  minTabWidth: number
-) => {
-  const [contentWidths, setContentWidths] = useState(
-    () => new Map<string, number>()
-  )
-  const equalWidth = measureWidth
-    ? items.reduce(
-        (width, { key }) => Math.max(width, contentWidths.get(key) ?? 0),
-        minTabWidth
-      )
-    : 0
-  const handleContentLayout = (event: LayoutChangeEvent, key: string) => {
-    // Один пиксель компенсирует округление при повторной раскладке текста.
-    const width = event.nativeEvent.layout.width + 1 / PixelRatio.get()
-    setContentWidths((current) =>
-      current.get(key) === width ? current : new Map(current).set(key, width)
-    )
-  }
-
-  return { equalWidth, handleContentLayout }
-}
-
 const styles = StyleSheet.create(({ components }) => ({
   container: { backgroundColor: components.tabs.tablist.background },
   track: { flexDirection: 'row' },
   measurements: { position: 'absolute', opacity: 0, flexDirection: 'row' },
   viewport: { flex: 1 },
   list: { flexDirection: 'row', flexGrow: 1, gap: components.tabs.tab.margin },
-  equalWidth: (minWidth: number) => ({
-    width: minWidth,
-    minWidth,
-    flexGrow: 1,
-    flexShrink: 0,
-    justifyContent: 'center',
-  }),
-  border: (first: TabLayout, last: TabLayout) => {
-    const left = Math.min(first.x, last.x)
-    const right = Math.max(first.x + first.width, last.x + last.width)
-
-    return {
-      position: 'absolute',
-      left,
-      width: right - left,
-      bottom: 0,
-      height: components.tabs.tablist.borderBottomWidth,
-      backgroundColor: components.tabs.tablist.borderColor,
-    }
-  },
-  line: {
-    position: 'absolute',
-    bottom: 0,
-    height: components.tabs.activeBar.height,
-    backgroundColor: components.tabs.tab.activeBorderColor,
-  },
 }))

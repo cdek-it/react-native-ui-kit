@@ -13,6 +13,8 @@ interface TabsScrollOptions {
   activeWidth: number
 }
 
+const hiddenNavigation = { withNavButtons: false, atStart: true, atEnd: true }
+
 export const useTabsScroll = ({
   scrollable,
   showNavButtons,
@@ -21,105 +23,128 @@ export const useTabsScroll = ({
 }: TabsScrollOptions) => {
   const scrollRef = useRef<ScrollView>(null)
   const scrollOffset = useRef(0)
+  const scrollTarget = useRef<number | null>(null)
   const revealPending = useRef(false)
-  const [trackWidth, setTrackWidth] = useState(0)
-  const [viewportWidth, setViewportWidth] = useState(0)
-  const [contentWidth, setContentWidth] = useState(0)
-  const [edges, setEdges] = useState({ atStart: true, atEnd: true })
-  const withNavButtons =
-    scrollable &&
-    showNavButtons &&
-    trackWidth > 0 &&
-    contentWidth > trackWidth + 1
+  const widths = useRef({ track: 0, viewport: 0, content: 0 })
+  const [navigation, setNavigation] = useState(hiddenNavigation)
 
-  const updateEdges = useCallback(
+  const updateNavigation = useCallback(
     (x: number) => {
-      if (!withNavButtons) return
+      const { track, viewport, content } = widths.current
+
+      if (
+        !scrollable ||
+        !showNavButtons ||
+        track === 0 ||
+        content <= track + 1
+      ) {
+        setNavigation(hiddenNavigation)
+
+        return
+      }
 
       const atStart = x <= 1
-      const atEnd = x + viewportWidth >= contentWidth - 1
-      setEdges((current) =>
-        current.atStart === atStart && current.atEnd === atEnd
+      const atEnd = x + viewport >= content - 1
+      setNavigation((current) =>
+        current.withNavButtons &&
+        current.atStart === atStart &&
+        current.atEnd === atEnd
           ? current
-          : { atStart, atEnd }
+          : { withNavButtons: true, atStart, atEnd }
       )
     },
-    [withNavButtons, contentWidth, viewportWidth]
+    [scrollable, showNavButtons]
   )
 
   useEffect(() => {
-    updateEdges(scrollOffset.current)
-  }, [updateEdges])
+    updateNavigation(scrollOffset.current)
+  }, [updateNavigation])
 
   const scrollToOffset = useCallback(
     (x: number) => {
-      const target = Math.max(
-        0,
-        Math.min(x, Math.max(0, contentWidth - viewportWidth))
-      )
+      const { viewport, content } = widths.current
+      const target = Math.max(0, Math.min(x, content - viewport))
 
-      if (target === scrollOffset.current) return
+      if (target === (scrollTarget.current ?? scrollOffset.current)) return
 
-      scrollOffset.current = target
+      scrollTarget.current = target
       scrollRef.current?.scrollTo({ x: target, animated: true })
-      updateEdges(target)
+      updateNavigation(target)
     },
-    [contentWidth, viewportWidth, updateEdges]
+    [updateNavigation]
   )
 
-  // Рост ленты сам по себе не должен сбрасывать ручную прокрутку.
-  useEffect(() => {
-    revealPending.current = scrollable
-  }, [activeLeft, activeWidth, scrollable, viewportWidth])
+  const revealActiveTab = useCallback(() => {
+    const { viewport, content } = widths.current
 
-  useEffect(() => {
-    if (!scrollable || !revealPending.current || !activeWidth || !viewportWidth)
-      return
-
-    const activeRight = activeLeft + activeWidth
+    if (!revealPending.current || !activeWidth || !viewport) return
 
     // Ширина ленты может обновиться позже позиции вкладки.
-    if (activeRight > contentWidth + 1) return
+    const activeRight = activeLeft + activeWidth
+
+    if (activeRight > content + 1) return
 
     revealPending.current = false
-    const start = scrollOffset.current
+    // Во время анимации вкладка может быть видна только на промежуточном кадре.
+    const start = scrollTarget.current ?? scrollOffset.current
+    scrollToOffset(
+      activeLeft < start || activeWidth > viewport
+        ? activeLeft
+        : Math.max(start, activeRight - viewport)
+    )
+  }, [activeLeft, activeWidth, scrollToOffset])
 
-    if (activeLeft < start || activeWidth > viewportWidth) {
-      scrollToOffset(activeLeft)
+  useEffect(() => {
+    if (!scrollable) scrollTarget.current = null
 
-      return
-    }
-
-    scrollToOffset(Math.max(start, activeRight - viewportWidth))
-  }, [
-    activeLeft,
-    activeWidth,
-    contentWidth,
-    scrollable,
-    scrollToOffset,
-    viewportWidth,
-  ])
+    revealPending.current = scrollable
+    revealActiveTab()
+  }, [scrollable, revealActiveTab])
 
   const onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
     const x = event.nativeEvent.contentOffset.x
     scrollOffset.current = x
-    updateEdges(x)
+
+    if (
+      scrollTarget.current !== null &&
+      Math.abs(x - scrollTarget.current) <= 1
+    ) {
+      scrollTarget.current = null
+    }
+
+    if (navigation.withNavButtons) updateNavigation(x)
   }
 
   return {
+    ...navigation,
     scrollRef,
-    withNavButtons,
-    atStart: edges.atStart,
-    atEnd: edges.atEnd,
     onScroll,
-    onTrackLayout: (event: LayoutChangeEvent) =>
-      setTrackWidth(event.nativeEvent.layout.width),
-    onViewportLayout: (event: LayoutChangeEvent) =>
-      setViewportWidth(event.nativeEvent.layout.width),
-    onContentSizeChange: setContentWidth,
+    onScrollBeginDrag: () => {
+      scrollTarget.current = null
+    },
+    onTrackLayout: (event: LayoutChangeEvent) => {
+      widths.current.track = event.nativeEvent.layout.width
+      updateNavigation(scrollOffset.current)
+    },
+    onViewportLayout: (event: LayoutChangeEvent) => {
+      const { width } = event.nativeEvent.layout
+
+      if (widths.current.viewport === width) return
+
+      widths.current.viewport = width
+      updateNavigation(scrollOffset.current)
+      revealPending.current = scrollable
+      revealActiveTab()
+    },
+    onContentSizeChange: (width: number) => {
+      widths.current.content = width
+      updateNavigation(scrollOffset.current)
+      // Рост ленты сам по себе не должен сбрасывать ручную прокрутку.
+      revealActiveTab()
+    },
     scrollPrevious: () =>
-      scrollToOffset(scrollOffset.current - viewportWidth * 0.8),
+      scrollToOffset(scrollOffset.current - widths.current.viewport * 0.8),
     scrollNext: () =>
-      scrollToOffset(scrollOffset.current + viewportWidth * 0.8),
+      scrollToOffset(scrollOffset.current + widths.current.viewport * 0.8),
   }
 }
