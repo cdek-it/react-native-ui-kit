@@ -107,7 +107,7 @@ export const InputControl = ({
   const isFloating = variant === 'floating'
   const hasActions = isClearVisible || !!trailingAction
   const placeholderLayout = usePlaceholderLayout()
-  const floatingLabel = useFloatingLabel(active, nativeProps, isStandalone)
+  const floatingLabel = useFloatingLabel(active, nativeProps)
   const metrics = isFloating
     ? floatingLabel.inputStyle
     : styles.regularInput(variant, isStandalone)
