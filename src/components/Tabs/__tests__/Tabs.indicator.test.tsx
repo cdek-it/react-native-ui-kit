@@ -133,5 +133,12 @@ describe('Tabs — индикатор', () => {
 
     expect(screen.queryAllByRole('tab')).toHaveLength(0)
     expect(indicatorWidth).toBe(0)
+
+    screen.rerender(<Tabs {...props} />)
+    await advanceAnimation()
+
+    expect(screen.getByTestId('TabsIndicator')).toHaveAnimatedStyle({
+      width: 0,
+    })
   })
 })

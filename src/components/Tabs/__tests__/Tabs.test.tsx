@@ -5,7 +5,7 @@ import {
   userEvent,
   within,
 } from '@testing-library/react-native'
-import { PixelRatio, Text } from 'react-native'
+import { PixelRatio, Text, View } from 'react-native'
 
 import { TabPanel, Tabs, type TabsProps } from '..'
 import { Badge } from '../../Badge'
@@ -157,12 +157,64 @@ describe('Tabs', () => {
       width: 106,
     })
 
+    screen.rerender(<Tabs {...props} items={items} />)
+
+    expect(screen.getByTestId('ActiveOrdersTabButton')).toHaveStyle({
+      width: 106,
+    })
+
     screen.rerender(
       <Tabs {...props} items={items.slice(0, 1)} minTabWidth={120} />
     )
 
     expect(screen.getByTestId('ActiveOrdersTabButton')).toHaveStyle({
       width: 120,
+    })
+  })
+
+  test('учитывает изменения ширины badge без дублирования badge и иконки', () => {
+    const Icon = () => <View testID='OrdersTabIcon' />
+    const props = {
+      activeIndex: 0,
+      layout: 'equal',
+      scrollable: true,
+      onChange: jest.fn(),
+    } as const
+    const screen = render(
+      <Tabs
+        {...props}
+        items={[{ ...items[0], Icon, badge: <Text>12</Text> }, items[1]]}
+      />
+    )
+    const hidden = { includeHiddenElements: true }
+    const measurements = within(
+      screen.getByTestId('TabsWidthMeasurements', hidden)
+    )
+    const badge = screen.getByText('12', hidden)
+
+    expect(screen.getByTestId('OrdersTabIcon', hidden)).toBeOnTheScreen()
+
+    fireEvent(measurements.getByText('Активные', hidden), 'layout', {
+      nativeEvent: { layout: { width: 100 - 1 / PixelRatio.get() } },
+    })
+    fireEvent(badge, 'layout', { nativeEvent: { layout: { width: 32 } } })
+
+    expect(screen.getByTestId('ArchiveOrdersTabButton')).toHaveStyle({
+      width: 132,
+    })
+
+    fireEvent(badge, 'layout', { nativeEvent: { layout: { width: 16 } } })
+
+    expect(screen.getByTestId('ArchiveOrdersTabButton')).toHaveStyle({
+      width: 116,
+    })
+
+    screen.rerender(
+      <Tabs {...props} items={[{ ...items[0], Icon }, items[1]]} />
+    )
+
+    expect(screen.getByTestId('ArchiveOrdersTabButton')).toHaveStyle({
+      width: 100,
     })
   })
 
@@ -198,7 +250,7 @@ describe('TabItem', () => {
   test('передаёт собственный индекс при нажатии', async () => {
     const onPress = jest.fn()
     const screen = render(
-      <TabItem index={3} label='Доставка' onPress={onPress} />
+      <TabItem index={3} label='Доставка' tabKey='delivery' onPress={onPress} />
     )
 
     await userEvent.setup().press(screen.getByText('Доставка'))

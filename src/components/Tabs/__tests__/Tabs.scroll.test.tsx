@@ -48,6 +48,17 @@ describe('Tabs — прокрутка', () => {
 
   afterAll(() => mockScrollTo.mockRestore())
 
+  test('передаёт первое нажатие вкладке при открытой клавиатуре', () => {
+    const screen = render(
+      <Tabs activeIndex={0} items={items} onChange={jest.fn()} />
+    )
+
+    expect(screen.getByTestId('TabsViewport')).toHaveProp(
+      'keyboardShouldPersistTaps',
+      'handled'
+    )
+  })
+
   test('показывает кнопки при переполнении, прокручивает на 80% ширины и отключает их на краях', async () => {
     const onChange = jest.fn()
     const screen = render(
@@ -108,6 +119,48 @@ describe('Tabs — прокрутка', () => {
     screen.rerender(<Tabs {...props} activeIndex={2} />)
 
     expect(mockScrollTo).toHaveBeenLastCalledWith({ x: 380, animated: true })
+  })
+
+  test('меняет цель автопрокрутки, если новая вкладка видна только во время движения', () => {
+    const props = { scrollable: true, items, onChange: jest.fn() }
+    const screen = render(<Tabs {...props} activeIndex={0} />)
+    const viewport = screen.getByTestId('TabsViewport')
+    fireEvent(viewport, 'layout', layout(200))
+    fireEvent(viewport, 'contentSizeChange', 600, 52)
+    fireEvent(screen.getByTestId('SecondTab'), 'layout', layout(100, 100))
+    fireEvent(screen.getByTestId('ThirdTab'), 'layout', layout(180, 400))
+
+    screen.rerender(<Tabs {...props} activeIndex={2} />)
+
+    expect(mockScrollTo).toHaveBeenLastCalledWith({ x: 380, animated: true })
+
+    fireEvent.scroll(viewport, {
+      nativeEvent: { contentOffset: { x: 60, y: 0 } },
+    })
+    screen.rerender(<Tabs {...props} activeIndex={1} />)
+
+    expect(mockScrollTo).toHaveBeenLastCalledWith({ x: 100, animated: true })
+  })
+
+  test('после ручного свайпа рассчитывает прокрутку от фактической позиции', () => {
+    const props = { scrollable: true, items, onChange: jest.fn() }
+    const screen = render(<Tabs {...props} activeIndex={0} />)
+    const viewport = screen.getByTestId('TabsViewport')
+    fireEvent(viewport, 'layout', layout(200))
+    fireEvent(viewport, 'contentSizeChange', 600, 52)
+    fireEvent(screen.getByTestId('SecondTab'), 'layout', layout(100, 350))
+    fireEvent(screen.getByTestId('ThirdTab'), 'layout', layout(100, 450))
+    screen.rerender(<Tabs {...props} activeIndex={2} />)
+
+    expect(mockScrollTo).toHaveBeenLastCalledWith({ x: 350, animated: true })
+
+    fireEvent(viewport, 'scrollBeginDrag')
+    fireEvent.scroll(viewport, {
+      nativeEvent: { contentOffset: { x: 0, y: 0 } },
+    })
+    screen.rerender(<Tabs {...props} activeIndex={1} />)
+
+    expect(mockScrollTo).toHaveBeenLastCalledWith({ x: 250, animated: true })
   })
 
   test('показывает выбранную вкладку, когда её позиция обновляется раньше ширины ленты', () => {
