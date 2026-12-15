@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { View } from 'react-native'
 
-import { styles } from './styles'
+import { actionStyles } from './styles'
 
 interface InputTrailingContentProps {
   readonly paddingRight: number
@@ -12,5 +12,5 @@ export const InputTrailingContent = ({
   paddingRight,
   children,
 }: InputTrailingContentProps) => (
-  <View style={styles.trailingContent(paddingRight)}>{children}</View>
+  <View style={actionStyles.container(paddingRight)}>{children}</View>
 )

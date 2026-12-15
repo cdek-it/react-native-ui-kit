@@ -1,11 +1,12 @@
 import { IconInfoCircle } from '@tabler/icons-react-native'
 import { Pressable, Text, View, type TextInputProps } from 'react-native'
 import Animated from 'react-native-reanimated'
+import { StyleSheet } from 'react-native-unistyles'
 
 import { SvgUniversal } from '../../../utils/SvgUniversal'
 
 import { inputStrings } from './strings'
-import { styles } from './styles'
+import { actionStyles, styles } from './styles'
 import type { InputLabelInfo } from './types'
 import type { useFloatingLabel } from './useFloatingLabel'
 import { useInputFontScale } from './useInputFontScale'
@@ -131,7 +132,8 @@ export const InputLabel = ({
         pointerEvents='box-none'
         style={[
           styles.floatLabel,
-          hasClearInset && styles.floatLabelClearInset,
+          staticStyles.scaleOrigin,
+          hasClearInset && actionStyles.clearInset,
           {
             left: floating.inputStyle.paddingHorizontal,
             right: hasActions
@@ -177,3 +179,8 @@ export const InputLabel = ({
     </View>
   )
 }
+
+// В стилях, зависящих от темы, Unistyles сбрасывает точку масштабирования при её смене.
+const staticStyles = StyleSheet.create({
+  scaleOrigin: { transformOrigin: 'left top' },
+})

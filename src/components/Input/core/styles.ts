@@ -125,13 +125,9 @@ export const styles = StyleSheet.create(({ components, semantic, fonts }) => ({
   floatLabel: {
     flexDirection: 'row',
     alignItems: 'center',
-    transformOrigin: 'left top',
     gap: semantic.dimension.space[50],
     position: 'absolute',
     paddingVertical: semantic.dimension.space.none,
-  },
-  floatLabelClearInset: {
-    marginRight: semantic.dimension.size[450] + semantic.dimension.space[100],
   },
   floatText: (isDanger: boolean, isRequired = false) => ({
     fontFamily: fonts.fontFamily.base,
@@ -157,25 +153,32 @@ export const styles = StyleSheet.create(({ components, semantic, fonts }) => ({
     width: semantic.dimension.size[400],
     height: semantic.dimension.size[400],
   },
-  trailingContent: (paddingRight: number) => ({
-    flexDirection: 'row',
-    alignItems: 'stretch',
-    paddingLeft: semantic.dimension.space[100],
-    paddingRight,
-    gap: semantic.dimension.space[100],
-  }),
-  iconButton: { justifyContent: 'center', alignItems: 'center' },
-  icon: (variant: InputVisualVariant = 'base') => {
-    const iconSize =
-      variant === 'floating'
-        ? semantic.dimension.size[450]
-        : {
-            small: semantic.dimension.size[400],
-            base: components.inputtext.extend.iconSize,
-            large: semantic.dimension.size[500],
-            xlarge: semantic.dimension.size[600],
-          }[variant]
-
-    return { width: iconSize, height: iconSize }
-  },
 }))
+
+export const actionStyles = StyleSheet.create(({ components, semantic }) => {
+  const gap = semantic.dimension.space[100]
+  const iconSizes = {
+    small: semantic.dimension.size[400],
+    base: components.inputtext.extend.iconSize,
+    large: semantic.dimension.size[500],
+    xlarge: semantic.dimension.size[600],
+    floating: semantic.dimension.size[450],
+  }
+
+  return {
+    // При появлении кнопки очистки ширина многострочной подписи должна сохраниться.
+    clearInset: { marginRight: iconSizes.floating + gap },
+    container: (paddingRight: number) => ({
+      flexDirection: 'row',
+      alignItems: 'stretch',
+      paddingLeft: gap,
+      paddingRight,
+      gap,
+    }),
+    button: { justifyContent: 'center', alignItems: 'center' },
+    icon: (variant: InputVisualVariant = 'base') => ({
+      width: iconSizes[variant],
+      height: iconSizes[variant],
+    }),
+  }
+})

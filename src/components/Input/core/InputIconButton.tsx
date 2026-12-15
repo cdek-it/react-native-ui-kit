@@ -8,7 +8,7 @@ import {
   type SvgUniversalTheme,
 } from '../../../utils/SvgUniversal'
 
-import { styles } from './styles'
+import { actionStyles } from './styles'
 import type { InputVisualVariant } from './types'
 
 interface InputIconButtonProps {
@@ -48,7 +48,7 @@ export const InputIconButton = ({
         left: horizontalHitSlop,
         right: horizontalHitSlop,
       }}
-      style={styles.iconButton}
+      style={actionStyles.button}
       testID={testID}
       onPress={onPress}
     >
@@ -56,7 +56,7 @@ export const InputIconButton = ({
         accessible={false}
         source={icon}
         uniProps={(theme) => {
-          const iconStyle = styles.icon(variant)
+          const iconStyle = actionStyles.icon(variant)
 
           return {
             width: iconStyle.width,
