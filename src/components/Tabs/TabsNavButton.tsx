@@ -59,7 +59,7 @@ export const TabsNavButton = ({
     accessibilityRole='button'
     accessibilityState={{ disabled }}
     disabled={disabled}
-    style={styles.button(direction)}
+    style={styles.button}
     onPress={onPress}
   >
     {({ pressed }) => (
@@ -86,15 +86,12 @@ export const TabsNavButton = ({
 )
 
 const styles = StyleSheet.create(({ components }) => ({
-  button: (direction: TabsNavButtonProps['direction']) => ({
+  button: {
     width: components.tabs.navButton.width,
     height: components.tabs.navButton.width,
     alignSelf: 'center',
     alignItems: 'center',
     justifyContent: 'center',
-    zIndex: 1,
-    marginRight: direction === 'previous' ? -components.tabs.tab.padding : 0,
-    marginLeft: direction === 'next' ? -components.tabs.tab.padding : 0,
-  }),
+  },
   background: { position: 'absolute', top: 0, left: 0 },
 }))
