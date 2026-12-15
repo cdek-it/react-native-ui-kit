@@ -6,7 +6,7 @@ import { StyleSheet } from 'react-native-unistyles'
 import { SvgUniversal, type SvgSource } from '../../../utils/SvgUniversal'
 
 import { InputGroupContext } from '../core/InputGroupContext'
-import { styles as inputStyles } from '../core/styles'
+import { actionStyles } from '../core/styles'
 
 export interface InputGroupAddonProps extends Omit<
   PressableProps,
@@ -67,7 +67,7 @@ export const InputGroupAddon = ({
               accessible={false}
               source={Icon}
               uniProps={({ components }) => {
-                const iconStyle = inputStyles.icon(group?.size)
+                const iconStyle = actionStyles.icon(group?.size)
 
                 return {
                   width: iconStyle.width,
