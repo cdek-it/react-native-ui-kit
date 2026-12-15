@@ -34,8 +34,12 @@ export const useFloatingLabel = (
   const reducedFontSize = styles.floatReduced.fontSize
   const reducedLineHeight = styles.floatReduced.lineHeight
   const reducedHeight = reducedLineHeight * scale
-  const reservedHeight =
-    scale <= 1 ? reducedHeight : Math.max(reducedHeight, labelHeight)
+  // При переносе меняем масштаб всей подписи, чтобы фокус не менял число строк и высоту поля.
+  const canWrap = scale > 1
+  const labelScale = reducedFontSize / fontSize
+  const reservedHeight = canWrap
+    ? Math.max(reducedHeight, labelHeight * labelScale)
+    : reducedHeight
   const topInset = styles.floatReduced.top
   const centeredOffset = (topInset - inputStyle.paddingBottom) / 2
   // Центрируем две строки макета независимо от высоты нативного ввода.
@@ -49,15 +53,26 @@ export const useFloatingLabel = (
 
   const animatedContainerStyle = useAnimatedStyle(() => ({
     top: interpolate(animation.value, [0, 1], [centeredTop, reducedTop]),
+    transform: canWrap
+      ? [{ scale: interpolate(animation.value, [0, 1], [1, labelScale]) }]
+      : [],
   }))
-  const animatedTextStyle = useAnimatedStyle(() => ({
-    fontSize: interpolate(animation.value, [0, 1], [fontSize, reducedFontSize]),
-    lineHeight: interpolate(
-      animation.value,
-      [0, 1],
-      [lineHeight, reducedLineHeight]
-    ),
-  }))
+  const animatedTextStyle = useAnimatedStyle(() => {
+    if (canWrap) return { fontSize, lineHeight }
+
+    return {
+      fontSize: interpolate(
+        animation.value,
+        [0, 1],
+        [fontSize, reducedFontSize]
+      ),
+      lineHeight: interpolate(
+        animation.value,
+        [0, 1],
+        [lineHeight, reducedLineHeight]
+      ),
+    }
+  })
 
   useEffect(() => {
     animation.value = withTiming(active ? 1 : 0, { duration: 100 })
@@ -71,7 +86,7 @@ export const useFloatingLabel = (
   }, [])
 
   return {
-    fontScale: scale,
+    canWrap,
     inputStyle,
     animatedContainerStyle,
     animatedTextStyle,

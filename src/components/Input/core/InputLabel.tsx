@@ -22,6 +22,7 @@ interface InputLabelProps extends Pick<
   readonly isDanger?: boolean
   readonly floating?: ReturnType<typeof useFloatingLabel>
   readonly hasActions?: boolean
+  readonly hasClearInset?: boolean
   readonly infoTestID?: string
   readonly testID?: string
 }
@@ -35,6 +36,7 @@ export const InputLabel = ({
   isDanger = false,
   floating,
   hasActions = false,
+  hasClearInset = false,
   infoTestID,
   testID,
   ...textProps
@@ -64,7 +66,7 @@ export const InputLabel = ({
             accessibilityElementsHidden
             accessible={false}
             importantForAccessibility='no-hide-descendants'
-            numberOfLines={floating.fontScale > 1 ? undefined : 1}
+            numberOfLines={floating.canWrap ? undefined : 1}
             pointerEvents='none'
             style={[styles.floatText(isDanger), floating.animatedTextStyle]}
           >
@@ -129,6 +131,7 @@ export const InputLabel = ({
         pointerEvents='box-none'
         style={[
           styles.floatLabel,
+          hasClearInset && styles.floatLabelClearInset,
           {
             left: floating.inputStyle.paddingHorizontal,
             right: hasActions

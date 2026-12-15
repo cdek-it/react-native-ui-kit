@@ -4,7 +4,7 @@ import {
   userEvent,
   waitFor,
 } from '@testing-library/react-native'
-import type { useWindowDimensions } from 'react-native'
+import type { TextStyle, useWindowDimensions } from 'react-native'
 import { getAnimatedStyle } from 'react-native-reanimated'
 
 import { InputText, type InputTextSize } from '../..'
@@ -40,6 +40,32 @@ describe('Input: floating label', () => {
 
     rerender(<InputText {...props} value='Самара' />)
     await waitFor(() => expect(label).toHaveAnimatedStyle({ top: raisedTop }))
+  })
+
+  test('при крупном шрифте поднимает подпись без переразметки её строк', async () => {
+    mockFontScale(2)
+    const label = 'Телефон для уведомлений'
+    const { getByLabelText, getByTestId, getByText } = render(
+      <InputText floatLabel={label} testID='Phone' />
+    )
+    const input = getByLabelText(label)
+    const container = getByTestId('PhoneFloatingLabel', {
+      includeHiddenElements: true,
+    })
+    const text = getByText(label, { includeHiddenElements: true })
+    const { fontSize, lineHeight } = getAnimatedStyle(text) as TextStyle
+    const { top } = getAnimatedStyle(container)
+
+    fireEvent(input, 'focus', { nativeEvent: {} })
+    await waitFor(() => expect(container).not.toHaveAnimatedStyle({ top }))
+
+    expect(text).toHaveAnimatedStyle({ fontSize, lineHeight })
+
+    fireEvent.changeText(input, '1234')
+    fireEvent(input, 'blur', { nativeEvent: {} })
+
+    expect(input).toHaveDisplayValue('1234')
+    expect(text).toHaveAnimatedStyle({ fontSize, lineHeight })
   })
 
   test('сохраняет ввод при изменении масштаба обычной подписи без перезапуска', async () => {
