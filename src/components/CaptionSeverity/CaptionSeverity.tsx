@@ -66,6 +66,7 @@ const CaptionSeverityContent = ({
         <SvgUniversal
           accessible={false}
           source={Icon ?? icons[variant === 'muted' ? 'base' : variant]}
+          style={styles.icon}
           testID={makeTestId('Icon')}
           uniProps={({ semantic }) => ({
             width: semantic.dimension.size[400],
@@ -101,13 +102,17 @@ export const ControlCaption = ({ children }: { readonly children: string }) => (
   </CaptionSeverityContent>
 )
 
-const styles = StyleSheet.create(({ semantic }) => ({
+const styles = StyleSheet.create(({ semantic, fonts }, rt) => ({
   row: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: semantic.dimension.space[50],
   },
-  text: { flexShrink: 1 },
+  icon: {
+    marginTop:
+      (fonts.lineHeight[300] * rt.fontScale - semantic.dimension.size[400]) / 2,
+  },
+  text: { flexShrink: 1, lineHeight: fonts.lineHeight[300] },
   base: { color: semantic.colorScheme.color.fg.default },
   muted: { color: semantic.colorScheme.color.fg.muted },
   success: { color: semantic.colorScheme.color.fg.status.success.default },
