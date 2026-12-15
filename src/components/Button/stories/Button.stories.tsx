@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
 
 const meta: Meta<StoryArgs> = {
   title: 'Button/Button',
-  tags: ['version:2.0'],
+  tags: ['version:2.0', 'design:pending'],
   component: Button,
   args: {
     onPress: action('OnPress'),
@@ -112,7 +112,6 @@ export default meta
 type Story = StoryObj<StoryArgs>
 
 export const Overview: Story = {
-  tags: ['design:pending'],
   parameters: overviewParameters,
   render: ({ onPress }: StoryArgs) => <ButtonOverview onPress={onPress} />,
 }

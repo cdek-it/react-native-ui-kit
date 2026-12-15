@@ -16,7 +16,7 @@ const styles = StyleSheet.create({
 
 const meta: Meta<typeof Badge> = {
   title: 'Misc/Badge',
-  tags: ['version:2.0'],
+  tags: ['version:2.0', 'design:pending'],
   component: Badge,
   args: { children: 'Badge', severity: 'primary', size: 'base' },
   argTypes: {
@@ -49,7 +49,6 @@ export default meta
 type Story = StoryObj<typeof Badge>
 
 export const Overview: Story = {
-  tags: ['design:pending'],
   parameters: overviewParameters,
   render: () => <BadgeOverview />,
 }

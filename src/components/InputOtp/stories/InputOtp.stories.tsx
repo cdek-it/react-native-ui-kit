@@ -12,7 +12,7 @@ import { InputOtpOverview } from './InputOtpOverview'
 
 const meta: Meta<typeof InputOtp> = {
   title: 'Form Input/InputOtp',
-  tags: ['design:pending'],
+  tags: ['version:2.0', 'design:pending'],
   component: InputOtp,
   args: {
     onChange: action('onChange'),

@@ -15,7 +15,7 @@ const styles = StyleSheet.create({
 
 const meta: Meta<typeof Skeleton> = {
   title: 'Misc/Skeleton',
-  tags: ['version:2.0'],
+  tags: ['version:2.0', 'design:pending'],
   component: Skeleton,
   render: () => (
     <View
@@ -52,7 +52,6 @@ export default meta
 type Story = StoryObj<typeof Skeleton>
 
 export const Overview: Story = {
-  tags: ['design:pending'],
   parameters: overviewParameters,
   render: () => <SkeletonOverview />,
 }
