@@ -320,7 +320,6 @@ const styles = StyleSheet.create(({ components, semantic, fonts }) => {
     backgroundFill: { backgroundColor: components.avatar.root.background },
     text: (size: AvatarSize | number) => {
       const normalizedSize = normalizeSize(size)
-      const isXLarge = normalizedSize === 'xlarge'
 
       let fontSize = components.avatar.root.fontSize
 
@@ -343,11 +342,9 @@ const styles = StyleSheet.create(({ components, semantic, fonts }) => {
         verticalAlign: 'middle',
         fontFamily: fonts.fontFamily.base,
         fontWeight: fonts.fontWeight.demibold,
-        lineHeight: fonts.lineHeight[isXLarge ? 350 : 200],
+        lineHeight: fonts.lineHeight[350],
         // На iOS отступ до глифа зависит от высоты строки и отличается от Figma.
-        transform: Platform.select({
-          ios: [{ translateY: isXLarge ? 0.5 : 2 }],
-        }),
+        transform: Platform.select({ ios: [{ translateY: 0.5 }] }),
       }
     },
     badgeContainer: { position: 'absolute', top: -9.5, right: -10 },
