@@ -125,9 +125,13 @@ export const styles = StyleSheet.create(({ components, semantic, fonts }) => ({
   floatLabel: {
     flexDirection: 'row',
     alignItems: 'center',
+    transformOrigin: 'left top',
     gap: semantic.dimension.space[50],
     position: 'absolute',
     paddingVertical: semantic.dimension.space.none,
+  },
+  floatLabelClearInset: {
+    marginRight: semantic.dimension.size[450] + semantic.dimension.space[100],
   },
   floatText: (isDanger: boolean, isRequired = false) => ({
     fontFamily: fonts.fontFamily.base,
