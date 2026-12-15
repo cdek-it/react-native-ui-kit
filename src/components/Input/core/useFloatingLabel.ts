@@ -19,8 +19,7 @@ export const useFloatingLabel = (
   nativeProps: Pick<
     TextInputProps,
     'allowFontScaling' | 'maxFontSizeMultiplier' | 'multiline'
-  >,
-  isStandalone: boolean
+  >
 ) => {
   const scale = useInputFontScale(nativeProps)
   const [labelHeight, setLabelHeight] = useState(0)
@@ -28,9 +27,8 @@ export const useFloatingLabel = (
   const animation = useSharedValue(active ? 1 : 0)
 
   // В UITextField строка высотой с кегль обрезает верх цифр и скобок.
-  const nativeLineHeight =
-    isStandalone && Platform.OS === 'ios' && !nativeProps.multiline
-  const inputStyle = styles.floatInput(isStandalone, nativeLineHeight)
+  const nativeLineHeight = Platform.OS === 'ios' && !nativeProps.multiline
+  const inputStyle = styles.floatInput(nativeLineHeight)
   const fontSize = styles.floatResting.fontSize
   const lineHeight = styles.floatResting.lineHeight
   const reducedFontSize = styles.floatReduced.fontSize

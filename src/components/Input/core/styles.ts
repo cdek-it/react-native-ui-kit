@@ -88,15 +88,13 @@ export const styles = StyleSheet.create(({ components, semantic, fonts }) => ({
       paddingVertical: metrics.paddingY,
     }
   },
-  floatInput: (isStandalone: boolean, nativeLineHeight: boolean) => ({
+  floatInput: (nativeLineHeight: boolean) => ({
     fontSize: fonts.fontSize[200],
     fontWeight: fonts.fontWeight.regular,
     lineHeight: nativeLineHeight ? undefined : fonts.lineHeight[200],
     paddingHorizontal: semantic.dimension.space[350],
     paddingTop: semantic.dimension.space[300] + fonts.lineHeight[200],
-    paddingBottom: isStandalone
-      ? components.inputtext.extend.standalone.floatPaddingBottom
-      : components.floatlabel.inside.input.paddingBottom,
+    paddingBottom: components.inputtext.extend.standalone.floatPaddingBottom,
   }),
   label: (isStandalone: boolean, required = false) => ({
     fontFamily: fonts.fontFamily.base,
