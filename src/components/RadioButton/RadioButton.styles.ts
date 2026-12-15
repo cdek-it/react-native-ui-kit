@@ -103,7 +103,12 @@ export const styles = StyleSheet.create(
         ? semantic.colorScheme.color.border.status.danger.focus
         : radiobutton.root.focusRing.color,
     }),
-    content: { flexShrink: 1, paddingTop: semantic.dimension.space[50] },
+    content: {
+      flexShrink: 1,
+      alignItems: 'flex-start',
+      justifyContent: 'center',
+      paddingTop: semantic.dimension.space[50],
+    },
     label: {
       fontSize: fonts.fontSize[200],
       lineHeight: fonts.lineHeight[400],
