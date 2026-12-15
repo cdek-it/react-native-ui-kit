@@ -347,7 +347,18 @@ const styles = StyleSheet.create(({ components, semantic, fonts }) => {
         transform: Platform.select({ ios: [{ translateY: 0.5 }] }),
       }
     },
-    badgeContainer: { position: 'absolute', top: -9.5, right: -10 },
+    badgeContainer: {
+      position: 'absolute',
+      alignItems: 'center',
+      justifyContent: 'center',
+      minWidth: components.badge.root.minWidth,
+      minHeight: components.badge.root.height,
+      // Точка остаётся по центру места под бейдж, длинный счётчик растёт наружу.
+      top:
+        components.badge.root.height / 2 + semantic.dimension.space[50] + 0.5,
+      right: components.badge.root.minWidth / 2 + semantic.dimension.space[50],
+      transform: [{ translateX: '100%' }, { translateY: '-100%' }],
+    },
     icon: { width: components.avatar.icon.size },
     iconXLarge: { width: components.avatar.xl.icon.size },
   }
