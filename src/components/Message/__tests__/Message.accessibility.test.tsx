@@ -28,19 +28,6 @@ describe('Message: доступность', () => {
     ).toBeOnTheScreen()
   })
 
-  test('берёт имя текстовой кнопки из видимого текста', () => {
-    render(
-      <Message
-        closeAccessibilityLabel='Скрыть предупреждение'
-        closeLabel='Понятно'
-        title='Сообщение'
-        onClose={jest.fn()}
-      />
-    )
-
-    expect(screen.getByRole('button', { name: 'Понятно' })).toBeOnTheScreen()
-  })
-
   test('передаёт accessibility props потребителя корню', () => {
     render(
       <Message

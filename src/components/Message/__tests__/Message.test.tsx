@@ -77,27 +77,28 @@ describe('Message', () => {
     expect(screen.root).toHaveProp('testID', 'CustomMessage')
   })
 
-  test('не показывает закрытие без onClose даже при наличии closeLabel', () => {
-    render(<Message closeLabel='Понятно' title='Сообщение' />)
+  test('показывает кнопку только пока передан onClose', () => {
+    const { rerender } = render(<Message title='Сообщение' />)
+
+    expect(screen.queryByRole('button')).toBeNull()
+
+    rerender(<Message title='Сообщение' onClose={jest.fn()} />)
+
+    expect(screen.getByRole('button', { name: 'Закрыть' })).toBeOnTheScreen()
+
+    rerender(<Message title='Сообщение' />)
 
     expect(screen.queryByRole('button')).toBeNull()
   })
 
-  test.each([
-    { name: 'крестиком', closeLabel: undefined, buttonName: 'Закрыть' },
-    { name: 'текстом', closeLabel: 'Понятно', buttonName: 'Понятно' },
-  ])(
-    'вызывает onClose без native event при закрытии $name',
-    async ({ closeLabel, buttonName }) => {
-      const onClose = jest.fn()
-      const user = userEvent.setup()
-      render(
-        <Message closeLabel={closeLabel} title='Сообщение' onClose={onClose} />
-      )
-      await user.press(screen.getByRole('button', { name: buttonName }))
+  test('вызывает onClose без аргументов и оставляет сообщение видимым', async () => {
+    const onClose = jest.fn()
+    const user = userEvent.setup()
+    render(<Message title='Сообщение' onClose={onClose} />)
 
-      expect(onClose).toHaveBeenCalledExactlyOnceWith()
-      expect(screen.getByText('Сообщение')).toBeOnTheScreen()
-    }
-  )
+    await user.press(screen.getByRole('button', { name: 'Закрыть' }))
+
+    expect(onClose).toHaveBeenCalledExactlyOnceWith()
+    expect(screen.getByText('Сообщение')).toBeOnTheScreen()
+  })
 })

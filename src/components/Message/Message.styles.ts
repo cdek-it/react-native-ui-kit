@@ -3,10 +3,14 @@ import { StyleSheet } from 'react-native-unistyles'
 
 import { type MessageSeverity, severityKey } from './constants'
 
-export const styles = StyleSheet.create(({ components, fonts, semantic }) => {
-  const message = components.message
-
-  return {
+export const styles = StyleSheet.create(
+  ({
+    components: { message },
+    fonts,
+    semantic: {
+      dimension: { space },
+    },
+  }) => ({
     container: (severity: MessageSeverity) => ({
       borderRadius: message.root.borderRadius,
       borderWidth: message.root.borderWidth,
@@ -45,7 +49,7 @@ export const styles = StyleSheet.create(({ components, fonts, semantic }) => {
       flexWrap: 'wrap',
       alignItems: 'center',
       justifyContent: 'flex-end',
-      gap: semantic.dimension.space[200],
+      gap: space[200],
     },
     icon: {
       width: message.icon.size,
@@ -67,26 +71,30 @@ export const styles = StyleSheet.create(({ components, fonts, semantic }) => {
       letterSpacing: message.caption.letterSpacing,
     }),
     closeButton: (severity: MessageSeverity) => ({
-      minHeight: message.closeButton.height,
-      paddingHorizontal: semantic.dimension.space[200],
+      width: message.closeButton.width,
+      height: message.closeButton.height,
       borderRadius: message.closeButton.borderRadius,
       borderWidth: message.extend.extCloseButton.width,
       borderColor:
         message.colorScheme[severityKey[severity]].closeButton.borderColor,
       alignItems: 'center',
       justifyContent: 'center',
-      flexShrink: 0,
     }),
-    closeIconOnly: { width: message.closeButton.width, paddingHorizontal: 0 },
     closePressed: (severity: MessageSeverity) => ({
       backgroundColor:
         message.colorScheme[severityKey[severity]].closeButton.hoverBackground,
     }),
-    closeLabel: (severity: MessageSeverity) => ({
-      fontFamily: fonts.fontFamily.base,
-      fontSize: message.caption.fontSize,
-      lineHeight: message.caption.lineHeight,
-      color: message.colorScheme[severityKey[severity]].closeButton.color,
+    closeFocused: (severity: MessageSeverity) => ({
+      boxShadow: [
+        {
+          offsetX: 0,
+          offsetY: 0,
+          spreadDistance: message.closeButton.focusRing.width,
+          color:
+            message.colorScheme[severityKey[severity]].closeButton.focusRing
+              .color,
+        },
+      ],
     }),
-  }
-})
+  })
+)
