@@ -17,8 +17,8 @@ import { type SvgSource, SvgUniversal } from '../../utils/SvgUniversal'
 import { Body, Caption } from '../Typography'
 
 import { styles } from './Message.styles'
-import { MessageCloseButton } from './MessageCloseButton'
 import { type MessageSeverity, severityKey } from './constants'
+import { MessageCloseButton } from './internal/MessageCloseButton'
 import { Timer } from './internal/Timer'
 import { TestId } from './testIds'
 
@@ -39,13 +39,7 @@ export interface MessageProps
    */
   onClose?: () => void
 
-  /**
-   * Текст на кнопке закрытия тоста
-   * Если не указан, в кнопке отображается иконка "крестик"
-   * Это свойство игнорируется если onClose = undefined
-   */
-  closeLabel?: string
-  /** Доступное имя крестика, по умолчанию «Закрыть». Для текстовой кнопки игнорируется */
+  /** Доступное имя крестика, по умолчанию «Закрыть» */
   closeAccessibilityLabel?: string
   /** Обработчик истечения таймера. Вызывается однократно после окончания отсчёта. Сообщение остаётся видимым */
   onTimerFinish?: () => void
@@ -105,7 +99,6 @@ export const Message = memo<MessageProps>(
     caption,
     footer,
     onClose,
-    closeLabel,
     closeAccessibilityLabel,
     onTimerFinish,
     severity = 'info',
@@ -171,12 +164,13 @@ export const Message = memo<MessageProps>(
                 </Caption>
               ) : null}
             </View>
-            <MessageCloseButton
-              closeAccessibilityLabel={closeAccessibilityLabel}
-              closeLabel={closeLabel}
-              severity={severity}
-              onClose={onClose}
-            />
+            {onClose ? (
+              <MessageCloseButton
+                closeAccessibilityLabel={closeAccessibilityLabel}
+                severity={severity}
+                onClose={onClose}
+              />
+            ) : null}
           </View>
           {Children.toArray(body).length > 0 ? (
             <View testID={TestId.Body}>{body}</View>

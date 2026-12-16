@@ -1674,24 +1674,24 @@
       "extText": { "gap": 4 },
       "extInfo": {
         "color": "#4496e8",
-        "closeButton": { "color": "#4496e8", "borderColor": "#4496e8" },
+        "closeButton": { "color": "#2b2e33", "borderColor": "transparent" },
         "caption": { "color": "#2b2e33" }
       },
       "extAccentLine": { "width": 4 },
       "extCloseButton": { "width": 1 },
       "extSuccess": {
         "color": "#44e858",
-        "closeButton": { "color": "#44e858", "borderColor": "#44e858" },
+        "closeButton": { "color": "#2b2e33", "borderColor": "transparent" },
         "caption": { "color": "#2b2e33" }
       },
       "extWarn": {
         "color": "#f5b83d",
-        "closeButton": { "color": "#f5b83d", "borderColor": "#f5b83d" },
+        "closeButton": { "color": "#2b2e33", "borderColor": "transparent" },
         "caption": { "color": "#2b2e33" }
       },
       "extError": {
         "color": "#e85244",
-        "closeButton": { "color": "#e85244", "borderColor": "#e85244" },
+        "closeButton": { "color": "#2b2e33", "borderColor": "transparent" },
         "caption": { "color": "#2b2e33" }
       }
     },
@@ -1703,13 +1703,13 @@
         "shadow": "none",
         "outlined": { "color": "#2b2e33", "borderColor": "#44e858" },
         "closeButton": {
-          "hoverBackground": "#d4fedc",
+          "hoverBackground": "transparent",
           "focusRing": {
             "color": "rgba(68, 232, 88, 0.2)",
             "shadow": "0 0 4px rgba(0, 0, 0, 0.2000)"
           },
-          "color": "#1dc831",
-          "borderColor": "#44e858"
+          "color": "#2b2e33",
+          "borderColor": "transparent"
         },
         "simple": { "color": "#2b2e33" },
         "iconColor": "#1dc831"
@@ -1734,13 +1734,13 @@
         "shadow": "none",
         "outlined": { "color": "#2b2e33", "borderColor": "#f5b83d" },
         "closeButton": {
-          "hoverBackground": "#ffeed4",
+          "hoverBackground": "transparent",
           "focusRing": {
-            "color": "rgba(68, 232, 88, 0.2)",
+            "color": "rgba(245, 184, 61, 0.2)",
             "shadow": "0 0 4px rgba(0, 0, 0, 0.2000)"
           },
-          "color": "#f5b83d",
-          "borderColor": "#f5b83d"
+          "color": "#2b2e33",
+          "borderColor": "transparent"
         },
         "simple": { "color": "#2b2e33" },
         "iconColor": "#f5b83d"
@@ -1752,13 +1752,13 @@
         "shadow": "none",
         "outlined": { "color": "#2b2e33", "borderColor": "#e85244" },
         "closeButton": {
-          "hoverBackground": "#fed4d4",
+          "hoverBackground": "transparent",
           "focusRing": {
-            "color": "rgba(68, 232, 88, 0.2)",
+            "color": "rgba(232, 82, 68, 0.2)",
             "shadow": "0 0 4px rgba(0, 0, 0, 0.2000)"
           },
-          "color": "#e85244",
-          "borderColor": "#e85244"
+          "color": "#2b2e33",
+          "borderColor": "transparent"
         },
         "simple": { "color": "#2b2e33" },
         "iconColor": "#e85244"
@@ -1769,9 +1769,11 @@
         "closeButton": {
           "hoverBackground": "transparent",
           "focusRing": {
-            "color": "rgba(68, 232, 88, 0.2)",
+            "color": "rgba(68, 150, 232, 0.2)",
             "shadow": "0 0 4px rgba(0, 0, 0, 0.2000)"
-          }
+          },
+          "color": "#2b2e33",
+          "borderColor": "transparent"
         },
         "simple": { "color": "transparent" },
         "outlined": { "color": "transparent", "borderColor": "transparent" },
@@ -1799,13 +1801,13 @@
         "color": "#2b2e33",
         "shadow": "none",
         "closeButton": {
-          "hoverBackground": "#d4ecfe",
+          "hoverBackground": "transparent",
           "focusRing": {
-            "color": "rgba(68, 232, 88, 0.2)",
+            "color": "rgba(68, 150, 232, 0.2)",
             "shadow": "0 0 4px rgba(0, 0, 0, 0.2000)"
           },
-          "color": "#4496e8",
-          "borderColor": "#4496e8"
+          "color": "#2b2e33",
+          "borderColor": "transparent"
         },
         "outlined": { "color": "#2b2e33", "borderColor": "#4496e8" },
         "simple": { "color": "#2b2e33" },
@@ -1827,11 +1829,11 @@
     },
     "icon": { "size": 36, "sm": { "size": 36 }, "lg": { "size": 36 } },
     "closeButton": {
-      "width": 32,
-      "height": 32,
-      "borderRadius": 10,
+      "width": 24,
+      "height": 24,
+      "borderRadius": 4,
       "focusRing": { "width": 2, "style": "none", "offset": 0 },
-      "hitSlop": 6
+      "hitSlop": 10
     },
     "closeIcon": { "size": 16, "sm": { "size": 16 }, "lg": { "size": 16 } },
     "outlined": { "root": { "borderWidth": 1 } },

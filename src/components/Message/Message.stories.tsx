@@ -64,7 +64,6 @@ const meta = {
     body: '',
     withFooter: false,
     withClose: true,
-    closeLabel: '',
     closeAccessibilityLabel: '',
     onClose: action('onClose'),
     onTimerFinish: action('onTimerFinish'),
@@ -87,7 +86,6 @@ const meta = {
     body: { control: 'text' },
     withFooter: { control: 'boolean' },
     withClose: { control: 'boolean' },
-    closeLabel: { control: 'text', if: { arg: 'withClose', truthy: true } },
     closeAccessibilityLabel: {
       control: 'text',
       if: { arg: 'withClose', truthy: true },
@@ -106,7 +104,6 @@ const meta = {
         'body',
         'withFooter',
         'withClose',
-        'closeLabel',
         'closeAccessibilityLabel',
       ],
     },
