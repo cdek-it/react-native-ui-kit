@@ -1670,14 +1670,13 @@
   },
   "message": {
     "extend": {
-      "width": 400,
+      "width": 304,
       "extText": { "gap": 4 },
       "extInfo": {
         "color": "#4496e8",
         "closeButton": { "color": "#2b2e33", "borderColor": "transparent" },
         "caption": { "color": "#2b2e33" }
       },
-      "extAccentLine": { "width": 4 },
       "extCloseButton": { "width": 1 },
       "extSuccess": {
         "color": "#44e858",
@@ -1698,7 +1697,7 @@
     "colorScheme": {
       "success": {
         "background": "#fafffb",
-        "borderColor": "#44e858",
+        "borderColor": "transparent",
         "color": "#2b2e33",
         "shadow": "none",
         "outlined": { "color": "#2b2e33", "borderColor": "#44e858" },
@@ -1729,7 +1728,7 @@
       "simple": { "content": { "padding": 0 } },
       "warn": {
         "background": "#fffdfa",
-        "borderColor": "#f5b83d",
+        "borderColor": "transparent",
         "color": "#2b2e33",
         "shadow": "none",
         "outlined": { "color": "#2b2e33", "borderColor": "#f5b83d" },
@@ -1747,7 +1746,7 @@
       },
       "error": {
         "background": "#fffafa",
-        "borderColor": "#e85244",
+        "borderColor": "transparent",
         "color": "#2b2e33",
         "shadow": "none",
         "outlined": { "color": "#2b2e33", "borderColor": "#e85244" },
@@ -1777,8 +1776,9 @@
         },
         "simple": { "color": "transparent" },
         "outlined": { "color": "transparent", "borderColor": "transparent" },
-        "background": "#f0f0f1",
-        "color": "#2b2e33"
+        "background": "#fafafa",
+        "color": "#2b2e33",
+        "iconColor": "#2b2e33"
       },
       "contrast": {
         "borderColor": "transparent",
@@ -1797,7 +1797,7 @@
       },
       "info": {
         "background": "#fafdff",
-        "borderColor": "#4496e8",
+        "borderColor": "transparent",
         "color": "#2b2e33",
         "shadow": "none",
         "closeButton": {
@@ -1827,7 +1827,12 @@
       "sm": { "fontSize": 16 },
       "lg": { "fontSize": 16 }
     },
-    "icon": { "size": 36, "sm": { "size": 36 }, "lg": { "size": 36 } },
+    "icon": {
+      "size": 24,
+      "sm": { "size": 36 },
+      "lg": { "size": 36 },
+      "containerSize": 32
+    },
     "closeButton": {
       "width": 24,
       "height": 24,

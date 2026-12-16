@@ -73,7 +73,7 @@ const meta = {
     caption: { control: 'text' },
     severity: {
       control: 'radio',
-      options: ['info', 'success', 'warning', 'danger'],
+      options: ['secondary', 'info', 'success', 'warning', 'danger'],
     },
     timerValue: { control: { type: 'number', min: 0, max: 99 } },
     Icon: {

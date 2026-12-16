@@ -1,4 +1,5 @@
 export const severityKey = {
+  secondary: 'secondary',
   info: 'info',
   success: 'success',
   warning: 'warn',

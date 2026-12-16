@@ -1,30 +1,33 @@
 # Message
 
-Сообщение со статусом, подписью, произвольным содержимым и действиями.
+Встроенное сообщение о состоянии экрана или результате действия.
 
 ## Использование
 
 ```tsx
 import { Message } from '@cdek-it/react-native-ui-kit'
-;<Message
-  title='Заказ создан'
-  caption='Мы сообщим, когда он будет готов к отправке'
-  severity='success'
-  onClose={() => setMessageVisible(false)}
-/>
+
+export const OrderMessage = () => (
+  <Message
+    title='Заказ создан'
+    caption='Мы сообщим, когда он будет готов к отправке'
+    severity='success'
+  />
+)
 ```
 
 ## Props
 
-- `title` — заголовок без ограничения числа строк
-- `caption` — подпись под заголовком
-- `body`, `footer` — независимые `ReactNode`, отображаются по наличию
-  содержимого
-- `severity` — `info` по умолчанию, `success`, `warning` или `danger`
-- `Icon` — пользовательская SVG-иконка. Штатные иконки: info-circle,
-  circle-check, alert-triangle и alert-circle соответственно severity
+- `title` задаёт заголовок, `caption` добавляет подпись. Оба текста переносятся
+  на следующую строку.
+- `severity` определяет оформление и штатную иконку. Для `info` (по умолчанию) и
+  `secondary` используется info-circle, для `success` — circle-check, для
+  `warning` — alert-triangle, для `danger` — alert-circle.
+- `Icon` — пользовательская SVG-иконка.
 - `hiddenIcon` — скрывает иконку, включая пользовательскую, но не работающий
   таймер
+- `body` и `footer` принимают независимые React-элементы. Для обычного текста
+  используйте `Body`. Действия в `footer` переносятся на следующую строку.
 - `onClose` показывает кнопку закрытия. При нажатии обработчик вызывается без
   аргументов.
 - `timerValue` — положительная длительность в секундах. Круговой числовой таймер
@@ -33,13 +36,13 @@ import { Message } from '@cdek-it/react-native-ui-kit'
   остаётся видимым. Изменение длительности перезапускает отсчёт, смена callback
   — нет
 
-Ширина задаётся через `style`, высота зависит от содержимого.
+Видимостью сообщения управляет экран. Ширину задаёт родитель или `style`, высота
+зависит от содержимого.
 
-Контракт: [MessageProps](./Message.tsx)
+[Тип MessageProps](./Message.tsx)
 
 ## Доступность
 
-Корень по умолчанию не объединяет содержимое в один accessibility-элемент.
 Действия в `body`, `footer` и закрытие доступны отдельно. Декоративная иконка и
 таймер отдельно не озвучиваются.
 
@@ -49,4 +52,4 @@ import { Message } from '@cdek-it/react-native-ui-kit'
 
 ## Макет
 
-[Message в Figma](https://www.figma.com/design/Q1BWgZ7zoV5UzlBOnjW0cM/UI-Kit--DS--v2.1?node-id=15963-3163&m=dev)
+[Message в Figma](https://www.figma.com/design/Q1BWgZ7zoV5UzlBOnjW0cM/Extra-UI-Kit--DS---alpha-?node-id=27790-162524)
