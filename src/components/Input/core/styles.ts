@@ -1,4 +1,4 @@
-import { Platform, type TextStyle } from 'react-native'
+import { Platform, type TextStyle, type ViewStyle } from 'react-native'
 import { StyleSheet } from 'react-native-unistyles'
 
 import type { InputTextSize, InputVisualVariant } from './types'
@@ -26,6 +26,16 @@ const singleLineMinHeight = (
     (typeof bottom === 'number' ? bottom : paddingY)
   )
 }
+
+// В строке с overflow: 'scroll' Yoga измеряет текст без ограничения шириной поля.
+export const placeholderViewport: ViewStyle = {
+  flexDirection: 'row',
+  overflow: 'scroll',
+}
+
+export const placeholderStyles = StyleSheet.create({
+  track: { flexGrow: 1, flexShrink: 0 },
+})
 
 export const styles = StyleSheet.create(({ components, semantic, fonts }) => ({
   root: { gap: semantic.dimension.space[100] },
@@ -77,6 +87,11 @@ export const styles = StyleSheet.create(({ components, semantic, fonts }) => ({
   inputContainer: { flex: 1, minWidth: 0, justifyContent: 'center' },
   floatingInputContainer: { alignSelf: 'center' },
   placeholder: { position: 'absolute', left: 0, right: 0 },
+  scrollingPlaceholder: {
+    paddingHorizontal: semantic.dimension.space.none,
+    paddingLeft: semantic.dimension.space.none,
+    paddingRight: semantic.dimension.space.none,
+  },
   placeholderText: { color: components.inputtext.root.placeholderColor },
   dangerPlaceholder: {
     color: components.inputtext.root.invalidPlaceholderColor,

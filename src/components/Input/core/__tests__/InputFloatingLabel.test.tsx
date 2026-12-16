@@ -1,10 +1,11 @@
 import {
   fireEvent,
   render,
+  renderAsync,
   userEvent,
   waitFor,
 } from '@testing-library/react-native'
-import type { useWindowDimensions } from 'react-native'
+import { AccessibilityInfo, type useWindowDimensions } from 'react-native'
 import { getAnimatedStyle } from 'react-native-reanimated'
 
 import { InputText } from '../..'
@@ -123,6 +124,29 @@ describe('Input: floating label', () => {
       expect.objectContaining({ nativeEvent: expect.any(Object) })
     )
     expect(onBlur).toHaveBeenCalledWith({ nativeEvent: {} })
+  })
+
+  test('при уменьшении движения сразу поднимает подпись и показывает подсказку', async () => {
+    jest
+      .spyOn(AccessibilityInfo, 'isReduceMotionEnabled')
+      .mockResolvedValueOnce(true)
+    const { getByLabelText, getByTestId } = await renderAsync(
+      <InputText
+        floatLabel='Город'
+        placeholder='Например, Казань'
+        testID='City'
+      />
+    )
+    const input = getByLabelText('Город')
+    fireEvent(input, 'layout', { nativeEvent: { layout: { height: 56 } } })
+    fireEvent(input, 'focus', { nativeEvent: {} })
+
+    expect(
+      getByTestId('CityFloatingLabel', { includeHiddenElements: true })
+    ).toHaveAnimatedStyle({ transitionDuration: 0 })
+    expect(
+      getByTestId('CityPlaceholderContainer', { includeHiddenElements: true })
+    ).toHaveAnimatedStyle({ opacity: 1, transitionDelay: 0 })
   })
 
   test.each([

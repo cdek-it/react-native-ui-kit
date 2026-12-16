@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native'
 
 import { useMakeTestId } from '../../../hooks/useMakeTestId'
+import { useReduceMotion } from '../../../hooks/useReduceMotion'
 
 import { InputIconButton } from './InputIconButton'
 import { InputLabel } from './InputLabel'
@@ -108,12 +109,16 @@ export const InputControl = ({
   const isFloating = variant === 'floating'
   const hasActions = isClearVisible || !!trailingAction
   const singleLine = !nativeProps.multiline
+  const reduceMotion = useReduceMotion(
+    isFloating || (singleLine && !!nativeProps.placeholder)
+  )
   const placeholderLayout = usePlaceholderLayout(!isFloating && !singleLine)
   const floatingLabel = useFloatingLabel({
     focused: controller.isFocused,
     filled,
     singleLine,
     fontScale,
+    reduceMotion,
   })
   const placeholderMetrics = isFloating
     ? floatingLabel.inputStyle
@@ -180,7 +185,9 @@ export const InputControl = ({
             isFloating ? floatingLabel.placeholderStyle : undefined
           }
           isDanger={isDanger}
-          isHidden={filled}
+          isFilled={filled}
+          isFocused={controller.isFocused}
+          isMotionReduced={reduceMotion}
           nativeProps={nativeProps}
           style={[styles.input, placeholderMetrics, textOverrides]}
           testID={makeTestId('Placeholder')}

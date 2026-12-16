@@ -8,6 +8,7 @@ interface FloatingLabelOptions {
   filled: boolean
   singleLine: boolean
   fontScale: number
+  reduceMotion: boolean
 }
 
 export const useFloatingLabel = ({
@@ -15,6 +16,7 @@ export const useFloatingLabel = ({
   filled,
   singleLine,
   fontScale,
+  reduceMotion,
 }: FloatingLabelOptions) => {
   const [containerHeight, setContainerHeight] = useState(0)
 
@@ -35,7 +37,7 @@ export const useFloatingLabel = ({
 
   const active = focused || filled
   // При автозаполнении подпись и значение должны занять свои места в одном кадре.
-  const duration = filled || !containerHeight ? 0 : 100
+  const duration = reduceMotion || filled || !containerHeight ? 0 : 100
   const onContainerLayout = useCallback((event: LayoutChangeEvent) => {
     setContainerHeight(event.nativeEvent.layout.height)
   }, [])
