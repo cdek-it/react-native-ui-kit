@@ -1,9 +1,10 @@
 import Slider from '@react-native-community/slider'
-import { useArgs } from '@storybook/preview-api'
 import type { Meta, StoryObj } from '@storybook/react'
 import { IconList, IconMapPin } from '@tabler/icons-react-native'
 import { View } from 'react-native'
 import { useSharedValue } from 'react-native-reanimated'
+import { action } from 'storybook/actions'
+import { useArgs } from 'storybook/preview-api'
 
 import {
   overviewParameters,
@@ -49,11 +50,10 @@ const meta: Meta<typeof SelectButton> = {
   title: 'Form/SelectButton',
   tags: ['version:2.0', 'design:pending'],
   component: SelectButton,
-  args: { buttons, size: 'base', disabled: false },
+  args: { onPress: action('onPress'), buttons, size: 'base', disabled: false },
   argTypes: {
     size: { control: 'radio', options: ['small', 'base', 'large', 'xlarge'] },
     disabled: { control: 'boolean' },
-    onPress: { action: 'onPress' },
   },
   parameters: { controls: { include: ['theme', 'size', 'disabled'] } },
 }

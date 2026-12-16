@@ -1,5 +1,6 @@
-import { useArgs } from '@storybook/preview-api'
 import type { Meta, StoryObj } from '@storybook/react'
+import { action } from 'storybook/actions'
+import { useArgs } from 'storybook/preview-api'
 
 import {
   captionArgs,
@@ -17,6 +18,7 @@ const meta: Meta<StoryArgs> = {
   tags: ['version:2.0', 'design:pending'],
   component: RadioButton,
   args: {
+    onPress: action('onPress'),
     checked: false,
     disabled: false,
     danger: false,
@@ -30,7 +32,6 @@ const meta: Meta<StoryArgs> = {
     danger: { control: 'boolean' },
     label: { control: 'text' },
     ...captionArgTypes,
-    onPress: { action: 'onPress' },
   },
   parameters: {
     controls: {

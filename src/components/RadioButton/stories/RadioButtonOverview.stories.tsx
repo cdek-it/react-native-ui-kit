@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import { action } from 'storybook/actions'
 
 import { overviewParameters } from '../../../../.storybook/overviewPreset'
 
@@ -10,7 +11,7 @@ const meta: Meta<RadioButtonProps> = {
   title: 'Form/RadioButton',
   tags: ['version:2.0'],
   component: RadioButton,
-  argTypes: { onPress: { action: 'onPress' } },
+  args: { onPress: action('onPress') },
 }
 
 export default meta

@@ -1,10 +1,10 @@
-import { useArgs } from '@storybook/preview-api'
 import type { Meta, StoryObj } from '@storybook/react'
 import {
   IconArrowDownRight,
   IconStar,
   IconUser,
 } from '@tabler/icons-react-native'
+import { useArgs } from 'storybook/preview-api'
 
 import { overviewParameters } from '../../../../.storybook/overviewPreset'
 

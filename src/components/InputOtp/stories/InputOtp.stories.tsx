@@ -1,7 +1,8 @@
-import { useArgs } from '@storybook/preview-api'
 import type { Meta, StoryObj } from '@storybook/react'
 
 import { useCallback, useEffect, useState } from 'react'
+import { action } from 'storybook/actions'
+import { useArgs } from 'storybook/preview-api'
 
 import { overviewParameters } from '../../../../.storybook/overviewPreset'
 
@@ -13,11 +14,14 @@ const meta: Meta<typeof InputOtp> = {
   title: 'Form Input/InputOtp',
   tags: ['design:pending'],
   component: InputOtp,
-  args: { disabled: false, error: false, length: 4, value: '' },
-  argTypes: {
-    length: { control: 'radio', options: [4, 6] },
-    onChange: { action: 'onChange' },
+  args: {
+    onChange: action('onChange'),
+    disabled: false,
+    error: false,
+    length: 4,
+    value: '',
   },
+  argTypes: { length: { control: 'radio', options: [4, 6] } },
   parameters: {
     controls: { include: ['theme', 'length', 'value', 'error', 'disabled'] },
   },

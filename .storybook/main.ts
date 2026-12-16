@@ -2,9 +2,13 @@ import type { StorybookConfig } from '@storybook/react-native'
 
 const main: StorybookConfig = {
   stories: ['../src/**/*.stories.?(ts|tsx|js|jsx)'],
-  addons: [
-    '@storybook/addon-ondevice-controls',
-    '@storybook/addon-ondevice-actions',
+  features: { ondeviceBackgrounds: false },
+  storySorts: [
+    {
+      method: 'alphabetical',
+      includeNames: true,
+      order: ['*', 'Typography', ['Overview', '*']],
+    },
   ],
 }
 

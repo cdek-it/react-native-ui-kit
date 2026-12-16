@@ -1,6 +1,6 @@
-import { useArgs } from '@storybook/preview-api'
 import type { Meta, StoryObj } from '@storybook/react'
 import { useCallback } from 'react'
+import { useArgs } from 'storybook/preview-api'
 
 import { InputSwitch } from './InputSwitch'
 

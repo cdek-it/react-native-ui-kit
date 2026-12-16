@@ -1,5 +1,6 @@
-import { useArgs } from '@storybook/preview-api'
 import type { Meta, StoryObj } from '@storybook/react'
+import { action } from 'storybook/actions'
+import { useArgs } from 'storybook/preview-api'
 
 import {
   captionArgs,
@@ -17,6 +18,8 @@ const meta: Meta<StoryArgs> = {
   tags: ['version:2.0', 'design:pending'],
   component: Checkbox,
   args: {
+    onCheckedChange: action('onCheckedChange'),
+    onPress: action('onPress'),
     checked: false,
     indeterminate: false,
     disabled: false,
@@ -32,8 +35,6 @@ const meta: Meta<StoryArgs> = {
     danger: { control: 'boolean' },
     label: { control: 'text' },
     ...captionArgTypes,
-    onCheckedChange: { action: 'onCheckedChange' },
-    onPress: { action: 'onPress' },
   },
   parameters: {
     controls: {

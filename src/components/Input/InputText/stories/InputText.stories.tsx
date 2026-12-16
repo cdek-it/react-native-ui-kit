@@ -1,6 +1,7 @@
-import { useArgs } from '@storybook/preview-api'
 import type { StoryObj } from '@storybook/react'
 import { useCallback, useEffect, useState } from 'react'
+import { action } from 'storybook/actions'
+import { useArgs } from 'storybook/preview-api'
 
 import {
   getInputLabelProps,
@@ -21,6 +22,7 @@ const meta = {
   tags: ['version:2.0', 'design:pending'],
   component: InputText,
   args: {
+    onChangeText: action('onChangeText'),
     labelMode: 'label',
     labelText: 'Название',
     placeholder: 'Введите текст',
@@ -45,7 +47,6 @@ const meta = {
     readOnly: { control: 'boolean' },
     required: { control: 'boolean' },
     caption: { control: 'text' },
-    onChangeText: { action: 'onChangeText' },
   },
   parameters: {
     controls: {

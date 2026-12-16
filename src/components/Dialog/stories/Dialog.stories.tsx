@@ -3,6 +3,7 @@ import { IconCheck, IconTrash, IconX } from '@tabler/icons-react-native'
 import { useState } from 'react'
 import { ScrollView } from 'react-native'
 import { StyleSheet } from 'react-native-unistyles'
+import { action } from 'storybook/actions'
 
 import { overviewParameters } from '../../../../.storybook/overviewPreset'
 
@@ -162,6 +163,9 @@ const meta: Meta<DialogStoryArgs> = {
   render: DialogExample,
   tags: ['version:2.0', 'design:pending'],
   args: {
+    onClose: action('onClose'),
+    onDelete: action('onDelete'),
+    onHideComplete: action('onHideComplete'),
     closeOnBackdropPress: true,
     headerTitle: 'Детали заказа',
     showHeader: true,
@@ -230,9 +234,6 @@ const meta: Meta<DialogStoryArgs> = {
       ...actionIconControl,
       if: { arg: 'showDangerAction' },
     },
-    onClose: { action: 'onClose' },
-    onDelete: { action: 'onDelete' },
-    onHideComplete: { action: 'onHideComplete' },
   },
   parameters: {
     controls: {
