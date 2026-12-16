@@ -1,3 +1,4 @@
+import { Platform } from 'react-native'
 import { StyleSheet } from 'react-native-unistyles'
 
 import type { InputTextSize, InputVisualVariant } from './types'
@@ -88,14 +89,26 @@ export const styles = StyleSheet.create(({ components, semantic, fonts }) => ({
       paddingVertical: metrics.paddingY,
     }
   },
-  floatInput: (nativeLineHeight: boolean) => ({
-    fontSize: fonts.fontSize[200],
-    fontWeight: fonts.fontWeight.regular,
-    lineHeight: nativeLineHeight ? undefined : fonts.lineHeight[200],
-    paddingHorizontal: semantic.dimension.space[350],
-    paddingTop: semantic.dimension.space[300] + fonts.lineHeight[200],
-    paddingBottom: components.inputtext.extend.standalone.floatPaddingBottom,
-  }),
+  floatInput: (singleLine: boolean, fontScale: number) => {
+    const scale = Math.max(1, fontScale)
+    const paddingTop =
+      semantic.dimension.space[300] + fonts.lineHeight[200] * scale
+    const paddingBottom =
+      components.inputtext.extend.standalone.floatPaddingBottom
+
+    return {
+      fontSize: fonts.fontSize[200],
+      lineHeight: singleLine ? undefined : fonts.lineHeight[200],
+      // Android измеряет пустой TextInput и введённый текст по-разному.
+      height:
+        singleLine && Platform.OS === 'android'
+          ? paddingTop + fonts.lineHeight[400] * scale + paddingBottom
+          : undefined,
+      paddingHorizontal: semantic.dimension.space[350],
+      paddingTop,
+      paddingBottom,
+    }
+  },
   label: (isStandalone: boolean, required = false) => ({
     fontFamily: fonts.fontFamily.base,
     fontSize: required
@@ -166,8 +179,6 @@ export const actionStyles = StyleSheet.create(({ components, semantic }) => {
   }
 
   return {
-    // При появлении кнопки очистки ширина многострочной подписи должна сохраниться.
-    clearInset: { marginRight: iconSizes.floating + gap },
     container: (paddingRight: number) => ({
       flexDirection: 'row',
       alignItems: 'stretch',
