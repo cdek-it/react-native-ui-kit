@@ -45,7 +45,7 @@ const AnimatedExample = ({ buttons, ...props }: CommonProps) => {
 
 const meta: Meta<typeof SelectButton> = {
   title: 'Form/SelectButton',
-  tags: ['version:2.0', 'design:pending'],
+  tags: ['version:2.0'],
   component: SelectButton,
   args: { onPress: action('onPress'), buttons, size: 'base', disabled: false },
   argTypes: {

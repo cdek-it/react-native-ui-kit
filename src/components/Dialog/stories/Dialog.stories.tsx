@@ -161,7 +161,7 @@ const meta: Meta<DialogStoryArgs> = {
   title: 'Overlay/Dialog',
   component: DialogView,
   render: DialogExample,
-  tags: ['version:2.0', 'design:pending'],
+  tags: ['version:2.0'],
   args: {
     onClose: action('onClose'),
     onDelete: action('onDelete'),

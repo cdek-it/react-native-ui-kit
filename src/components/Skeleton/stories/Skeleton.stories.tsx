@@ -15,7 +15,7 @@ const styles = StyleSheet.create({
 
 const meta: Meta<typeof Skeleton> = {
   title: 'Misc/Skeleton',
-  tags: ['version:2.0', 'design:pending'],
+  tags: ['version:2.0'],
   component: Skeleton,
   render: () => (
     <View

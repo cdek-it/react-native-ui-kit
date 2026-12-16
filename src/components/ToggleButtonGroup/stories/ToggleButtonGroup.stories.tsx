@@ -43,7 +43,7 @@ const items: ReadonlyArray<ToggleButtonGroupItem<string>> = [
 const meta: Meta<StoryArgs> = {
   title: 'Form/ToggleButtonGroup',
   component: ToggleButtonGroup,
-  tags: ['version:2.0', 'design:pending'],
+  tags: ['version:2.0'],
   args: {
     onValueChange: action('onValueChange'),
     onScrollOffsetChange: action('onScrollOffsetChange'),
