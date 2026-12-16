@@ -27,8 +27,8 @@ export const InputOtpOverview = () => (
     <View style={[overviewStyles.column, overviewStyles.sections]}>
       <View style={overviewStyles.section}>
         <Body paragraph>
-          Поле для одноразового кода принимает только цифры. Длину кода задаёт
-          приложение.
+          Ячейки для одноразового кода расположены в одну строку. Поле принимает
+          только цифры. Длину кода задаёт приложение.
         </Body>
         <Body paragraph size='base'>
           Код можно вставить целиком или выбрать из подсказки СМС. Лишние цифры

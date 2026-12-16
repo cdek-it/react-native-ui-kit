@@ -47,8 +47,8 @@ export const InputGroupOverview = () => {
       <View style={[overviewStyles.column, overviewStyles.sections]}>
         <View style={overviewStyles.section}>
           <Body paragraph>
-            Поле можно дополнить текстом, иконкой или действием слева, справа
-            или с обеих сторон.
+            Однострочное поле можно дополнить текстом, иконкой или действием
+            слева, справа или с обеих сторон.
           </Body>
           <Body paragraph size='base' style={overviewStyles.note}>
             Размеры и режимы подписи — в <StoryLink to='InputText' />.

@@ -63,8 +63,7 @@ export const InputTextOverview = ({
       <View style={[overviewStyles.column, overviewStyles.sections]}>
         <View style={overviewStyles.section}>
           <Body paragraph>
-            Поле для имени, адреса или номера заказа. По умолчанию текст
-            вводится в одну строку.
+            Однострочное поле ввода для имени, адреса или номера заказа.
           </Body>
           <Body paragraph size='base' style={overviewStyles.note}>
             В примере <StoryLink to='Input Text With Mask' /> маска задаёт

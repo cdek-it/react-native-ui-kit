@@ -29,8 +29,8 @@ export const PasswordOverview = () => {
       <View style={[overviewStyles.column, overviewStyles.sections]}>
         <View style={overviewStyles.section}>
           <Body paragraph>
-            Пароль изначально скрыт. При смене видимости введённый текст
-            сохраняется.
+            Однострочное поле для пароля. По умолчанию пароль скрыт. При смене
+            видимости введённый текст сохраняется.
           </Body>
           <Body paragraph size='base' style={overviewStyles.note}>
             Подписи, размеры и состояния — в <StoryLink to='InputText' />.
