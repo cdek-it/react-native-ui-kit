@@ -3,8 +3,9 @@ import { useEffect } from 'react'
 import { action } from 'storybook/actions'
 import { useArgs } from 'storybook/preview-api'
 
+import { overviewParameters } from '@/storybook/overviewPreset'
+
 import { Tabs, type TabsProps } from '..'
-import { overviewParameters } from '../../../../.storybook/overviewPreset'
 
 import {
   badgeArgs,

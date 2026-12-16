@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { View } from 'react-native'
 
+import { overviewStyles } from '@/storybook/overviewPreset'
+
 import { Menu, MenuItemGroup, type MenuItemGroupProps } from '..'
-import { overviewStyles } from '../../../../.storybook/overviewPreset'
 import { Body } from '../../Typography'
 
 import { SortGroups } from './MenuExamples'
