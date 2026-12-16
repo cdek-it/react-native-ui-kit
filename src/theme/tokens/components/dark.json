@@ -1692,6 +1692,26 @@
         "color": "#f47f77",
         "closeButton": { "color": "#ffffff", "borderColor": "transparent" },
         "caption": { "color": "#ffffff" }
+      },
+      "extTimer": {
+        "height": 4,
+        "inset": 14,
+        "clipBorderRadius": 8,
+        "trackBorderRadius": 4,
+        "track": {
+          "secondary": "#2b2e33",
+          "info": "#123a61",
+          "success": "#12611b",
+          "warn": "#6d4c0b",
+          "error": "#611912"
+        },
+        "fill": {
+          "secondary": "#56595f",
+          "info": "#18538d",
+          "success": "#168322",
+          "warn": "#9d6d0e",
+          "error": "#8d2218"
+        }
       }
     },
     "colorScheme": {
@@ -1848,8 +1868,7 @@
       "fontWeight": 400,
       "lineHeight": 18,
       "letterSpacing": 0
-    },
-    "timer": { "size": 28, "fontSize": 14, "borderWidth": 2 }
+    }
   },
   "metergroup": {
     "extend": { "extLabel": { "color": "#a2a5a9" } },

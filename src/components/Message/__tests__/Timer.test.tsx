@@ -1,30 +1,58 @@
 import { act, render, screen } from '@testing-library/react-native'
+import { useReducedMotion } from 'react-native-reanimated'
 
 import { Timer } from '../internal/Timer'
+import { TimerTestId } from '../testIds'
+
+jest.mock('react-native-reanimated', () => ({
+  __esModule: true,
+  ...jest.requireActual('react-native-reanimated'),
+  useReducedMotion: jest.fn(() => false),
+}))
 
 describe('Timer', () => {
   beforeEach(() => jest.useFakeTimers())
 
   afterEach(() => jest.useRealTimers())
 
-  test('показывает оставшиеся секунды и завершает отсчёт в заданный момент', () => {
+  test('полоса опустошается к окончанию отсчёта и заполняется при перезапуске', () => {
+    const { rerender } = render(<Timer countFrom={2} />)
+    const fill = screen.getByTestId(TimerTestId.CurrentValue, {
+      includeHiddenElements: true,
+    })
+
+    expect(fill).toHaveAnimatedStyle({ transform: [{ scaleX: 1 }] })
+
+    act(() => jest.advanceTimersByTime(2100))
+
+    expect(fill).toHaveAnimatedStyle({ transform: [{ scaleX: 0 }] })
+
+    rerender(<Timer countFrom={3} />)
+
+    expect(fill).toHaveAnimatedStyle({ transform: [{ scaleX: 1 }] })
+  })
+
+  test('при уменьшении движения полоса убывает по секундам до завершения отсчёта', () => {
+    jest.mocked(useReducedMotion).mockReturnValueOnce(true)
     const onFinish = jest.fn()
     render(<Timer countFrom={2} onFinish={onFinish} />)
+    const fill = screen.getByTestId(TimerTestId.CurrentValue, {
+      includeHiddenElements: true,
+    })
 
-    expect(
-      screen.getAllByText('2', { includeHiddenElements: true }).length
-    ).toBeGreaterThan(0)
+    act(() => jest.advanceTimersByTime(500))
+
+    expect(fill).toHaveAnimatedStyle({ transform: [{ scaleX: 1 }] })
 
     act(() => jest.advanceTimersByTime(1000))
 
-    expect(
-      screen.getAllByText('1', { includeHiddenElements: true }).length
-    ).toBeGreaterThan(0)
+    expect(fill).toHaveAnimatedStyle({ transform: [{ scaleX: 0.5 }] })
     expect(onFinish).not.toHaveBeenCalled()
 
-    act(() => jest.advanceTimersByTime(1000))
+    act(() => jest.advanceTimersByTime(600))
 
-    expect(onFinish).toHaveBeenCalledExactlyOnceWith()
+    expect(fill).toHaveAnimatedStyle({ transform: [{ scaleX: 0 }] })
+    expect(onFinish).toHaveBeenCalledOnce()
   })
 
   test('перезапускает отсчёт при изменении длительности и отменяет старое завершение', () => {
