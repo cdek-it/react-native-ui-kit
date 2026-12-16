@@ -11,38 +11,30 @@ export const styles = StyleSheet.create(
       minHeight: 44,
       minWidth: 44,
     }),
-    track: (
-      checked: boolean,
-      active: boolean,
-      disabled: boolean,
-      focused: boolean
-    ) => ({
+    track: (checked: boolean, pressed: boolean, disabled: boolean) => ({
       width: toggleswitch.root.width,
       height: toggleswitch.root.height,
       flexShrink: 0,
       borderRadius: toggleswitch.root.borderRadius,
       borderWidth: toggleswitch.root.borderWidth,
-      borderColor:
-        focused && !disabled
-          ? semantic.colorScheme.color.border.neutral.strong
-          : checked
-            ? active && !disabled
-              ? toggleswitch.root.checkedHoverBorderColor
-              : toggleswitch.root.checkedBorderColor
-            : active && !disabled
-              ? toggleswitch.root.hoverBorderColor
-              : toggleswitch.root.borderColor,
+      borderColor: checked
+        ? pressed
+          ? toggleswitch.root.checkedHoverBorderColor
+          : toggleswitch.root.checkedBorderColor
+        : pressed
+          ? toggleswitch.root.hoverBorderColor
+          : toggleswitch.root.borderColor,
       backgroundColor: disabled
         ? toggleswitch.colorScheme.root.disabledBackground
         : checked
-          ? active
+          ? pressed
             ? toggleswitch.colorScheme.root.checkedHoverBackground
             : toggleswitch.colorScheme.root.checkedBackground
-          : active
+          : pressed
             ? toggleswitch.colorScheme.root.hoverBackground
             : toggleswitch.colorScheme.root.background,
     }),
-    handle: (checked: boolean, active: boolean, disabled: boolean) => ({
+    handle: (checked: boolean, pressed: boolean, disabled: boolean) => ({
       position: 'absolute',
       top: toggleswitch.root.gap - toggleswitch.root.borderWidth,
       left: toggleswitch.root.gap - toggleswitch.root.borderWidth,
@@ -52,10 +44,10 @@ export const styles = StyleSheet.create(
       backgroundColor: disabled
         ? toggleswitch.colorScheme.handle.disabledBackground
         : checked
-          ? active
+          ? pressed
             ? toggleswitch.colorScheme.handle.checkedHoverBackground
             : toggleswitch.colorScheme.handle.checkedBackground
-          : active
+          : pressed
             ? toggleswitch.colorScheme.handle.hoverBackground
             : toggleswitch.colorScheme.handle.background,
     }),
@@ -71,17 +63,15 @@ export const styles = StyleSheet.create(
       width: semantic.dimension.size[350],
       height: semantic.dimension.size[350],
     },
-    ring: (danger: boolean) => ({
+    dangerRing: {
       position: 'absolute',
       inset:
         -semantic.dimension.focusRing.width - toggleswitch.root.borderWidth,
       borderRadius:
         toggleswitch.root.borderRadius + semantic.dimension.focusRing.width,
       borderWidth: semantic.dimension.focusRing.width,
-      borderColor: danger
-        ? semantic.colorScheme.color.border.status.danger.focus
-        : semantic.colorScheme.color.border.neutral.focus,
-    }),
+      borderColor: semantic.colorScheme.color.border.status.danger.focus,
+    },
     content: { flexShrink: 1 },
     label: {
       fontSize: fonts.fontSize[200],

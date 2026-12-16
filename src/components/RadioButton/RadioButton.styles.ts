@@ -1,16 +1,8 @@
 import { StyleSheet } from 'react-native-unistyles'
 
-interface CircleStyleParams {
+interface RadioStyleParams {
   checked: boolean
-  active: boolean
-  disabled: boolean
-  focused: boolean
-  danger: boolean
-}
-
-interface CenterStyleParams {
-  checked: boolean
-  active: boolean
+  pressed: boolean
   disabled: boolean
 }
 
@@ -25,11 +17,10 @@ export const styles = StyleSheet.create(
     },
     circle: ({
       checked,
-      active,
+      pressed,
       disabled,
-      focused,
       danger,
-    }: CircleStyleParams) => {
+    }: RadioStyleParams & { danger: boolean }) => {
       let borderColor = checked
         ? radiobutton.root.checkedBorderColor
         : radiobutton.root.borderColor
@@ -40,11 +31,7 @@ export const styles = StyleSheet.create(
           : radiobutton.root.borderColor
       } else if (danger) {
         borderColor = radiobutton.root.invalidBorderColor
-      } else if (focused) {
-        borderColor = checked
-          ? radiobutton.root.checkedFocusBorderColor
-          : radiobutton.root.focusBorderColor
-      } else if (active) {
+      } else if (pressed) {
         borderColor = checked
           ? radiobutton.root.checkedHoverBorderColor
           : radiobutton.root.hoverBorderColor
@@ -54,7 +41,7 @@ export const styles = StyleSheet.create(
 
       if (disabled) {
         backgroundColor = radiobutton.root.disabledBackground
-      } else if (checked && active) {
+      } else if (checked && pressed) {
         backgroundColor = radiobutton.root.checkedHoverBackground
       } else if (checked) {
         backgroundColor = radiobutton.root.checkedBackground
@@ -74,12 +61,12 @@ export const styles = StyleSheet.create(
         transitionDuration: radiobutton.root.transitionDuration,
       }
     },
-    center: ({ checked, active, disabled }: CenterStyleParams) => {
+    center: ({ checked, pressed, disabled }: RadioStyleParams) => {
       let backgroundColor = radiobutton.icon.checkedColor
 
       if (disabled) {
         backgroundColor = radiobutton.icon.disabledColor
-      } else if (active) {
+      } else if (pressed) {
         backgroundColor = radiobutton.icon.checkedHoverColor
       }
 
@@ -93,16 +80,14 @@ export const styles = StyleSheet.create(
         transitionDuration: radiobutton.root.transitionDuration,
       }
     },
-    ring: (danger: boolean) => ({
+    dangerRing: {
       position: 'absolute',
       inset:
         -radiobutton.root.focusRing.width - semantic.dimension.borderWidth[100],
       borderRadius: semantic.dimension.borderRadius.max,
       borderWidth: radiobutton.root.focusRing.width,
-      borderColor: danger
-        ? semantic.colorScheme.color.border.status.danger.focus
-        : radiobutton.root.focusRing.color,
-    }),
+      borderColor: semantic.colorScheme.color.border.status.danger.focus,
+    },
     content: {
       flexShrink: 1,
       alignItems: 'flex-start',

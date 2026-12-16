@@ -1,4 +1,4 @@
-import { memo, useState, type ReactElement } from 'react'
+import { memo, type ReactElement } from 'react'
 import { Pressable, type PressableProps, View } from 'react-native'
 import Animated from 'react-native-reanimated'
 import { useUnistyles } from 'react-native-unistyles'
@@ -70,14 +70,8 @@ export const RadioButton = memo<RadioButtonProps>(
     accessibilityLabelledBy,
     accessibilityHint,
     accessibilityState,
-    onFocus,
-    onBlur,
-    onHoverIn,
-    onHoverOut,
     ...rest
   }) => {
-    const [focused, setFocused] = useState(false)
-    const [hovered, setHovered] = useState(false)
     // Обход Unistyles: нативное обновление цветов при смене темы
     // key={rt.themeName} пересоздаёт только внутренний Animated.View с актуальной палитрой
     // https://github.com/jpudysz/react-native-unistyles/issues/1007 исправление в Unistyles 3.6.0
@@ -123,54 +117,28 @@ export const RadioButton = memo<RadioButtonProps>(
           typeof style === 'function' ? style(pressState) : style,
         ]}
         testID={testID}
-        onBlur={(event) => {
-          setFocused(false)
-          onBlur?.(event)
-        }}
-        onFocus={(event) => {
-          setFocused(true)
-          onFocus?.(event)
-        }}
-        onHoverIn={(event) => {
-          setHovered(true)
-          onHoverIn?.(event)
-        }}
-        onHoverOut={(event) => {
-          setHovered(false)
-          onHoverOut?.(event)
-        }}
       >
-        {({ pressed }) => {
-          const active = pressed || hovered
-
-          return (
-            <>
+        {({ pressed }) => (
+          <>
+            <Animated.View
+              accessibilityElementsHidden
+              accessible={false}
+              focusable={false}
+              importantForAccessibility='no-hide-descendants'
+              key={rt.themeName}
+              pointerEvents='none'
+              style={styles.circle({ checked, pressed, disabled, danger })}
+            >
+              {!disabled && danger ? (
+                <View pointerEvents='none' style={styles.dangerRing} />
+              ) : null}
               <Animated.View
-                accessibilityElementsHidden
-                accessible={false}
-                focusable={false}
-                importantForAccessibility='no-hide-descendants'
-                key={rt.themeName}
-                pointerEvents='none'
-                style={styles.circle({
-                  checked,
-                  active,
-                  disabled,
-                  focused,
-                  danger,
-                })}
-              >
-                {!disabled && (focused || danger) ? (
-                  <View pointerEvents='none' style={styles.ring(danger)} />
-                ) : null}
-                <Animated.View
-                  style={styles.center({ checked, active, disabled })}
-                />
-              </Animated.View>
-              {textContent}
-            </>
-          )
-        }}
+                style={styles.center({ checked, pressed, disabled })}
+              />
+            </Animated.View>
+            {textContent}
+          </>
+        )}
       </Pressable>
     )
   }

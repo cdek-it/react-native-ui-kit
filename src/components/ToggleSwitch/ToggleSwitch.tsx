@@ -1,4 +1,4 @@
-import { memo, useEffect, useState } from 'react'
+import { memo, useEffect } from 'react'
 import { Pressable, View } from 'react-native'
 import Animated, {
   useAnimatedStyle,
@@ -33,16 +33,8 @@ export const ToggleSwitch = memo<ToggleSwitchProps>(
     accessibilityHint,
     accessibilityState,
     onPress,
-    onPressIn,
-    onPressOut,
-    onFocus,
-    onBlur,
-    onHoverIn,
-    onHoverOut,
     ...rest
   }) => {
-    const [focused, setFocused] = useState(false)
-    const [hovered, setHovered] = useState(false)
     const { theme } = useUnistyles()
     const { root, handle } = theme.components.toggleswitch
     const interactionDisabled = disabled || loading
@@ -102,32 +94,14 @@ export const ToggleSwitch = memo<ToggleSwitchProps>(
           styles.root(label !== undefined),
           typeof style === 'function' ? style(state) : style,
         ]}
-        onBlur={(event) => {
-          setFocused(false)
-          onBlur?.(event)
-        }}
-        onFocus={(event) => {
-          setFocused(true)
-          onFocus?.(event)
-        }}
-        onHoverIn={(event) => {
-          setHovered(true)
-          onHoverIn?.(event)
-        }}
-        onHoverOut={(event) => {
-          setHovered(false)
-          onHoverOut?.(event)
-        }}
         onPress={(event) => {
           onCheckedChange?.(!checked)
           onPress?.(event)
         }}
-        onPressIn={onPressIn}
-        onPressOut={onPressOut}
       >
         {({ pressed }) => {
-          const active = !interactionDisabled && (pressed || hovered)
-          const handleStyle = styles.handle(checked, active, disabled)
+          const isPressed = pressed && !interactionDisabled
+          const handleStyle = styles.handle(checked, isPressed, disabled)
 
           return (
             <>
@@ -135,10 +109,10 @@ export const ToggleSwitch = memo<ToggleSwitchProps>(
                 accessibilityElementsHidden
                 accessible={false}
                 importantForAccessibility='no-hide-descendants'
-                style={styles.track(checked, active, disabled, focused)}
+                style={styles.track(checked, isPressed, disabled)}
               >
-                {!disabled && (danger || focused) ? (
-                  <View pointerEvents='none' style={styles.ring(danger)} />
+                {!disabled && danger ? (
+                  <View pointerEvents='none' style={styles.dangerRing} />
                 ) : null}
                 {loading ? (
                   <View style={styles.spinnerSlot(checked)}>

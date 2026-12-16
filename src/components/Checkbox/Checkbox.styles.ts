@@ -2,9 +2,8 @@ import { StyleSheet } from 'react-native-unistyles'
 
 interface BoxStyleParams {
   filled: boolean
-  active: boolean
+  pressed: boolean
   disabled: boolean
-  focused: boolean
   danger: boolean
 }
 
@@ -17,7 +16,7 @@ export const styles = StyleSheet.create(
       flexShrink: 1,
       gap: semantic.dimension.space[350],
     },
-    box: ({ filled, active, disabled, focused, danger }: BoxStyleParams) => {
+    box: ({ filled, pressed, disabled, danger }: BoxStyleParams) => {
       let borderColor = filled
         ? checkbox.root.checkedBorderColor
         : checkbox.root.borderColor
@@ -26,11 +25,7 @@ export const styles = StyleSheet.create(
         borderColor = checkbox.root.checkedDisabledBorderColor
       } else if (danger) {
         borderColor = checkbox.root.invalidBorderColor
-      } else if (focused) {
-        borderColor = filled
-          ? checkbox.root.checkedFocusBorderColor
-          : checkbox.root.focusBorderColor
-      } else if (active) {
+      } else if (pressed) {
         borderColor = filled
           ? checkbox.root.checkedHoverBorderColor
           : checkbox.root.hoverBorderColor
@@ -40,7 +35,7 @@ export const styles = StyleSheet.create(
 
       if (disabled) {
         backgroundColor = checkbox.root.disabledBackground
-      } else if (filled && active) {
+      } else if (filled && pressed) {
         backgroundColor = checkbox.root.checkedHoverBackground
       } else if (filled) {
         backgroundColor = checkbox.root.checkedBackground
@@ -58,15 +53,13 @@ export const styles = StyleSheet.create(
         backgroundColor,
       }
     },
-    ring: (danger: boolean) => ({
+    dangerRing: {
       position: 'absolute',
       inset: -checkbox.root.focusRing.width - checkbox.root.extend.borderWidth,
       borderRadius: checkbox.root.borderRadius + checkbox.root.focusRing.width,
       borderWidth: checkbox.root.focusRing.width,
-      borderColor: danger
-        ? semantic.colorScheme.color.border.status.danger.focus
-        : checkbox.root.focusRing.color,
-    }),
+      borderColor: semantic.colorScheme.color.border.status.danger.focus,
+    },
     content: {
       flexShrink: 1,
       alignItems: 'flex-start',
