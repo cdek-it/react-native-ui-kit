@@ -103,8 +103,9 @@ export const InputTextOverview = ({
                 placeholder='Например, Казань'
               />
               <Body paragraph size='base' style={overviewStyles.note}>
-                При фокусе подпись поднимается и появляется пример ввода. В
-                заполненном поле подпись остаётся сверху.
+                При фокусе подпись поднимается и появляется пример ввода. После
+                ввода подпись остаётся сверху. Если места мало, она сокращается
+                с многоточием.
               </Body>
             </View>
             <View style={overviewStyles.section}>

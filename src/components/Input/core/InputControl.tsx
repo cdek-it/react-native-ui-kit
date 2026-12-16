@@ -103,13 +103,11 @@ export const InputControl = ({
 }: InputControlProps) => {
   const { makeTestId } = useMakeTestId(testID)
   const active = controller.isFocused || !!controller.value
-  const canClear = !!clearable && isEditable
-  const isClearVisible = canClear && !!controller.value
+  const isClearVisible = !!clearable && isEditable && !!controller.value
   const isFloating = variant === 'floating'
   const hasActions = isClearVisible || !!trailingAction
   const placeholderLayout = usePlaceholderLayout()
   const floatingLabel = useFloatingLabel(active, nativeProps)
-  const hasClearInset = canClear && !isClearVisible && floatingLabel.canWrap
   const metrics = isFloating
     ? floatingLabel.inputStyle
     : styles.regularInput(variant, isStandalone)
@@ -118,7 +116,6 @@ export const InputControl = ({
     metrics,
     disabled && styles.disabledText,
     hasActions && styles.inputWithActions,
-    isFloating && { paddingTop: floatingLabel.inputPaddingTop },
     inputStyle,
   ]
   const textInputProps: RenderTextInputArgs = {
@@ -158,7 +155,6 @@ export const InputControl = ({
             allowFontScaling={nativeProps.allowFontScaling}
             floating={floatingLabel}
             hasActions={hasActions}
-            hasClearInset={hasClearInset}
             isDanger={isDanger}
             isRequired={required}
             isStandalone={isStandalone}

@@ -1,12 +1,11 @@
 import { IconInfoCircle } from '@tabler/icons-react-native'
 import { Pressable, Text, View, type TextInputProps } from 'react-native'
 import Animated from 'react-native-reanimated'
-import { StyleSheet } from 'react-native-unistyles'
 
 import { SvgUniversal } from '../../../utils/SvgUniversal'
 
 import { inputStrings } from './strings'
-import { actionStyles, styles } from './styles'
+import { styles } from './styles'
 import type { InputLabelInfo } from './types'
 import type { useFloatingLabel } from './useFloatingLabel'
 import { useInputFontScale } from './useInputFontScale'
@@ -23,7 +22,6 @@ interface InputLabelProps extends Pick<
   readonly isDanger?: boolean
   readonly floating?: ReturnType<typeof useFloatingLabel>
   readonly hasActions?: boolean
-  readonly hasClearInset?: boolean
   readonly infoTestID?: string
   readonly testID?: string
 }
@@ -37,7 +35,6 @@ export const InputLabel = ({
   isDanger = false,
   floating,
   hasActions = false,
-  hasClearInset = false,
   infoTestID,
   testID,
   ...textProps
@@ -66,8 +63,9 @@ export const InputLabel = ({
             {...textProps}
             accessibilityElementsHidden
             accessible={false}
+            ellipsizeMode='tail'
             importantForAccessibility='no-hide-descendants'
-            numberOfLines={floating.canWrap ? undefined : 1}
+            numberOfLines={1}
             pointerEvents='none'
             style={[styles.floatText(isDanger), floating.animatedTextStyle]}
           >
@@ -107,10 +105,7 @@ export const InputLabel = ({
         <View
           collapsable={false}
           ref={labelInfo.iconRef}
-          style={[
-            styles.labelInfo,
-            (floating || isStandalone) && styles.compactLabelInfo,
-          ]}
+          style={[styles.labelInfo, isStandalone && styles.compactLabelInfo]}
         >
           <SvgUniversal
             accessible={false}
@@ -132,8 +127,6 @@ export const InputLabel = ({
         pointerEvents='box-none'
         style={[
           styles.floatLabel,
-          staticStyles.scaleOrigin,
-          hasClearInset && actionStyles.clearInset,
           {
             left: floating.inputStyle.paddingHorizontal,
             right: hasActions
@@ -143,7 +136,6 @@ export const InputLabel = ({
           floating.animatedContainerStyle,
         ]}
         testID={testID}
-        onLayout={floating.onLabelLayout}
       >
         {content}
       </Animated.View>
@@ -179,8 +171,3 @@ export const InputLabel = ({
     </View>
   )
 }
-
-// В стилях, зависящих от темы, Unistyles сбрасывает точку масштабирования при её смене.
-const staticStyles = StyleSheet.create({
-  scaleOrigin: { transformOrigin: 'left top' },
-})
