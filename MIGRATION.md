@@ -162,9 +162,12 @@ export const Phone = ({ value, onChangeText, error }: PhoneProps) => (
 
 ### Компоненты без обязательных замен
 
-Для `Accordion`, `Chip`, `Divider`, `ListBase`, `ProgressBar`, `Rating` и
-`Slider` можно сохранить текущие вызовы. При переходе с 1.4.x можно оставить
+Для `Accordion`, `Chip`, `Divider`, `ProgressBar`, `Rating` и `Slider` можно
+сохранить текущие вызовы. При переходе с 1.4.x можно оставить
 `ToggleButton.numberOfLines` для ограничения числа строк подписи.
+
+`ListBase` и `ListItemBaseProps` помечены как устаревшие и остаются в пакете.
+Для пунктов меню используйте `MenuItem` и `MenuItemProps`.
 
 У [меню](./src/components/Menu/Menu.md) прежние импорты `MenuItemTemplate` и
 `MenuItemTemplateProps` продолжают работать. Для перехода на новые имена
