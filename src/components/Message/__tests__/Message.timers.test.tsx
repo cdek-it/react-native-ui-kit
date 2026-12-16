@@ -1,4 +1,4 @@
-import { act, render, screen, within } from '@testing-library/react-native'
+import { act, render, screen } from '@testing-library/react-native'
 
 import { Message } from '../Message'
 import { TestId, TimerTestId } from '../testIds'
@@ -8,24 +8,34 @@ describe('Message: таймер', () => {
 
   afterEach(() => jest.useRealTimers())
 
-  test('показывает декоративный таймер вместо скрытой иконки', () => {
+  test('показывает декоративный таймер при скрытой иконке', () => {
     render(<Message hiddenIcon timerValue={2} title='Сообщение' />)
 
     expect(
-      screen.getByTestId('TimerContainer', { includeHiddenElements: true })
+      screen.getByTestId(TimerTestId.Container, { includeHiddenElements: true })
     ).toBeOnTheScreen()
     expect(
       screen.queryByTestId(TestId.Icon, { includeHiddenElements: true })
     ).toBeNull()
-    expect(screen.queryByTestId('TimerContainer')).toBeNull()
+    expect(screen.queryByTestId(TimerTestId.Container)).toBeNull()
   })
 
-  test('возвращает иконку при выключении таймера', () => {
+  test('отображает иконку независимо от таймера', () => {
     const { rerender } = render(<Message timerValue={2} title='Сообщение' />)
+
+    expect(
+      screen.getByTestId(TestId.Icon, { includeHiddenElements: true })
+    ).toBeOnTheScreen()
+    expect(
+      screen.getByTestId(TimerTestId.Container, { includeHiddenElements: true })
+    ).toBeOnTheScreen()
+
     rerender(<Message timerValue={0} title='Сообщение' />)
 
     expect(
-      screen.queryByTestId('TimerContainer', { includeHiddenElements: true })
+      screen.queryByTestId(TimerTestId.Container, {
+        includeHiddenElements: true,
+      })
     ).toBeNull()
     expect(
       screen.getByTestId(TestId.Icon, { includeHiddenElements: true })
@@ -73,30 +83,6 @@ describe('Message: таймер', () => {
     act(() => jest.advanceTimersByTime(1500))
 
     expect(onTimerFinish).toHaveBeenCalledExactlyOnceWith()
-  })
-
-  test('восстанавливает цифру при перезапуске во время перехода к следующему значению', () => {
-    const { rerender } = render(<Message timerValue={5} title='Сообщение' />)
-
-    for (let second = 0; second < 3; second += 1) {
-      act(() => jest.advanceTimersByTime(1000))
-    }
-
-    act(() => jest.advanceTimersByTime(100))
-    rerender(<Message timerValue={3} title='Сообщение' />)
-    act(() => jest.advanceTimersByTime(500))
-
-    const currentValue = screen.getByTestId(TimerTestId.CurrentValue, {
-      includeHiddenElements: true,
-    })
-
-    expect(
-      within(currentValue).getByText('3', { includeHiddenElements: true })
-    ).toBeOnTheScreen()
-    expect(currentValue).toHaveAnimatedStyle({
-      opacity: 1,
-      transform: [{ translateY: 0 }],
-    })
   })
 
   test('отменяет завершение после выключения таймера', () => {

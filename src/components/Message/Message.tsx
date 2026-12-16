@@ -48,7 +48,7 @@ export interface MessageProps
 
   /** Дополнительная стилизация для контейнера компонента */
   style?: StyleProp<ViewStyle>
-  /** Положительная длительность в секундах. Таймер заменяет иконку, 0 выключает отсчёт */
+  /** Положительная длительность в секундах. Полоса у нижнего края показывает оставшееся время. 0 выключает отсчёт */
   timerValue?: number
 
   /** SVG вместо штатной иконки статуса. */
@@ -85,8 +85,8 @@ export const Message = memo<MessageProps>(
     Icon,
     ...rest
   }) => {
+    const indent = !hiddenIcon && styles.indent
     const hasTimer = timerValue !== undefined && timerValue > 0
-    const indent = (hasTimer || !hiddenIcon) && styles.indent
 
     return (
       <View
@@ -97,13 +97,7 @@ export const Message = memo<MessageProps>(
         <View style={styles.content}>
           <View style={styles.titleRow}>
             <View style={styles.heading}>
-              {hasTimer ? (
-                <Timer
-                  countFrom={timerValue}
-                  severity={severity}
-                  onFinish={onTimerFinish}
-                />
-              ) : hiddenIcon ? null : (
+              {!hiddenIcon && (
                 <MessageMedia
                   Icon={Icon}
                   imageSource={imageSource}
@@ -146,6 +140,13 @@ export const Message = memo<MessageProps>(
             <View style={[styles.footer, indent]}>{footer}</View>
           ) : null}
         </View>
+        {hasTimer ? (
+          <Timer
+            countFrom={timerValue}
+            severity={severity}
+            onFinish={onTimerFinish}
+          />
+        ) : null}
       </View>
     )
   }
