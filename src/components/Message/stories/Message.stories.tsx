@@ -90,7 +90,7 @@ type StoryArgs = ExampleProps & { readonly closable: boolean }
 const meta = {
   title: 'Message/Message',
   component: Message,
-  tags: ['version:2.0', 'design:pending'],
+  tags: ['version:2.0'],
   render: ({ closable, onClose, ...args }) => (
     <Example {...args} onClose={closable ? onClose : undefined} />
   ),
