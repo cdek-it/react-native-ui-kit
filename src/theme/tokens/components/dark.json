@@ -1670,14 +1670,13 @@
   },
   "message": {
     "extend": {
-      "width": 400,
+      "width": 304,
       "extText": { "gap": 4 },
       "extInfo": {
         "color": "#77baf4",
         "closeButton": { "color": "#ffffff", "borderColor": "transparent" },
         "caption": { "color": "#ffffff" }
       },
-      "extAccentLine": { "width": 4 },
       "extCloseButton": { "width": 1 },
       "extSuccess": {
         "color": "#77f48a",
@@ -1713,7 +1712,7 @@
       },
       "error": {
         "background": "#3b100c",
-        "borderColor": "#e85244",
+        "borderColor": "transparent",
         "closeButton": {
           "focusRing": {
             "color": "rgba(232, 82, 68, 0.2)",
@@ -1731,7 +1730,7 @@
       },
       "info": {
         "background": "#0c243b",
-        "borderColor": "#4496e8",
+        "borderColor": "transparent",
         "closeButton": {
           "focusRing": {
             "color": "rgba(68, 150, 232, 0.2)",
@@ -1748,7 +1747,7 @@
         "iconColor": "#77baf4"
       },
       "secondary": {
-        "background": "#f0f0f1",
+        "background": "#56595f",
         "borderColor": "transparent",
         "closeButton": {
           "focusRing": {
@@ -1759,14 +1758,15 @@
           "color": "#ffffff",
           "borderColor": "transparent"
         },
-        "color": "#2b2e33",
+        "color": "#ffffff",
         "outlined": { "borderColor": "transparent", "color": "transparent" },
         "shadow": "none",
-        "simple": { "color": "transparent" }
+        "simple": { "color": "transparent" },
+        "iconColor": "#ffffff"
       },
       "success": {
         "background": "#0c3b11",
-        "borderColor": "#44e858",
+        "borderColor": "transparent",
         "closeButton": {
           "focusRing": {
             "color": "rgba(68, 232, 88, 0.2)",
@@ -1784,7 +1784,7 @@
       },
       "warn": {
         "background": "#453008",
-        "borderColor": "#f5b83d",
+        "borderColor": "transparent",
         "closeButton": {
           "focusRing": {
             "color": "rgba(245, 184, 61, 0.2)",
@@ -1827,7 +1827,12 @@
       "sm": { "fontSize": 16 },
       "lg": { "fontSize": 16 }
     },
-    "icon": { "size": 36, "sm": { "size": 36 }, "lg": { "size": 36 } },
+    "icon": {
+      "size": 24,
+      "sm": { "size": 36 },
+      "lg": { "size": 36 },
+      "containerSize": 32
+    },
     "closeButton": {
       "width": 24,
       "height": 24,

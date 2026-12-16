@@ -4,7 +4,7 @@ import {
   IconCircleCheck,
   IconInfoCircle,
 } from '@tabler/icons-react-native'
-import { Children, memo, type ReactNode } from 'react'
+import { Children, isValidElement, memo, type ReactNode } from 'react'
 import {
   type AccessibilityProps,
   type StyleProp,
@@ -30,7 +30,7 @@ export interface MessageProps
   body?: ReactNode
   /** Подпись под заголовком */
   caption?: string
-  /** Независимая нода под содержимым, чаще всего кнопки */
+  /** Действия под содержимым. Кнопки переносятся на следующую строку */
   footer?: ReactNode
 
   /**
@@ -55,16 +55,7 @@ export interface MessageProps
   /** Положительная длительность в секундах. Таймер заменяет иконку, 0 выключает отсчёт */
   timerValue?: number
 
-  /**
-   * SVG-иконка.
-   * Дефолтные значения:
-   * <pre>
-   * IconInfoCircle для severity='info'
-   * IconCircleCheck для severity='success'
-   * IconAlertTriangle для severity='warning'
-   * IconCircleX для severity='danger'
-   * </pre>
-   */
+  /** SVG вместо штатной иконки статуса. */
   Icon?: SvgSource
 
   /**
@@ -75,6 +66,7 @@ export interface MessageProps
 }
 
 const icons = {
+  secondary: IconInfoCircle,
   info: IconInfoCircle,
   success: IconCircleCheck,
   warning: IconAlertTriangle,
@@ -87,10 +79,13 @@ const decorativeProps = {
   importantForAccessibility: 'no-hide-descendants',
 } as const
 
+const hasContent = (node: ReactNode) =>
+  isValidElement(node) || Children.toArray(node).length > 0
+
 /**
- * Сообщение со статусом, произвольным содержимым и необязательными действиями.
- * Вложенные действия доступны отдельно. Объявление сообщения обеспечивает потребитель.
- * @see https://www.figma.com/design/Q1BWgZ7zoV5UzlBOnjW0cM/UI-Kit--DS--v2.1?node-id=15963-3163&m=dev
+ * Встроенное сообщение со статусом и независимыми действиями.
+ * Объявление сообщения обеспечивает потребитель.
+ * @see https://www.figma.com/design/Q1BWgZ7zoV5UzlBOnjW0cM/Extra-UI-Kit--DS---alpha-?node-id=27790-162524
  */
 export const Message = memo<MessageProps>(
   ({
@@ -109,60 +104,60 @@ export const Message = memo<MessageProps>(
     Icon = icons[severity],
     ...rest
   }) => {
+    const hasTimer = timerValue !== undefined && timerValue > 0
+    const indent = (hasTimer || !hiddenIcon) && styles.indent
+
     return (
       <View
         style={[styles.container(severity), style]}
         testID={testID || TestId.Container}
         {...rest}
       >
-        <View
-          {...decorativeProps}
-          pointerEvents='none'
-          style={styles.accent(severity)}
-        />
         <View style={styles.content}>
           <View style={styles.titleRow}>
-            {timerValue !== undefined && timerValue > 0 ? (
-              <Timer
-                countFrom={timerValue}
-                severity={severity}
-                onFinish={onTimerFinish}
-              />
-            ) : hiddenIcon ? null : (
-              <View
-                {...decorativeProps}
-                style={styles.icon}
-                testID={TestId.Icon}
-              >
-                <SvgUniversal
-                  source={Icon}
-                  uniProps={({ components }) => ({
-                    width: components.message.icon.size,
-                    height: components.message.icon.size,
-                    color:
-                      components.message.colorScheme[severityKey[severity]]
-                        .iconColor,
-                  })}
+            <View style={styles.heading}>
+              {hasTimer ? (
+                <Timer
+                  countFrom={timerValue}
+                  severity={severity}
+                  onFinish={onTimerFinish}
                 />
-              </View>
-            )}
-            <View style={styles.titleTextContainer}>
-              <Body
-                size='lg'
-                style={styles.title(severity)}
-                testID={TestId.Title}
-                weight='bold'
-              >
-                {title}
-              </Body>
-              {caption ? (
-                <Caption
-                  style={styles.caption(severity)}
-                  testID={TestId.Caption}
+              ) : hiddenIcon ? null : (
+                <View
+                  {...decorativeProps}
+                  style={styles.icon}
+                  testID={TestId.Icon}
                 >
-                  {caption}
-                </Caption>
-              ) : null}
+                  <SvgUniversal
+                    source={Icon}
+                    uniProps={({ components }) => ({
+                      width: components.message.icon.size,
+                      height: components.message.icon.size,
+                      color:
+                        components.message.colorScheme[severityKey[severity]]
+                          .iconColor,
+                    })}
+                  />
+                </View>
+              )}
+              <View style={styles.titleTextContainer}>
+                <Body
+                  size='lg'
+                  style={styles.title(severity)}
+                  testID={TestId.Title}
+                  weight='bold'
+                >
+                  {title}
+                </Body>
+                {caption ? (
+                  <Caption
+                    style={styles.caption(severity)}
+                    testID={TestId.Caption}
+                  >
+                    {caption}
+                  </Caption>
+                ) : null}
+              </View>
             </View>
             {onClose ? (
               <MessageCloseButton
@@ -172,11 +167,13 @@ export const Message = memo<MessageProps>(
               />
             ) : null}
           </View>
-          {Children.toArray(body).length > 0 ? (
-            <View testID={TestId.Body}>{body}</View>
+          {hasContent(body) ? (
+            <View style={indent} testID={TestId.Body}>
+              {body}
+            </View>
           ) : null}
-          {Children.toArray(footer).length > 0 ? (
-            <View style={styles.footer}>{footer}</View>
+          {hasContent(footer) ? (
+            <View style={[styles.footer, indent]}>{footer}</View>
           ) : null}
         </View>
       </View>

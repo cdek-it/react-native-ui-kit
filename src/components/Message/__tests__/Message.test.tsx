@@ -1,3 +1,9 @@
+import {
+  IconAlertCircle,
+  IconAlertTriangle,
+  IconCircleCheck,
+  IconInfoCircle,
+} from '@tabler/icons-react-native'
 import { render, screen, userEvent } from '@testing-library/react-native'
 import { Text, View } from 'react-native'
 
@@ -19,17 +25,16 @@ describe('Message', () => {
   })
 
   test.each([
-    { name: 'без severity', severity: undefined },
-    { name: 'info', severity: 'info' as const },
-    { name: 'success', severity: 'success' as const },
-    { name: 'warning', severity: 'warning' as const },
-    { name: 'danger', severity: 'danger' as const },
-  ])('показывает штатную иконку для $name', ({ severity }) => {
+    { name: 'без severity', severity: undefined, icon: IconInfoCircle },
+    { name: 'secondary', severity: 'secondary', icon: IconInfoCircle },
+    { name: 'info', severity: 'info', icon: IconInfoCircle },
+    { name: 'success', severity: 'success', icon: IconCircleCheck },
+    { name: 'warning', severity: 'warning', icon: IconAlertTriangle },
+    { name: 'danger', severity: 'danger', icon: IconAlertCircle },
+  ] as const)('показывает штатную иконку для $name', ({ severity, icon }) => {
     render(<Message severity={severity} title='Сообщение' />)
 
-    expect(
-      screen.getByTestId(TestId.Icon, { includeHiddenElements: true })
-    ).toBeOnTheScreen()
+    expect(screen.UNSAFE_queryByType(icon)).not.toBeNull()
   })
 
   test('показывает пользовательскую иконку и скрывает её через hiddenIcon', () => {
