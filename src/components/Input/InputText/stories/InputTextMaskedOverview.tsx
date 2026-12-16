@@ -65,8 +65,8 @@ export const InputTextMaskedOverview = () => (
   >
     <View style={[overviewStyles.column, overviewStyles.sections]}>
       <Body paragraph>
-        К <StoryLink to='InputText' /> можно подключить маску. В этом примере
-        она добавляет +7 и разделители.
+        К однострочному полю <StoryLink to='InputText' /> можно подключить
+        маску. В этом примере она добавляет +7 и разделители.
       </Body>
 
       <PhoneExample />
