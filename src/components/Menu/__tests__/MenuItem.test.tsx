@@ -2,12 +2,12 @@ import { IconChevronRight, IconUser } from '@tabler/icons-react-native'
 import { fireEvent, render, userEvent } from '@testing-library/react-native'
 import { Text } from 'react-native'
 
-import { MenuItemTemplate } from '../MenuItemTemplate'
+import { MenuItem } from '../MenuItem'
 
-describe('MenuItemTemplate', () => {
+describe('MenuItem', () => {
   test('показывает заголовок, подпись и дополнительное содержимое', () => {
     const { getByRole, getByText } = render(
-      <MenuItemTemplate
+      <MenuItem
         separator
         PrefixIcon={IconUser}
         SuffixIcon={IconChevronRight}
@@ -26,40 +26,65 @@ describe('MenuItemTemplate', () => {
 
   test('показывает бейдж только при наличии основной иконки', () => {
     const { getByTestId, queryByTestId, rerender } = render(
-      <MenuItemTemplate badgeSeverity='warning' title='Профиль' />
+      <MenuItem badgeSeverity='warning' title='Профиль' />
     )
 
     expect(queryByTestId('MenuItemIconBadge')).toBeNull()
 
     rerender(
-      <MenuItemTemplate
+      <MenuItem Icon={IconUser} badgeSeverity='warning' title='Профиль' />
+    )
+
+    expect(getByTestId('MenuItemIconBadge')).toBeOnTheScreen()
+
+    rerender(<MenuItem Icon={IconUser} title='Профиль' />)
+
+    expect(queryByTestId('MenuItemIconBadge')).toBeNull()
+  })
+
+  test('передаёт события фокуса, сохраняя выбор и доступное имя', () => {
+    const onFocus = jest.fn()
+    const onBlur = jest.fn()
+    const onPress = jest.fn()
+    const name = 'Профиль, есть обновления'
+    const { getByRole } = render(
+      <MenuItem
+        selected
         Icon={IconUser}
-        badgeSeverity='warning'
+        accessibilityLabel={name}
+        badgeSeverity='info'
         title='Профиль'
+        onBlur={onBlur}
+        onFocus={onFocus}
+        onPress={onPress}
       />
     )
-    const badge = getByTestId('MenuItemIconBadge')
-    fireEvent(badge, 'layout', {
-      nativeEvent: { layout: { width: 7, height: 7 } },
-    })
+    const button = getByRole('button', { name, selected: true })
+    const event = { nativeEvent: { target: 1 } }
 
-    expect(badge).toBeOnTheScreen()
+    fireEvent(button, 'focus', event)
+
+    expect(onFocus).toHaveBeenCalledWith(event)
+
+    fireEvent(button, 'blur', event)
+
+    expect(onBlur).toHaveBeenCalledWith(event)
+    expect(onPress).not.toHaveBeenCalled()
+    expect(getByRole('button', { name, selected: true })).toBeOnTheScreen()
   })
 
   test('нажатие вызывает onPress, выбор меняется только через selected', async () => {
     const user = userEvent.setup()
     const onPress = jest.fn()
     const { getByRole, rerender } = render(
-      <MenuItemTemplate title='Профиль' onPress={onPress} />
+      <MenuItem title='Профиль' onPress={onPress} />
     )
     await user.press(getByRole('button', { name: 'Профиль' }))
 
     expect(onPress).toHaveBeenCalledOnce()
     expect(getByRole('button', { selected: false })).toBeOnTheScreen()
 
-    rerender(
-      <MenuItemTemplate disabled selected title='Профиль' onPress={onPress} />
-    )
+    rerender(<MenuItem disabled selected title='Профиль' onPress={onPress} />)
     const disabled = getByRole('button', { selected: true })
 
     expect(disabled).toBeDisabled()
@@ -71,7 +96,7 @@ describe('MenuItemTemplate', () => {
 
   test('отражает selected в доступном состоянии', () => {
     const { getByRole, rerender } = render(
-      <MenuItemTemplate
+      <MenuItem
         aria-selected
         accessibilityState={{ selected: true }}
         selected={false}
@@ -82,7 +107,7 @@ describe('MenuItemTemplate', () => {
     expect(getByRole('button', { selected: false })).toBeOnTheScreen()
 
     rerender(
-      <MenuItemTemplate
+      <MenuItem
         selected
         accessibilityState={{ selected: false }}
         aria-selected={false}

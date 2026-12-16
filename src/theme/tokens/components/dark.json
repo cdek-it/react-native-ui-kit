@@ -726,7 +726,7 @@
       }
     },
     "submenu": { "mobileIndent": 20 },
-    "separator": { "borderColor": "#404348" },
+    "separator": { "borderColor": "#56595f" },
     "submenuIcon": {
       "activeColor": "#cecfd2",
       "color": "#ffffff",
@@ -861,7 +861,7 @@
         "paddingBottom": 8,
         "paddingLeft": 14,
         "borderRadius": 8,
-        "separator": { "borderColor": "#404348" }
+        "separator": { "borderColor": "#56595f" }
       },
       "overlaySelect": {
         "background": "#56595f",
@@ -1529,7 +1529,7 @@
       "focusColor": "#ffffff",
       "activeColor": "#181a1f"
     },
-    "separator": { "borderColor": "#404348" },
+    "separator": { "borderColor": "#56595f" },
     "mobileButton": {
       "borderRadius": 8,
       "size": 32,
@@ -1547,14 +1547,15 @@
   },
   "menu": {
     "extend": {
-      "paddingX": 4,
-      "iconSize": 20,
-      "paddingY": 4,
+      "paddingX": 8,
+      "iconSize": 18,
+      "paddingY": 8,
       "extItem": {
-        "caption": { "gap": 4, "color": "#a2a5a9" },
-        "activeBackground": "#f0f0f1",
-        "activeColor": "#181a1f",
-        "icon": { "activeColor": "#181a1f" }
+        "caption": { "gap": 2, "color": "#a2a5a9" },
+        "pressedBackground": "#56595f",
+        "activeBackground": "#404348",
+        "activeColor": "#ffffff",
+        "icon": { "activeColor": "#ffffff" }
       }
     },
     "root": {
@@ -1565,22 +1566,22 @@
       "borderColor": "#404348",
       "color": "#ffffff"
     },
-    "list": { "padding": 4, "gap": 4 },
+    "list": { "padding": 4, "gap": 0 },
     "submenuLabel": {
-      "paddingTop": 8,
-      "paddingRight": 14,
-      "paddingBottom": 8,
-      "paddingLeft": 14,
+      "paddingTop": 10,
+      "paddingRight": 10,
+      "paddingBottom": 10,
+      "paddingLeft": 10,
       "fontWeight": 400,
       "background": "transparent",
       "color": "#a2a5a9"
     },
-    "separator": { "borderColor": "#404348" },
+    "separator": { "borderColor": "#56595f" },
     "item": {
-      "paddingTop": 8,
-      "paddingRight": 14,
-      "paddingBottom": 8,
-      "paddingLeft": 14,
+      "paddingTop": 10,
+      "paddingRight": 10,
+      "paddingBottom": 10,
+      "paddingLeft": 10,
       "borderRadius": 8,
       "gap": 8,
       "color": "#ffffff",
@@ -1652,7 +1653,7 @@
         "activeColor": "#181a1f"
       }
     },
-    "separator": { "borderColor": "#404348" },
+    "separator": { "borderColor": "#56595f" },
     "mobileButton": {
       "borderRadius": 8,
       "size": 32,
@@ -2049,7 +2050,7 @@
       "icon": { "color": "#ffffff", "focusColor": "#ffffff" }
     },
     "submenu": { "indent": 24 },
-    "separator": { "borderColor": "#404348" },
+    "separator": { "borderColor": "#56595f" },
     "submenuIcon": { "color": "#ffffff", "focusColor": "#ffffff" }
   },
   "password": {
@@ -2366,7 +2367,7 @@
     },
     "root": { "transitionDuration": 180 },
     "separator": {
-      "background": "#404348",
+      "background": "#56595f",
       "activeBackground": "#f0f0f1",
       "marginTop": 0,
       "marginRight": 0,
@@ -2444,7 +2445,7 @@
       "color": "#ffffff"
     },
     "root": { "transitionDuration": 180 },
-    "separator": { "background": "#404348" }
+    "separator": { "background": "#56595f" }
   },
   "tabs": {
     "colorScheme": {
@@ -2728,7 +2729,7 @@
       }
     },
     "submenu": { "mobileIndent": 14 },
-    "separator": { "borderColor": "#404348" },
+    "separator": { "borderColor": "#56595f" },
     "submenuIcon": {
       "activeColor": "#181a1f",
       "color": "#ffffff",

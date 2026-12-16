@@ -162,10 +162,19 @@ export const Phone = ({ value, onChangeText, error }: PhoneProps) => (
 
 ### Компоненты без обязательных замен
 
-Для `Accordion`, `Chip`, `Divider`, `ProgressBar`, `Rating` и `Slider` можно
-сохранить текущие вызовы. `ListBase` и `MenuItemTemplate` остаются в пакете. При
-переходе с 1.4.x можно сохранить `MenuItemTemplate.selected` для выделения
-пункта меню и `ToggleButton.numberOfLines` для ограничения числа строк подписи.
+Для `Accordion`, `Chip`, `Divider`, `ListBase`, `ProgressBar`, `Rating` и
+`Slider` можно сохранить текущие вызовы. При переходе с 1.4.x можно оставить
+`ToggleButton.numberOfLines` для ограничения числа строк подписи.
+
+У [меню](./src/components/Menu/Menu.md) прежние импорты `MenuItemTemplate` и
+`MenuItemTemplateProps` продолжают работать. Для перехода на новые имена
+замените их на `MenuItem` и `MenuItemProps`. Свойства и обработчики сохраняются,
+включая `selected` и `onPress`.
+
+Для общего оформления оберните пункты в `Menu`. Для секций с заголовком
+используйте `MenuItemGroup`. Проверьте отступы в своих обёртках, чтобы они не
+складывались со встроенными. Цвет иконок определяется состоянием пункта,
+устаревший `iconColor` можно убрать.
 
 ### Тема и проверка перехода
 
