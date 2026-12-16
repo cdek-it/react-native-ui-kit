@@ -68,7 +68,7 @@ export const TagOverview = () => (
       </Title>
       <Tag
         severity='warning'
-        text='Требуется подтверждение адреса доставки получателем'
+        text='Требуется подтверждение адреса и времени доставки крупногабаритного груза'
       />
       <Body paragraph size='base' style={overviewStyles.note}>
         У тега один размер. Ширина зависит от содержимого. Если места мало,
