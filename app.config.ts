@@ -47,6 +47,8 @@ const plugins: NonNullable<ExpoConfig['plugins']> = [
   '@react-native-async-storage/expo-with-async-storage',
 ]
 
+const splashBackground = '#003138'
+
 if (process.env.UI_KIT_INTERNAL_FONTS === 'true') {
   plugins.push(internalFontsPlugin)
 }
@@ -57,8 +59,20 @@ export default {
     slug: 'cdek-uikit',
     version: version.replace(/[-+].*$/, ''),
     orientation: 'portrait',
-    android: { package: 'ru.cdek.uikit.prime' },
+    android: {
+      package: 'ru.cdek.uikit.prime',
+      adaptiveIcon: {
+        foregroundImage: './adaptive-icon.png',
+        backgroundColor: splashBackground,
+      },
+      splash: {
+        image: './icon.png',
+        resizeMode: 'contain',
+        backgroundColor: splashBackground,
+      },
+    },
     ios: {
+      icon: './CDEKUI.icon',
       appleTeamId: 'AY3Q95T9QG',
       bundleIdentifier: 'ru.cdek.uikit.prime',
       config: { usesNonExemptEncryption: false },
@@ -66,7 +80,7 @@ export default {
     splash: {
       image: './splash.png',
       resizeMode: 'cover',
-      backgroundColor: '#FFFFFF',
+      backgroundColor: splashBackground,
     },
     icon: './icon.png',
     updates: { fallbackToCacheTimeout: 0 },
