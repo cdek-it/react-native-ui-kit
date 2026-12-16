@@ -6,7 +6,10 @@ import { StyleSheet } from 'react-native-unistyles'
 import { type SvgSource, SvgUniversal } from '../../../utils/SvgUniversal'
 import { Subtitle, Body, Caption } from '../../Typography'
 
-/** Свойства ListBase */
+/**
+ * Свойства ListBase.
+ * @deprecated Для пунктов меню используйте MenuItemProps.
+ */
 export interface ListBaseProps extends ViewProps {
   /** Положение левой иконки - вверху или по центру. Правая иконка всегда по центру. */
   iconAlignment?: 'top' | 'center'
@@ -31,9 +34,9 @@ export interface ListBaseProps extends ViewProps {
 }
 
 /**
- * Базовый элемент списка
- *
- * Фигма https://www.figma.com/design/2ZnL6XPKEpxAHvrlbRvnMu/Template-Tailwind-CSS-(DS)?node-id=641-2254&m=dev
+ * Базовый элемент списка.
+ * @deprecated Для пунктов меню используйте MenuItem.
+ * @see https://www.figma.com/design/2ZnL6XPKEpxAHvrlbRvnMu/Template-Tailwind-CSS-(DS)?node-id=641-2254&m=dev
  */
 export const ListBase = memo<ListBaseProps>(
   ({
