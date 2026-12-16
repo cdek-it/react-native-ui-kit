@@ -46,6 +46,10 @@ export const styles = StyleSheet.create(
       alignItems: 'center',
       justifyContent: 'center',
     },
+    image: {
+      width: message.icon.containerSize,
+      height: message.icon.containerSize,
+    },
     title: (severity: MessageSeverity) => ({
       color: message.colorScheme[severityKey[severity]].color,
       fontSize: message.text.fontSize,
