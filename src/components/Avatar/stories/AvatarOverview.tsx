@@ -2,8 +2,8 @@ import { IconUser } from '@tabler/icons-react-native'
 import { type ImageSourcePropType, ScrollView, View } from 'react-native'
 import { StyleSheet } from 'react-native-unistyles'
 
-import { StoryLink } from '../../../../.storybook/StoryLink'
-import { overviewStyles } from '../../../../.storybook/overviewPreset'
+import { StoryLink } from '@/storybook/StoryLink'
+import { overviewStyles } from '@/storybook/overviewPreset'
 
 import { Badge } from '../../Badge'
 import { Body, Caption, Title } from '../../Typography'

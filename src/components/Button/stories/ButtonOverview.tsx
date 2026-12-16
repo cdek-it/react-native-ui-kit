@@ -9,8 +9,8 @@ import { type ReactNode, useRef, useState } from 'react'
 import { ScrollView, Text, View } from 'react-native'
 import { StyleSheet } from 'react-native-unistyles'
 
-import { StoryLink } from '../../../../.storybook/StoryLink'
-import { overviewStyles } from '../../../../.storybook/overviewPreset'
+import { StoryLink } from '@/storybook/StoryLink'
+import { overviewStyles } from '@/storybook/overviewPreset'
 
 import { Badge } from '../../Badge'
 import { Tooltip } from '../../Tooltip'

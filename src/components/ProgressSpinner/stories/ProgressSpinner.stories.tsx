@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react'
 import { View } from 'react-native'
 import { StyleSheet } from 'react-native-unistyles'
 
-import { overviewParameters } from '../../../../.storybook/overviewPreset'
+import { overviewParameters } from '@/storybook/overviewPreset'
 
 import { ProgressSpinner } from '../ProgressSpinner'
 

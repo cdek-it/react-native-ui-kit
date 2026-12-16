@@ -1,7 +1,7 @@
 import { ScrollView, View } from 'react-native'
 
-import { StoryLink } from '../../../../.storybook/StoryLink'
-import { overviewStyles } from '../../../../.storybook/overviewPreset'
+import { StoryLink } from '@/storybook/StoryLink'
+import { overviewStyles } from '@/storybook/overviewPreset'
 
 import { Body, Title } from '../../Typography'
 

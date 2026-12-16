@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react'
 
-import { overviewParameters } from '../../../../.storybook/overviewPreset'
+import { overviewParameters } from '@/storybook/overviewPreset'
 
 import { CaptionSeverity } from '../CaptionSeverity'
 

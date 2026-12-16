@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { IconActivity, IconUser } from '@tabler/icons-react-native'
 
-import { overviewParameters } from '../../../../.storybook/overviewPreset'
+import { overviewParameters } from '@/storybook/overviewPreset'
 
 import { Badge } from '../../Badge'
 

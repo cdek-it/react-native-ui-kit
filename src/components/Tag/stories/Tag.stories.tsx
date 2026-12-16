@@ -7,7 +7,7 @@ import {
   IconInfoCircle,
 } from '@tabler/icons-react-native'
 
-import { overviewParameters } from '../../../../.storybook/overviewPreset'
+import { overviewParameters } from '@/storybook/overviewPreset'
 
 import { Tag } from '../Tag'
 

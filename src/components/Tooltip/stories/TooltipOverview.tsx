@@ -3,7 +3,7 @@ import { useRef, useState } from 'react'
 import { ScrollView, View } from 'react-native'
 import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 
-import { overviewStyles } from '../../../../.storybook/overviewPreset'
+import { overviewStyles } from '@/storybook/overviewPreset'
 
 import { Button } from '../../Button'
 import { Body, Title } from '../../Typography'

@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { ScrollView } from 'react-native'
 import { StyleSheet } from 'react-native-unistyles'
 
-import { overviewParameters } from '../../../../.storybook/overviewPreset'
+import { overviewParameters } from '@/storybook/overviewPreset'
 
 import { Button } from '../../Button'
 

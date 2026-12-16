@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 import { ScrollView, View } from 'react-native'
 import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 
-import { StoryLink, type StoryName } from '../../../.storybook/StoryLink'
+import { StoryLink, type StoryName } from '@/storybook/StoryLink'
 
 import { Anchor, Body, Caption, Service, Subtitle, Title } from './index'
 

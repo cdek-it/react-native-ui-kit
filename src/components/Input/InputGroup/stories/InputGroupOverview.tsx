@@ -2,11 +2,11 @@ import { IconInfoCircle, IconSearch, IconTag } from '@tabler/icons-react-native'
 import { useState } from 'react'
 import { Alert, ScrollView, View } from 'react-native'
 
-import { StoryLink } from '../../../../../.storybook/StoryLink'
+import { StoryLink } from '@/storybook/StoryLink'
 import {
   overviewFormScrollProps,
   overviewStyles,
-} from '../../../../../.storybook/overviewPreset'
+} from '@/storybook/overviewPreset'
 
 import { CaptionSeverity } from '../../../CaptionSeverity'
 import { Body, Title } from '../../../Typography'

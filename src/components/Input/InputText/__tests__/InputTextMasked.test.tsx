@@ -17,9 +17,7 @@ jest.mock('@storybook/preview-api', () => ({
   useArgs: () => [{}, mockUpdateArgs],
 }))
 
-jest.mock('../../../../../.storybook/StoryLink', () => ({
-  StoryLink: () => null,
-}))
+jest.mock('@/storybook/StoryLink', () => ({ StoryLink: () => null }))
 
 jest.mock('react-native-advanced-input-mask', () => {
   const React = jest.requireActual<{ useRef: typeof useRef }>('react')

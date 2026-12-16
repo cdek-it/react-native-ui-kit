@@ -5,10 +5,7 @@ import { IconList, IconMapPin } from '@tabler/icons-react-native'
 import { View } from 'react-native'
 import { useSharedValue } from 'react-native-reanimated'
 
-import {
-  overviewParameters,
-  overviewStyles,
-} from '../../../../.storybook/overviewPreset'
+import { overviewParameters, overviewStyles } from '@/storybook/overviewPreset'
 
 import { SelectButton, type SelectButtonProps } from '../SelectButton'
 

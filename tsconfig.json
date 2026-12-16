@@ -21,6 +21,7 @@
     "allowJs": true,
     "checkJs": true,
     "jsx": "react-native",
+    "paths": { "@/storybook/*": ["./.storybook/*"] },
     "resolveJsonModule": true
   },
   "include": ["**/*", ".storybook/**/*"],

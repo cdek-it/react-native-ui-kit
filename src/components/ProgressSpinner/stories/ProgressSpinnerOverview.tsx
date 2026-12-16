@@ -1,7 +1,7 @@
 import { ScrollView, View } from 'react-native'
 import { StyleSheet } from 'react-native-unistyles'
 
-import { overviewStyles } from '../../../../.storybook/overviewPreset'
+import { overviewStyles } from '@/storybook/overviewPreset'
 
 import { Body, Caption, Title } from '../../Typography'
 

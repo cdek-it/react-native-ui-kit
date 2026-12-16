@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { ScrollView, View } from 'react-native'
 
-import { StoryLink } from '../../../../.storybook/StoryLink'
-import { overviewStyles } from '../../../../.storybook/overviewPreset'
+import { StoryLink } from '@/storybook/StoryLink'
+import { overviewStyles } from '@/storybook/overviewPreset'
 
 import { CaptionSeverity } from '../../CaptionSeverity'
 import { Body, Title } from '../../Typography'

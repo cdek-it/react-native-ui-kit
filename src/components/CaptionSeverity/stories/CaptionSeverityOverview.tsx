@@ -2,11 +2,11 @@ import { IconMapPin } from '@tabler/icons-react-native'
 import { useState } from 'react'
 import { ScrollView, View } from 'react-native'
 
-import { StoryLink } from '../../../../.storybook/StoryLink'
+import { StoryLink } from '@/storybook/StoryLink'
 import {
   overviewFormScrollProps,
   overviewStyles,
-} from '../../../../.storybook/overviewPreset'
+} from '@/storybook/overviewPreset'
 
 import { InputText } from '../../Input'
 import { ToggleSwitch } from '../../ToggleSwitch'

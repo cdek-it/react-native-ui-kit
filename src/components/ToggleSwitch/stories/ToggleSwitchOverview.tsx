@@ -5,9 +5,9 @@ import { StyleSheet } from 'react-native-unistyles'
 import {
   OverviewComparison,
   type OverviewComparisonRow,
-} from '../../../../.storybook/OverviewComparison'
-import { StoryLink } from '../../../../.storybook/StoryLink'
-import { overviewStyles } from '../../../../.storybook/overviewPreset'
+} from '@/storybook/OverviewComparison'
+import { StoryLink } from '@/storybook/StoryLink'
+import { overviewStyles } from '@/storybook/overviewPreset'
 
 import { CaptionSeverity } from '../../CaptionSeverity'
 import { Body, Title } from '../../Typography'

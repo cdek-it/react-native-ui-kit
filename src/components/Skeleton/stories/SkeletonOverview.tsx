@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { ScrollView, View } from 'react-native'
 import { StyleSheet } from 'react-native-unistyles'
 
-import { overviewStyles } from '../../../../.storybook/overviewPreset'
+import { overviewStyles } from '@/storybook/overviewPreset'
 
 import { Avatar } from '../../Avatar'
 import { ToggleSwitch } from '../../ToggleSwitch'

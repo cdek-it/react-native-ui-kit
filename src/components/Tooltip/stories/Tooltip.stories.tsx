@@ -10,7 +10,7 @@ import { Fragment, useRef, useState } from 'react'
 import { ScrollView, View } from 'react-native'
 import { StyleSheet } from 'react-native-unistyles'
 
-import { overviewParameters } from '../../../../.storybook/overviewPreset'
+import { overviewParameters } from '@/storybook/overviewPreset'
 
 import { Button } from '../../Button'
 import { Caption } from '../../Typography'

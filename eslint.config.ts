@@ -5,6 +5,23 @@ import { MobileConfig } from './configs/eslint'
 
 export default defineConfig([
   ...MobileConfig,
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    rules: {
+      '@typescript-eslint/no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex: '^(?:\\.\\./)+\\.storybook(?:/|$)',
+              message:
+                'Используйте алиас @/storybook/ для импорта из .storybook.',
+            },
+          ],
+        },
+      ],
+    },
+  },
   { files: ['configs/eslint/**/*'], rules: { 'max-lines': 'off' } },
   {
     files: ['scripts/**/*.ts', '.agents/scripts/*.mjs'],

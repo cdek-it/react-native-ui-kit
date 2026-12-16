@@ -8,7 +8,7 @@ import {
 } from 'react-native'
 import { StyleSheet } from 'react-native-unistyles'
 
-import { overviewStyles } from '../../../../.storybook/overviewPreset'
+import { overviewStyles } from '@/storybook/overviewPreset'
 
 import { Button } from '../../Button'
 import { InputText } from '../../Input'

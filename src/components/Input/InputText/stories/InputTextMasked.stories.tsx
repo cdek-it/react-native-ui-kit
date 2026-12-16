@@ -8,8 +8,8 @@ import {
   getInputLabelProps,
   type InputLabelStoryArgs,
   type InputStoryMeta,
-} from '../../../../../.storybook/inputLabelControls'
-import { overviewParameters } from '../../../../../.storybook/overviewPreset'
+} from '@/storybook/inputLabelControls'
+import { overviewParameters } from '@/storybook/overviewPreset'
 
 import { Body } from '../../../Typography'
 import { InputText, type InputTextProps } from '../InputText'
