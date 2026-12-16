@@ -62,14 +62,14 @@ const iconSizes = {
 
 const getButtonState = (
   checked: boolean,
-  active: boolean,
+  pressed: boolean,
   disabled: boolean
 ) => {
   if (disabled) return 'disabled'
 
-  if (checked) return active ? 'checkedHover' : 'checked'
+  if (checked) return pressed ? 'checkedPressed' : 'checked'
 
-  return active ? 'hover' : 'unchecked'
+  return pressed ? 'pressed' : 'unchecked'
 }
 
 /**
@@ -96,11 +96,9 @@ export const ToggleButton = memo<ToggleButtonProps>(
     ...rest
   }) => {
     const [pressed, setPressed] = useState(false)
-    const [hovered, setHovered] = useState(false)
-    const [focused, setFocused] = useState(false)
     const { theme } = useUnistyles()
     const { togglebutton } = theme.components
-    const state = getButtonState(checked, pressed || hovered, disabled)
+    const state = getButtonState(checked, pressed, disabled)
 
     toggleStyles.useVariants({ size, state })
 
@@ -109,9 +107,9 @@ export const ToggleButton = memo<ToggleButtonProps>(
     const iconColors = togglebutton.colorScheme.icon
     const iconColor = {
       unchecked: iconColors.color,
-      hover: iconColors.hoverColor,
+      pressed: iconColors.hoverColor,
       checked: iconColors.checkedColor,
-      checkedHover: togglebutton.extend.checkedHoverColor,
+      checkedPressed: togglebutton.extend.checkedHoverColor,
       disabled: iconColors.disabledColor,
     }[state]
 
@@ -145,16 +143,8 @@ export const ToggleButton = memo<ToggleButtonProps>(
         accessibilityRole='togglebutton'
         accessibilityState={{ checked, disabled, ...accessibilityState }}
         disabled={disabled}
-        style={[
-          toggleStyles.container,
-          focused && !disabled && toggleStyles.focused,
-          style,
-        ]}
+        style={[toggleStyles.container, style]}
         testID={testID || ToggleButtonTestId.root}
-        onBlur={() => setFocused(false)}
-        onFocus={() => setFocused(true)}
-        onHoverIn={() => setHovered(true)}
-        onHoverOut={() => setHovered(false)}
         onPress={onPress}
         onPressIn={() => setPressed(true)}
         onPressOut={() => setPressed(false)}
@@ -191,8 +181,7 @@ export const ToggleButton = memo<ToggleButtonProps>(
 const toggleStyles = StyleSheet.create(({ components, semantic, fonts }) => {
   const { root, extend, colorScheme } = components.togglebutton
   const colors = colorScheme.root
-  const { space, size, borderWidth, focusRing } = semantic.dimension
-  const { neutral } = semantic.colorScheme.color.border
+  const { space, borderWidth } = semantic.dimension
 
   return {
     container: {
@@ -206,7 +195,7 @@ const toggleStyles = StyleSheet.create(({ components, semantic, fonts }) => {
             backgroundColor: colors.background,
             borderColor: colors.borderColor,
           },
-          hover: {
+          pressed: {
             backgroundColor: colors.hoverBackground,
             borderColor: extend.hoverBorderColor,
           },
@@ -214,7 +203,7 @@ const toggleStyles = StyleSheet.create(({ components, semantic, fonts }) => {
             backgroundColor: colors.checkedBackground,
             borderColor: colors.checkedBorderColor,
           },
-          checkedHover: {
+          checkedPressed: {
             backgroundColor: extend.checkedHoverBackground,
             borderColor: extend.checkedHoverBorderColor,
           },
@@ -224,22 +213,6 @@ const toggleStyles = StyleSheet.create(({ components, semantic, fonts }) => {
           },
         },
       },
-    },
-    focused: {
-      boxShadow: [
-        {
-          offsetX: size.none,
-          offsetY: size.none,
-          spreadDistance: borderWidth[100],
-          color: neutral.strong,
-        },
-        {
-          offsetX: size.none,
-          offsetY: size.none,
-          spreadDistance: focusRing.width,
-          color: neutral.focus,
-        },
-      ],
     },
     contentContainer: {
       flexDirection: 'row',
@@ -300,9 +273,9 @@ const toggleStyles = StyleSheet.create(({ components, semantic, fonts }) => {
         },
         state: {
           unchecked: { color: colors.color },
-          hover: { color: colors.hoverColor },
+          pressed: { color: colors.hoverColor },
           checked: { color: colors.checkedColor },
-          checkedHover: { color: extend.checkedHoverColor },
+          checkedPressed: { color: extend.checkedHoverColor },
           disabled: { color: colors.disabledColor },
         },
       },

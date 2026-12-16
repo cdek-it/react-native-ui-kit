@@ -77,7 +77,6 @@ export const SelectButtonItem = memo<SelectButtonItemProps>(
   }) => {
     const { theme } = useUnistyles()
     const { selectbutton, togglebutton } = theme.components
-    const [hovered, setHovered] = useState(false)
     const [isSelected, setIsSelected] = useState(false)
     styles.useVariants({ size })
 
@@ -116,13 +115,11 @@ export const SelectButtonItem = memo<SelectButtonItemProps>(
         accessibilityRole='button'
         accessibilityState={{ disabled, selected: isSelected }}
         disabled={disabled}
-        style={[
+        style={({ pressed }) => [
           styles.container,
-          hovered && !isSelected && !disabled && styles.hovered,
+          pressed && !isSelected && !disabled && styles.pressed,
         ]}
         testID={testID || 'SelectButtonItem_TouchableOpacity'}
-        onHoverIn={() => setHovered(true)}
-        onHoverOut={() => setHovered(false)}
         onLayout={onLayout}
         onPress={onPress}
       >
@@ -175,7 +172,7 @@ const styles = StyleSheet.create(({ components, semantic, fonts }) => ({
       },
     },
   },
-  hovered: {
+  pressed: {
     backgroundColor: components.togglebutton.colorScheme.root.hoverBackground,
   },
   label: {

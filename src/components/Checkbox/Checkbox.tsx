@@ -1,5 +1,5 @@
 import { IconCheck, IconMinus } from '@tabler/icons-react-native'
-import { memo, useState, type ReactElement } from 'react'
+import { memo, type ReactElement } from 'react'
 import { Pressable, type PressableProps, View } from 'react-native'
 
 import { SvgUniversal } from '../../utils'
@@ -78,14 +78,8 @@ export const Checkbox = memo<CheckboxProps>(
     accessibilityHint,
     accessibilityState,
     onPress,
-    onFocus,
-    onBlur,
-    onHoverIn,
-    onHoverOut,
     ...rest
   }) => {
-    const [focused, setFocused] = useState(false)
-    const [hovered, setHovered] = useState(false)
     const filled = checked || indeterminate
     const Icon = indeterminate ? IconMinus : checked ? IconCheck : null
     const accessibilityChecked = indeterminate ? 'mixed' : checked
@@ -134,66 +128,40 @@ export const Checkbox = memo<CheckboxProps>(
           typeof style === 'function' ? style(pressState) : style,
         ]}
         testID={testID}
-        onBlur={(event) => {
-          setFocused(false)
-          onBlur?.(event)
-        }}
-        onFocus={(event) => {
-          setFocused(true)
-          onFocus?.(event)
-        }}
-        onHoverIn={(event) => {
-          setHovered(true)
-          onHoverIn?.(event)
-        }}
-        onHoverOut={(event) => {
-          setHovered(false)
-          onHoverOut?.(event)
-        }}
         onPress={(event) => {
           onCheckedChange?.(!checked)
           onPress?.(event)
         }}
       >
-        {({ pressed }) => {
-          const active = pressed || hovered
-
-          return (
-            <>
-              <View
-                accessibilityElementsHidden
-                accessible={false}
-                importantForAccessibility='no-hide-descendants'
-                style={styles.box({
-                  filled,
-                  active,
-                  disabled,
-                  focused,
-                  danger,
-                })}
-              >
-                {!disabled && (focused || danger) ? (
-                  <View pointerEvents='none' style={styles.ring(danger)} />
-                ) : null}
-                {Icon ? (
-                  <SvgUniversal
-                    source={Icon}
-                    uniProps={({ components: { checkbox } }) => ({
-                      width: checkbox.icon.size,
-                      height: checkbox.icon.size,
-                      color: disabled
-                        ? checkbox.icon.disabledColor
-                        : active
-                          ? checkbox.icon.checkedHoverColor
-                          : checkbox.icon.checkedColor,
-                    })}
-                  />
-                ) : null}
-              </View>
-              {textContent}
-            </>
-          )
-        }}
+        {({ pressed }) => (
+          <>
+            <View
+              accessibilityElementsHidden
+              accessible={false}
+              importantForAccessibility='no-hide-descendants'
+              style={styles.box({ filled, pressed, disabled, danger })}
+            >
+              {!disabled && danger ? (
+                <View pointerEvents='none' style={styles.dangerRing} />
+              ) : null}
+              {Icon ? (
+                <SvgUniversal
+                  source={Icon}
+                  uniProps={({ components: { checkbox } }) => ({
+                    width: checkbox.icon.size,
+                    height: checkbox.icon.size,
+                    color: disabled
+                      ? checkbox.icon.disabledColor
+                      : pressed
+                        ? checkbox.icon.checkedHoverColor
+                        : checkbox.icon.checkedColor,
+                  })}
+                />
+              ) : null}
+            </View>
+            {textContent}
+          </>
+        )}
       </Pressable>
     )
   }
