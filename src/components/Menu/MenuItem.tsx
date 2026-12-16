@@ -1,5 +1,5 @@
 import { IconLock } from '@tabler/icons-react-native'
-import { memo, useState, type ReactNode } from 'react'
+import { memo, type ReactNode } from 'react'
 import {
   View,
   Pressable,
@@ -80,8 +80,6 @@ export const MenuItem = memo<MenuItemProps>(
     separator,
     testID,
     onPress,
-    onFocus,
-    onBlur,
     disabled,
     selected = false,
     accessibilityState,
@@ -89,16 +87,9 @@ export const MenuItem = memo<MenuItemProps>(
     ...rest
   }) => {
     const { theme } = useUnistyles()
-    const [focused, setFocused] = useState(false)
-    const [hovered, setHovered] = useState(false)
     const { item, extend } = theme.components.menu
     const active = selected && !disabled
-    const highlighted = !disabled && (hovered || focused)
-    const iconColor = active
-      ? extend.extItem.icon.activeColor
-      : highlighted
-        ? item.icon.focusColor
-        : item.icon.color
+    const iconColor = active ? extend.extItem.icon.activeColor : item.icon.color
 
     return (
       <View>
@@ -115,23 +106,12 @@ export const MenuItem = memo<MenuItemProps>(
           disabled={disabled}
           style={({ pressed }) => [
             styles.container,
-            highlighted && styles.containerFocused,
             active && styles.containerSelected,
             pressed && !disabled && styles.containerPressed,
             style,
             disabled && styles.containerDisabled,
           ]}
           testID={testID || 'menuItemButton'}
-          onBlur={(event) => {
-            setFocused(false)
-            onBlur?.(event)
-          }}
-          onFocus={(event) => {
-            setFocused(true)
-            onFocus?.(event)
-          }}
-          onHoverIn={() => setHovered(true)}
-          onHoverOut={() => setHovered(false)}
           onPress={onPress}
           {...rest}
           aria-selected={selected}
@@ -151,7 +131,7 @@ export const MenuItem = memo<MenuItemProps>(
               />
             ) : null}
             <View style={styles.textContainer}>
-              <Body style={styles.title(active, highlighted)}>{title}</Body>
+              <Body style={styles.title(active)}>{title}</Body>
               {caption ? (
                 <Caption style={styles.caption}>{caption}</Caption>
               ) : null}
@@ -172,7 +152,6 @@ export const MenuItem = memo<MenuItemProps>(
 
 const styles = StyleSheet.create(({ components, semantic, fonts }) => ({
   container: { borderRadius: components.menu.item.borderRadius },
-  containerFocused: { backgroundColor: components.menu.item.focusBackground },
   containerSelected: {
     backgroundColor: components.menu.extend.extItem.activeBackground,
   },
@@ -192,13 +171,11 @@ const styles = StyleSheet.create(({ components, semantic, fonts }) => ({
     paddingBottom: components.menu.item.paddingBottom,
     paddingLeft: components.menu.item.paddingLeft,
   },
-  title: (active: boolean, highlighted: boolean) => ({
+  title: (active: boolean) => ({
     lineHeight: fonts.lineHeight[300],
     color: active
       ? components.menu.extend.extItem.activeColor
-      : highlighted
-        ? components.menu.item.focusColor
-        : components.menu.item.color,
+      : components.menu.item.color,
   }),
   caption: {
     color: components.menu.extend.extItem.caption.color,
