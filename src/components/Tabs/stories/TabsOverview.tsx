@@ -5,9 +5,10 @@ import {
 import { useState, type ReactNode } from 'react'
 import { ScrollView, Text, View } from 'react-native'
 
+import { StoryLink } from '@/storybook/StoryLink'
+import { overviewStyles } from '@/storybook/overviewPreset'
+
 import type { TabsProps } from '..'
-import { StoryLink } from '../../../../.storybook/StoryLink'
-import { overviewStyles } from '../../../../.storybook/overviewPreset'
 
 import { Badge } from '../../Badge'
 import { ToggleSwitch } from '../../ToggleSwitch'

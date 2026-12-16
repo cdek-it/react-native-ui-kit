@@ -1,9 +1,10 @@
 import { IconChevronRight, IconFileText } from '@tabler/icons-react-native'
 import { ScrollView, View } from 'react-native'
 
+import { StoryLink } from '@/storybook/StoryLink'
+import { overviewStyles } from '@/storybook/overviewPreset'
+
 import { Menu, MenuItem } from '..'
-import { StoryLink } from '../../../../.storybook/StoryLink'
-import { overviewStyles } from '../../../../.storybook/overviewPreset'
 import { Body, Title } from '../../Typography'
 
 import { SectionItems, SortGroups } from './MenuExamples'
