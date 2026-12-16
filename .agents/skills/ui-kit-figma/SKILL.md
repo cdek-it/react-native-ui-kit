@@ -21,6 +21,18 @@ inference; a static frame does not prove interaction behavior. Skip token
 mapping, implementation, tests, and story edits for inspection-only requests.
 Report unavailable evidence without inventing results.
 
+## Mobile Interaction States
+
+Figma components are shared with the web kit. For touch controls in React
+Native, use `pressed` for temporary feedback and keep selection independent.
+Skip separate hover and keyboard-focus states, styles, and Storybook examples.
+Reuse hover tokens for a press when they match the intended feedback.
+
+Preserve supported consumer event handlers. Keep native input focus, text
+editing, screen-reader focus, and accessibility semantics intact. Keep error
+indicators visible according to the component's rules, even when they use
+focus-ring tokens.
+
 ## Component Synchronization
 
 1. Inspect the component source, public types and barrels, nearest tests and
