@@ -5,11 +5,14 @@ import { ScrollView } from 'react-native'
 import { StyleSheet } from 'react-native-unistyles'
 import { action } from 'storybook/actions'
 
+import { overviewParameters } from '@/storybook/overviewPreset'
+
 import { Button, ButtonSeverity } from '../../Button'
 import { Body } from '../../Typography'
 
 import { Message, type MessageProps } from '../Message'
 
+import { MessageOverview } from './MessageOverview'
 
 type MediaProps = Pick<MessageProps, 'hiddenIcon' | 'Icon' | 'imageSource'>
 
@@ -136,6 +139,11 @@ const meta = {
 export default meta
 
 type Story = StoryObj<typeof meta>
+
+export const Overview: Story = {
+  parameters: overviewParameters,
+  render: () => <MessageOverview imageSource={appIcon} />,
+}
 
 const MessageStory: Story = { name: 'Message' }
 
