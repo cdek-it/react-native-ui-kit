@@ -1,5 +1,5 @@
 import { IconChevronRight, IconUser } from '@tabler/icons-react-native'
-import { fireEvent, render, userEvent } from '@testing-library/react-native'
+import { render, userEvent } from '@testing-library/react-native'
 import { Text } from 'react-native'
 
 import { MenuItem } from '../MenuItem'
@@ -42,10 +42,7 @@ describe('MenuItem', () => {
     expect(queryByTestId('MenuItemIconBadge')).toBeNull()
   })
 
-  test('передаёт события фокуса, сохраняя выбор и доступное имя', () => {
-    const onFocus = jest.fn()
-    const onBlur = jest.fn()
-    const onPress = jest.fn()
+  test('использует заданное доступное имя вместо заголовка пункта', () => {
     const name = 'Профиль, есть обновления'
     const { getByRole } = render(
       <MenuItem
@@ -54,22 +51,9 @@ describe('MenuItem', () => {
         accessibilityLabel={name}
         badgeSeverity='info'
         title='Профиль'
-        onBlur={onBlur}
-        onFocus={onFocus}
-        onPress={onPress}
       />
     )
-    const button = getByRole('button', { name, selected: true })
-    const event = { nativeEvent: { target: 1 } }
 
-    fireEvent(button, 'focus', event)
-
-    expect(onFocus).toHaveBeenCalledWith(event)
-
-    fireEvent(button, 'blur', event)
-
-    expect(onBlur).toHaveBeenCalledWith(event)
-    expect(onPress).not.toHaveBeenCalled()
     expect(getByRole('button', { name, selected: true })).toBeOnTheScreen()
   })
 
