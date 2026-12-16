@@ -20,7 +20,7 @@ type StoryArgs = Omit<ToggleSwitchProps, 'caption'> & CaptionStoryArgs
 
 const meta: Meta<StoryArgs> = {
   title: 'Form/ToggleSwitch',
-  tags: ['version:2.0', 'design:pending'],
+  tags: ['version:2.0'],
   component: ToggleSwitch,
   args: {
     onCheckedChange: action('onCheckedChange'),

@@ -24,7 +24,7 @@ const icons = {
 
 const meta: Meta<typeof Tag> = {
   title: 'Misc/Tag',
-  tags: ['version:2.0', 'design:pending'],
+  tags: ['version:2.0'],
   component: Tag,
   args: { text: 'Tag', rounded: false, severity: 'primary', showIcon: true },
   argTypes: {

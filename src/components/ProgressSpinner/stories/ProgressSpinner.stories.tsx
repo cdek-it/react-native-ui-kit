@@ -12,7 +12,7 @@ const sizes = ['small', 'base', 'large', 'xlarge'] as const
 
 const meta: Meta<typeof ProgressSpinner> = {
   title: 'Misc/ProgressSpinner',
-  tags: ['version:2.0', 'design:pending'],
+  tags: ['version:2.0'],
   component: ProgressSpinner,
   args: { size: 'base', fill: 'primary', accessibilityLabel: 'Загрузка' },
   argTypes: {

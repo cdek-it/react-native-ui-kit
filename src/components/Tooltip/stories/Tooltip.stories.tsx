@@ -161,7 +161,7 @@ const TooltipDemo = ({ text, onClose }: StoryArgs) => {
 
 const meta: Meta<StoryArgs> = {
   title: 'Overlay/Tooltip',
-  tags: ['version:2.0', 'design:pending'],
+  tags: ['version:2.0'],
   component: TooltipDemo,
   args: { onClose: action('onClose'), text: sampleText },
   argTypes: { text: { control: 'text' } },

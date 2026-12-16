@@ -24,7 +24,7 @@ type StoryArgs = Omit<ToggleButtonProps, 'Icon' | 'Image'> & {
 const meta: Omit<Meta<StoryArgs>, 'component'> &
   Pick<Meta<typeof ToggleButton>, 'component'> = {
   title: 'Form/ToggleButton',
-  tags: ['version:2.0', 'design:pending'],
+  tags: ['version:2.0'],
   component: ToggleButton,
   args: {
     checked: false,
