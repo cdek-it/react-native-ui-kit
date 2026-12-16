@@ -1,6 +1,7 @@
-import { useArgs } from '@storybook/preview-api'
 import type { StoryObj } from '@storybook/react'
 import { useCallback, useEffect, useState } from 'react'
+import { action } from 'storybook/actions'
+import { useArgs } from 'storybook/preview-api'
 
 import {
   getInputLabelProps,
@@ -30,6 +31,7 @@ const meta: InputStoryMeta<PasswordProps, StoryArgs> = {
   tags: ['version:2.0', 'design:pending'],
   component: Password,
   args: {
+    onChangeText: action('onChangeText'),
     labelMode: 'label',
     labelText: 'Пароль',
     placeholder: 'Введите пароль',
@@ -64,7 +66,6 @@ const meta: InputStoryMeta<PasswordProps, StoryArgs> = {
       if: { arg: 'caption' },
     },
     captionShowIcon: { control: 'boolean', if: { arg: 'caption' } },
-    onChangeText: { action: 'onChangeText' },
   },
   parameters: {
     controls: {

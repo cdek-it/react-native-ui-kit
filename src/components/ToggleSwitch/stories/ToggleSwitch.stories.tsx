@@ -1,5 +1,6 @@
-import { useArgs } from '@storybook/preview-api'
 import type { Meta, StoryObj } from '@storybook/react'
+import { action } from 'storybook/actions'
+import { useArgs } from 'storybook/preview-api'
 
 import { overviewParameters } from '@/storybook/overviewPreset'
 
@@ -22,6 +23,7 @@ const meta: Meta<StoryArgs> = {
   tags: ['version:2.0', 'design:pending'],
   component: ToggleSwitch,
   args: {
+    onCheckedChange: action('onCheckedChange'),
     checked: false,
     loading: false,
     disabled: false,
@@ -37,7 +39,6 @@ const meta: Meta<StoryArgs> = {
     danger: { control: 'boolean' },
     label: { control: 'text' },
     ...captionArgTypes,
-    onCheckedChange: { action: 'onCheckedChange' },
   },
   parameters: {
     controls: {

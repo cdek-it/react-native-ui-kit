@@ -1,9 +1,10 @@
-import { useArgs } from '@storybook/preview-api'
 import type { Meta, StoryObj } from '@storybook/react'
 import { IconUser } from '@tabler/icons-react-native'
 import { useEffect } from 'react'
 import { View } from 'react-native'
 import { StyleSheet } from 'react-native-unistyles'
+import { action } from 'storybook/actions'
+import { useArgs } from 'storybook/preview-api'
 
 import { Badge } from '../Badge'
 import { Body } from '../Typography'
@@ -25,6 +26,7 @@ const meta: Meta<StoryArgs> = {
   tags: ['version:2.0', 'design:pending'],
   component: Tabs,
   args: {
+    onChange: action('onChange'),
     activeIndex: 0,
     layout: 'equal',
     scrollable: true,
@@ -60,7 +62,6 @@ const meta: Meta<StoryArgs> = {
     longLabels: { control: 'boolean' },
     customSpacing: { control: 'boolean' },
     manyTabs: { control: 'boolean' },
-    onChange: { action: 'onChange' },
   },
   parameters: {
     layout: 'fullscreen',

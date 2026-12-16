@@ -1,9 +1,10 @@
-import { useArgs } from '@storybook/preview-api'
 import type { StoryObj } from '@storybook/react'
 import { IconSearch } from '@tabler/icons-react-native'
 import { useCallback, useEffect, useState } from 'react'
 
 import { Alert } from 'react-native'
+import { action } from 'storybook/actions'
+import { useArgs } from 'storybook/preview-api'
 
 import {
   getInputLabelProps,
@@ -60,6 +61,7 @@ const meta = {
   tags: ['version:2.0', 'design:pending'],
   component: InputGroup,
   args: {
+    onChangeText: action('onChangeText'),
     labelMode: 'none',
     labelText: 'Номер заказа',
     placeholder: 'Введите номер',
@@ -101,7 +103,6 @@ const meta = {
       if: { arg: 'caption' },
     },
     captionShowIcon: { control: 'boolean', if: { arg: 'caption' } },
-    onChangeText: { action: 'onChangeText' },
   },
   parameters: {
     controls: {

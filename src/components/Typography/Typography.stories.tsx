@@ -3,6 +3,7 @@ import { IconArrowUpRight, IconInfoCircle } from '@tabler/icons-react-native'
 import type { ReactNode } from 'react'
 import { ScrollView, View } from 'react-native'
 import { StyleSheet, useUnistyles } from 'react-native-unistyles'
+import { action } from 'storybook/actions'
 
 import { StoryLink, type StoryName } from '@/storybook/StoryLink'
 
@@ -251,11 +252,14 @@ const TypographyOverview = ({
 const meta = {
   title: 'Typography/Overview',
   component: TypographyOverview,
-  args: { sampleText: 'Доставка без границ', showDetails: true },
+  args: {
+    onLinkPress: action('onLinkPress'),
+    sampleText: 'Доставка без границ',
+    showDetails: true,
+  },
   argTypes: {
     sampleText: { control: 'text' },
     showDetails: { control: 'boolean' },
-    onLinkPress: { action: 'onLinkPress' },
   },
   parameters: { controls: { exclude: ['onLinkPress'] } },
 } satisfies Meta<typeof TypographyOverview>

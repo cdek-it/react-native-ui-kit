@@ -34,13 +34,6 @@ const preview: Preview = {
     },
   ],
   parameters: {
-    options: {
-      storySort: {
-        method: 'alphabetical',
-        includeNames: true,
-        order: ['*', 'Typography', ['Overview', '*']],
-      },
-    },
     actions: { argTypesRegex: '^on[A-Z].*' },
     controls: { matchers: { color: /(background|color)$/i, date: /Date$/ } },
   },

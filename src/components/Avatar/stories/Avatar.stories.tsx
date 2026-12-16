@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { IconActivity, IconUser } from '@tabler/icons-react-native'
+import { action } from 'storybook/actions'
 
 import { overviewParameters } from '@/storybook/overviewPreset'
 
@@ -69,6 +70,7 @@ const meta: Omit<Meta<StoryArgs>, 'component'> &
   title: 'Misc/Avatar',
   component: Avatar,
   args: {
+    onError: action('OnError'),
     size: 'base',
     shape: 'circle',
     type: 'label',
@@ -102,7 +104,6 @@ const meta: Omit<Meta<StoryArgs>, 'component'> &
     accessibilityLabel: { control: 'text' },
     showBadge: { control: 'boolean' },
     isBadgeVisible: { control: 'boolean' },
-    onError: { action: 'OnError' },
   },
   parameters: {
     controls: {

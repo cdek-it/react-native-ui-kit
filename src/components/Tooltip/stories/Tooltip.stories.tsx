@@ -9,6 +9,7 @@ import {
 import { Fragment, useRef, useState } from 'react'
 import { ScrollView, View } from 'react-native'
 import { StyleSheet } from 'react-native-unistyles'
+import { action } from 'storybook/actions'
 
 import { overviewParameters } from '@/storybook/overviewPreset'
 
@@ -162,8 +163,8 @@ const meta: Meta<StoryArgs> = {
   title: 'Overlay/Tooltip',
   tags: ['version:2.0', 'design:pending'],
   component: TooltipDemo,
-  args: { text: sampleText },
-  argTypes: { text: { control: 'text' }, onClose: { action: 'onClose' } },
+  args: { onClose: action('onClose'), text: sampleText },
+  argTypes: { text: { control: 'text' } },
   parameters: { controls: { include: [] } },
 }
 

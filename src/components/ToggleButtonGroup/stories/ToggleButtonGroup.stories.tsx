@@ -1,7 +1,8 @@
-import { useArgs } from '@storybook/preview-api'
 import type { Meta, StoryObj } from '@storybook/react'
 import { IconUser } from '@tabler/icons-react-native'
 import { StyleSheet } from 'react-native-unistyles'
+import { action } from 'storybook/actions'
+import { useArgs } from 'storybook/preview-api'
 
 import { Caption } from '../../Typography'
 
@@ -44,6 +45,8 @@ const meta: Meta<StoryArgs> = {
   component: ToggleButtonGroup,
   tags: [],
   args: {
+    onValueChange: action('onValueChange'),
+    onScrollOffsetChange: action('onScrollOffsetChange'),
     accessibilityLabel: 'Категории услуг',
     disabled: false,
     items,
@@ -68,8 +71,6 @@ const meta: Meta<StoryArgs> = {
       options: Object.keys(appearanceLabels),
     },
     disabled: { control: 'boolean' },
-    onValueChange: { action: 'onValueChange' },
-    onScrollOffsetChange: { action: 'onScrollOffsetChange' },
   },
   parameters: {
     layout: 'fullscreen',

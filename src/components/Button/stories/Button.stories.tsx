@@ -4,6 +4,7 @@ import {
   IconArrowDownLeft,
 } from '@tabler/icons-react-native'
 import { StyleSheet, View } from 'react-native'
+import { action } from 'storybook/actions'
 
 import { overviewParameters } from '@/storybook/overviewPreset'
 
@@ -33,6 +34,7 @@ const meta: Meta<StoryArgs> = {
   tags: ['version:2.0'],
   component: Button,
   args: {
+    onPress: action('OnPress'),
     size: 'base',
     rounded: false,
     variant: 'primary',
@@ -53,7 +55,6 @@ const meta: Meta<StoryArgs> = {
     disabled: { control: 'boolean' },
     iconPosition: { control: 'radio', options: ['prefix', 'postfix'] },
     ...badgeArgTypes,
-    onPress: { action: 'OnPress' },
     Icon: { control: 'select', options: Object.keys(Icons), mapping: Icons },
   },
   parameters: { controls: { exclude: ['badge', 'iconOnly', 'shape'] } },

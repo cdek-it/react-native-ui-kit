@@ -1,6 +1,6 @@
-import { useArgs } from '@storybook/preview-api'
 import type { Meta, StoryObj } from '@storybook/react'
 import { useCallback, useEffect, useState } from 'react'
+import { useArgs } from 'storybook/preview-api'
 
 import type { InputTextBase } from '../deprecated/InputTextBase/InputTextBase'
 import { LegacyInputText as InputText } from '../deprecated/LegacyInputText'

@@ -13,7 +13,9 @@ import { Masked } from '../stories/InputTextMasked.stories'
 const MaskedExample = Masked.render
 const mockUpdateArgs = jest.fn()
 
-jest.mock('@storybook/preview-api', () => ({
+jest.mock('storybook/actions', () => ({ action: () => jest.fn() }))
+
+jest.mock('storybook/preview-api', () => ({
   useArgs: () => [{}, mockUpdateArgs],
 }))
 

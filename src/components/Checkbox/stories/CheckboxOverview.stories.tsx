@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import { action } from 'storybook/actions'
 
 import { overviewParameters } from '@/storybook/overviewPreset'
 
@@ -10,9 +11,9 @@ const meta: Meta<CheckboxProps> = {
   title: 'Form/Checkbox',
   tags: ['version:2.0'],
   component: Checkbox,
-  argTypes: {
-    onCheckedChange: { action: 'onCheckedChange' },
-    onPress: { action: 'onPress' },
+  args: {
+    onCheckedChange: action('onCheckedChange'),
+    onPress: action('onPress'),
   },
 }
 
