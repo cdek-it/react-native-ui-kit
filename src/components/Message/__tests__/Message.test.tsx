@@ -5,7 +5,7 @@ import {
   IconInfoCircle,
 } from '@tabler/icons-react-native'
 import { render, screen, userEvent } from '@testing-library/react-native'
-import { Text, View } from 'react-native'
+import { Image, Text, View } from 'react-native'
 
 import { Message } from '../Message'
 import { TestId } from '../testIds'
@@ -52,6 +52,25 @@ describe('Message', () => {
     expect(
       screen.queryByTestId(TestId.Icon, { includeHiddenElements: true })
     ).toBeNull()
+  })
+
+  test('изображение заменяет SVG и скрывается вместе с областью иконки', () => {
+    const props = {
+      Icon: CustomIcon,
+      title: 'Сообщение',
+      imageSource: { uri: 'file:///icon.png' },
+    }
+    const { rerender } = render(<Message {...props} />)
+    const hidden = { includeHiddenElements: true }
+
+    expect(screen.UNSAFE_getByType(Image).props.source).toStrictEqual(
+      props.imageSource
+    )
+    expect(screen.queryByTestId('CustomIcon', hidden)).toBeNull()
+
+    rerender(<Message {...props} hiddenIcon />)
+
+    expect(screen.UNSAFE_queryByType(Image)).toBeNull()
   })
 
   test.each([

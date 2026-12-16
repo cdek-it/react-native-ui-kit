@@ -1,24 +1,20 @@
-import {
-  IconAlertCircle,
-  IconAlertTriangle,
-  IconCircleCheck,
-  IconInfoCircle,
-} from '@tabler/icons-react-native'
 import { Children, isValidElement, memo, type ReactNode } from 'react'
 import {
   type AccessibilityProps,
+  type ImageSourcePropType,
   type StyleProp,
   View,
   type ViewProps,
   type ViewStyle,
 } from 'react-native'
 
-import { type SvgSource, SvgUniversal } from '../../utils/SvgUniversal'
+import type { SvgSource } from '../../utils/SvgUniversal'
 import { Body, Caption } from '../Typography'
 
 import { styles } from './Message.styles'
-import { type MessageSeverity, severityKey } from './constants'
+import type { MessageSeverity } from './constants'
 import { MessageCloseButton } from './internal/MessageCloseButton'
+import { MessageMedia } from './internal/MessageMedia'
 import { Timer } from './internal/Timer'
 import { TestId } from './testIds'
 
@@ -57,27 +53,11 @@ export interface MessageProps
 
   /** SVG вместо штатной иконки статуса. */
   Icon?: SvgSource
-
-  /**
-   * Признак скрытия иконки пользовательской или дефолтной. Не скрывает работающий таймер
-   * @default false
-   */
+  /** Декоративное изображение вместо штатной или пользовательской иконки */
+  imageSource?: ImageSourcePropType
+  /** Скрывает иконку или изображение, не затрагивая таймер */
   hiddenIcon?: boolean
 }
-
-const icons = {
-  secondary: IconInfoCircle,
-  info: IconInfoCircle,
-  success: IconCircleCheck,
-  warning: IconAlertTriangle,
-  danger: IconAlertCircle,
-}
-
-const decorativeProps = {
-  accessible: false,
-  accessibilityElementsHidden: true,
-  importantForAccessibility: 'no-hide-descendants',
-} as const
 
 const hasContent = (node: ReactNode) =>
   isValidElement(node) || Children.toArray(node).length > 0
@@ -89,6 +69,7 @@ const hasContent = (node: ReactNode) =>
  */
 export const Message = memo<MessageProps>(
   ({
+    imageSource,
     title,
     body,
     caption,
@@ -101,7 +82,7 @@ export const Message = memo<MessageProps>(
     style,
     testID,
     timerValue,
-    Icon = icons[severity],
+    Icon,
     ...rest
   }) => {
     const hasTimer = timerValue !== undefined && timerValue > 0
@@ -123,22 +104,11 @@ export const Message = memo<MessageProps>(
                   onFinish={onTimerFinish}
                 />
               ) : hiddenIcon ? null : (
-                <View
-                  {...decorativeProps}
-                  style={styles.icon}
-                  testID={TestId.Icon}
-                >
-                  <SvgUniversal
-                    source={Icon}
-                    uniProps={({ components }) => ({
-                      width: components.message.icon.size,
-                      height: components.message.icon.size,
-                      color:
-                        components.message.colorScheme[severityKey[severity]]
-                          .iconColor,
-                    })}
-                  />
-                </View>
+                <MessageMedia
+                  Icon={Icon}
+                  imageSource={imageSource}
+                  severity={severity}
+                />
               )}
               <View style={styles.titleTextContainer}>
                 <Body
