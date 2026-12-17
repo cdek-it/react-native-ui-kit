@@ -186,9 +186,9 @@
           "disabled": "#404348"
         },
         "medium": {
-          "default": "#404348",
-          "hover": "#56595f",
-          "active": "#6d7076",
+          "default": "#6d7076",
+          "hover": "#85888e",
+          "active": "#a2a5a9",
           "strong": "#85888e"
         },
         "strong": {
