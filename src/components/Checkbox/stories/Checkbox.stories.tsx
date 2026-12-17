@@ -15,7 +15,7 @@ type StoryArgs = Omit<CheckboxProps, 'caption'> & CaptionStoryArgs
 
 const meta: Meta<StoryArgs> = {
   title: 'Form/Checkbox',
-  tags: ['version:2.0', 'design:pending'],
+  tags: ['version:2.0'],
   component: Checkbox,
   args: {
     onCheckedChange: action('onCheckedChange'),

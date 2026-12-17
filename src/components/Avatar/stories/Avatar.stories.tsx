@@ -127,10 +127,10 @@ export default meta
 type Story = StoryObj<StoryArgs>
 
 export const Overview: Story = {
-  tags: ['version:2.0', 'design:pending'],
+  tags: ['version:2.0'],
   parameters: overviewParameters,
   render: () => <AvatarOverview imageSource={localSource} />,
 }
 
-const AvatarStory: Story = { tags: ['version:2.0', 'design:pending'] }
+const AvatarStory: Story = { tags: ['version:2.0'] }
 export { AvatarStory as Avatar }

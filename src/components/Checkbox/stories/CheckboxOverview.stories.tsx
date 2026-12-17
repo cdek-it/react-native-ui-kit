@@ -22,7 +22,6 @@ export default meta
 type Story = StoryObj<CheckboxProps>
 
 export const Overview: Story = {
-  tags: ['design:pending'],
   parameters: overviewParameters,
   render: ({ onCheckedChange, onPress }) => (
     <CheckboxOverview onCheckedChange={onCheckedChange} onPress={onPress} />

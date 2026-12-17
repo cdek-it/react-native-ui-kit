@@ -15,7 +15,7 @@ type StoryArgs = Omit<RadioButtonProps, 'caption'> & CaptionStoryArgs
 
 const meta: Meta<StoryArgs> = {
   title: 'Form/RadioButton',
-  tags: ['version:2.0', 'design:pending'],
+  tags: ['version:2.0'],
   component: RadioButton,
   args: {
     onPress: action('onPress'),

@@ -8,7 +8,7 @@ import { CaptionSeverityOverview } from './CaptionSeverityOverview'
 
 const meta: Meta<typeof CaptionSeverity> = {
   title: 'Typography/CaptionSeverity',
-  tags: ['version:2.0', 'design:pending'],
+  tags: ['version:2.0'],
   component: CaptionSeverity,
   args: {
     children: 'Срок доставки может измениться',
