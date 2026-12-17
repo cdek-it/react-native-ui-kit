@@ -1546,6 +1546,14 @@
     }
   },
   "menu": {
+    "colorScheme": {
+      "extend": {
+        "extItem": {
+          "pressedBackground": "#85888e",
+          "activeBackground": "#6d7076"
+        }
+      }
+    },
     "extend": {
       "paddingX": 8,
       "iconSize": 18,

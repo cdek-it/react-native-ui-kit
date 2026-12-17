@@ -153,10 +153,12 @@ export const MenuItem = memo<MenuItemProps>(
 const styles = StyleSheet.create(({ components, semantic, fonts }) => ({
   container: { borderRadius: components.menu.item.borderRadius },
   containerSelected: {
-    backgroundColor: components.menu.extend.extItem.activeBackground,
+    backgroundColor:
+      components.menu.colorScheme.extend.extItem.activeBackground,
   },
   containerPressed: {
-    backgroundColor: components.menu.extend.extItem.pressedBackground,
+    backgroundColor:
+      components.menu.colorScheme.extend.extItem.pressedBackground,
   },
   containerDisabled: {
     backgroundColor: semantic.colorScheme.color.bg.neutral.weak.disabled,
