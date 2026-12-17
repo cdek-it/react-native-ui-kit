@@ -26,3 +26,4 @@ export * from './Accordion'
 export * from './Dialog'
 
 export * from './Tooltip'
+export * from './Toast'
