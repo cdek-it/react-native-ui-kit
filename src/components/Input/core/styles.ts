@@ -67,7 +67,12 @@ export const styles = StyleSheet.create(({ components, semantic, fonts }) => ({
     padding: semantic.dimension.space.none,
   },
   inputWithActions: { paddingRight: semantic.dimension.space.none },
-  regularInput: (size: InputTextSize, isStandalone: boolean) => {
+  regularInput: (
+    size: InputTextSize,
+    isStandalone: boolean,
+    singleLine = false,
+    fontScale = 1
+  ) => {
     const root = components.inputtext.root
     const field = components.inputtext.extend.standalone
     const metrics = {
@@ -81,12 +86,18 @@ export const styles = StyleSheet.create(({ components, semantic, fonts }) => ({
       xlarge: components.inputtext.extend.extXlg,
     }[size]
 
+    const lineHeight = field.lineHeight[size]
+
     return {
       fontSize:
         isStandalone && size !== 'small' ? field.fontSize : metrics.fontSize,
-      lineHeight: isStandalone ? field.lineHeight[size] : undefined,
+      // На iOS lineHeight сдвигает текст относительно курсора в однострочном TextInput.
+      height: singleLine
+        ? lineHeight * Math.max(1, fontScale) + 2 * metrics.paddingY
+        : undefined,
+      lineHeight: !singleLine && isStandalone ? lineHeight : undefined,
       paddingHorizontal: isStandalone ? field.paddingX : metrics.paddingX,
-      paddingVertical: metrics.paddingY,
+      paddingVertical: singleLine ? 0 : metrics.paddingY,
     }
   },
   floatInput: (singleLine: boolean, fontScale: number) => {
@@ -151,7 +162,6 @@ export const styles = StyleSheet.create(({ components, semantic, fonts }) => ({
     includeFontPadding: false,
     flexShrink: 1,
   }),
-  // Эти значения применяет только Reanimated, иначе смена темы сбрасывает положение подписи.
   floatResting: {
     top: components.floatlabel.root.positionY,
     fontSize: fonts.fontSize[200],

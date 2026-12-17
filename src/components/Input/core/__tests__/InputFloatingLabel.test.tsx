@@ -31,38 +31,45 @@ describe('Input: floating label', () => {
     const label = getByTestId('CityInputFloatingLabel', {
       includeHiddenElements: true,
     })
-    const raisedTop = getAnimatedStyle(label).top
+    const raisedPosition = getAnimatedStyle(label).transform
 
     rerender(<InputText {...props} value='' />)
     await waitFor(() =>
-      expect(label).not.toHaveAnimatedStyle({ top: raisedTop })
+      expect(label).not.toHaveAnimatedStyle({ transform: raisedPosition })
     )
 
     rerender(<InputText {...props} value='Самара' />)
-    await waitFor(() => expect(label).toHaveAnimatedStyle({ top: raisedTop }))
+
+    expect(label).toHaveAnimatedStyle({ transform: raisedPosition })
   })
 
   test('при крупном шрифте сохраняет подпись наверху после ввода и потери фокуса', async () => {
     mockFontScale(2)
     const label = 'Телефон для уведомлений'
     const { getByLabelText, getByTestId } = render(
-      <InputText floatLabel={label} testID='Phone' />
+      <InputText defaultValue='123' floatLabel={label} testID='Phone' />
     )
     const input = getByLabelText(label)
     const container = getByTestId('PhoneFloatingLabel', {
       includeHiddenElements: true,
     })
-    const { top } = getAnimatedStyle(container)
+    const raisedPosition = getAnimatedStyle(container).transform
+
+    fireEvent.changeText(input, '')
+    await waitFor(() =>
+      expect(container).not.toHaveAnimatedStyle({ transform: raisedPosition })
+    )
 
     fireEvent(input, 'focus', { nativeEvent: {} })
-    await waitFor(() => expect(container).not.toHaveAnimatedStyle({ top }))
-    const raisedTop = getAnimatedStyle(container).top
+    await waitFor(() =>
+      expect(container).toHaveAnimatedStyle({ transform: raisedPosition })
+    )
 
     fireEvent.changeText(input, '1234')
     fireEvent(input, 'blur', { nativeEvent: {} })
 
     expect(input).toHaveDisplayValue('1234')
-    expect(container).toHaveAnimatedStyle({ top: raisedTop })
+    expect(container).toHaveAnimatedStyle({ transform: raisedPosition })
   })
 
   test('сохраняет ввод при изменении масштаба обычной подписи без перезапуска', async () => {

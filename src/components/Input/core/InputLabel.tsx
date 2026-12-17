@@ -45,21 +45,18 @@ export const InputLabel = ({
       {floating ? (
         <>
           {isRequired ? (
-            <Animated.Text
+            <Text
               {...textProps}
               accessibilityElementsHidden
               accessible={false}
               importantForAccessibility='no-hide-descendants'
               pointerEvents='none'
-              style={[
-                styles.floatText(isDanger, true),
-                floating.animatedTextStyle,
-              ]}
+              style={[styles.floatText(isDanger, true), floating.textStyle]}
             >
               *
-            </Animated.Text>
+            </Text>
           ) : null}
-          <Animated.Text
+          <Text
             {...textProps}
             accessibilityElementsHidden
             accessible={false}
@@ -67,10 +64,10 @@ export const InputLabel = ({
             importantForAccessibility='no-hide-descendants'
             numberOfLines={1}
             pointerEvents='none'
-            style={[styles.floatText(isDanger), floating.animatedTextStyle]}
+            style={[styles.floatText(isDanger), floating.textStyle]}
           >
             {label}
-          </Animated.Text>
+          </Text>
         </>
       ) : (
         <>
@@ -133,7 +130,7 @@ export const InputLabel = ({
               ? styles.inputWithActions.paddingRight
               : floating.inputStyle.paddingHorizontal,
           },
-          floating.animatedContainerStyle,
+          floating.containerStyle,
         ]}
         testID={testID}
       >

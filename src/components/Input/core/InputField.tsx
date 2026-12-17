@@ -149,6 +149,7 @@ export const InputField = ({
             clearable={clearable}
             controller={controller}
             disabled={disabled}
+            fontScale={fontScale}
             inputStyle={inputStyle}
             isDanger={danger}
             isEditable={isEditable}
