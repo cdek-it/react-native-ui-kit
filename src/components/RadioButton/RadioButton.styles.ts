@@ -13,7 +13,7 @@ export const styles = StyleSheet.create(
       alignItems: 'flex-start',
       alignSelf: 'flex-start',
       flexShrink: 1,
-      gap: semantic.dimension.space[300],
+      gap: semantic.dimension.space[200],
     },
     circle: ({
       checked,
