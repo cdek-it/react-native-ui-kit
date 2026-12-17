@@ -7,6 +7,8 @@ import { SvgUniversal } from '../../utils/SvgUniversal'
 
 import { TAB_STRINGS } from './strings'
 
+const FADE_START = 0.8
+
 interface TabsNavButtonProps {
   readonly direction: 'previous' | 'next'
   readonly disabled: boolean
@@ -37,8 +39,8 @@ const NavButtonBackground = ({
           y1='0%'
           y2='0%'
         >
-          <Stop offset='0.8' stopColor={background} />
-          <Stop offset='1' stopColor={background} stopOpacity='0' />
+          <Stop offset={FADE_START} stopColor={background} />
+          <Stop offset={1} stopColor={background} stopOpacity={0} />
         </LinearGradient>
       </Defs>
       <Rect fill='url(#fade)' height='100%' width='100%' />
@@ -59,7 +61,7 @@ export const TabsNavButton = ({
     accessibilityRole='button'
     accessibilityState={{ disabled }}
     disabled={disabled}
-    style={styles.button}
+    style={styles.button(direction)}
     onPress={onPress}
   >
     {({ pressed }) => (
@@ -85,13 +87,22 @@ export const TabsNavButton = ({
   </Pressable>
 )
 
-const styles = StyleSheet.create(({ components }) => ({
-  button: {
-    width: components.tabs.navButton.width,
-    height: components.tabs.navButton.width,
-    alignSelf: 'center',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  background: { position: 'absolute', top: 0, left: 0 },
-}))
+const styles = StyleSheet.create(({ components }) => {
+  const { width } = components.tabs.navButton
+  // Только прозрачная часть градиента должна перекрывать прокручиваемую ленту.
+  const overlap = width * (1 - FADE_START)
+
+  return {
+    button: (direction: TabsNavButtonProps['direction']) => ({
+      width,
+      height: width,
+      marginStart: direction === 'next' ? -overlap : 0,
+      marginEnd: direction === 'previous' ? -overlap : 0,
+      zIndex: 1,
+      alignSelf: 'center',
+      alignItems: 'center',
+      justifyContent: 'center',
+    }),
+    background: { position: 'absolute', top: 0, left: 0 },
+  }
+})
