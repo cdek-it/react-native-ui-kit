@@ -1,31 +1,25 @@
-import { useCallback, useEffect, useState } from 'react'
-import type { LayoutChangeEvent, TextInputProps } from 'react-native'
-import {
-  interpolate,
-  useAnimatedStyle,
-  useSharedValue,
-  withTiming,
-} from 'react-native-reanimated'
+import { useCallback, useState } from 'react'
+import type { LayoutChangeEvent } from 'react-native'
 
 import { styles } from './styles'
-import { useInputFontScale } from './useInputFontScale'
 
-export const useFloatingLabel = (
-  active: boolean,
-  nativeProps: Pick<
-    TextInputProps,
-    'allowFontScaling' | 'maxFontSizeMultiplier' | 'multiline'
-  >
-) => {
-  const fontScale = useInputFontScale(nativeProps)
+interface FloatingLabelOptions {
+  focused: boolean
+  filled: boolean
+  singleLine: boolean
+  fontScale: number
+}
+
+export const useFloatingLabel = ({
+  focused,
+  filled,
+  singleLine,
+  fontScale,
+}: FloatingLabelOptions) => {
   const [containerHeight, setContainerHeight] = useState(0)
-  const animation = useSharedValue(active ? 1 : 0)
 
-  const singleLine = !nativeProps.multiline
   const inputStyle = styles.floatInput(singleLine, fontScale)
-  const fontSize = styles.floatResting.fontSize
   const lineHeight = styles.floatResting.lineHeight
-  const reducedFontSize = styles.floatReduced.fontSize
   const reducedLineHeight = styles.floatReduced.lineHeight
   const topInset = styles.floatReduced.top
 
@@ -39,30 +33,34 @@ export const useFloatingLabel = (
       ? centerY - reducedLineHeight * fontScale
       : topInset
 
-  useEffect(() => {
-    animation.value = withTiming(active ? 1 : 0, { duration: 100 })
-  }, [active, animation])
-
-  const animatedContainerStyle = useAnimatedStyle(() => ({
-    top: interpolate(animation.value, [0, 1], [restingTop, raisedTop]),
-  }))
-  const animatedTextStyle = useAnimatedStyle(() => ({
-    fontSize: interpolate(animation.value, [0, 1], [fontSize, reducedFontSize]),
-    lineHeight: interpolate(
-      animation.value,
-      [0, 1],
-      [lineHeight, reducedLineHeight]
-    ),
-  }))
-
+  const active = focused || filled
+  // При автозаполнении подпись и значение должны занять свои места в одном кадре.
+  const duration = filled || !containerHeight ? 0 : 100
   const onContainerLayout = useCallback((event: LayoutChangeEvent) => {
     setContainerHeight(event.nativeEvent.layout.height)
   }, [])
 
   return {
     inputStyle,
-    animatedContainerStyle,
-    animatedTextStyle,
+    placeholderStyle: {
+      opacity: focused ? 1 : 0,
+      transitionProperty: 'opacity' as const,
+      transitionDelay: focused ? duration : 0,
+      transitionDuration: 0,
+    },
+    containerStyle: {
+      top: raisedTop,
+      transform: [{ translateY: active ? 0 : restingTop - raisedTop }],
+      transitionProperty: 'transform' as const,
+      transitionDuration: duration,
+    },
+    // Анимация размера текста на Android на один кадр сбрасывает метрики строки.
+    textStyle: {
+      fontSize: active
+        ? styles.floatReduced.fontSize
+        : styles.floatResting.fontSize,
+      lineHeight: active ? reducedLineHeight : lineHeight,
+    },
     onContainerLayout,
   }
 }

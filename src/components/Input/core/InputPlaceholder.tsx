@@ -4,12 +4,17 @@ import {
   type StyleProp,
   type TextStyle,
 } from 'react-native'
+import Animated from 'react-native-reanimated'
 
 import { styles } from './styles'
+import type { useFloatingLabel } from './useFloatingLabel'
 
 interface InputPlaceholderProps {
   readonly nativeProps: TextInputProps
   readonly style: StyleProp<TextStyle>
+  readonly floatingStyle?: ReturnType<
+    typeof useFloatingLabel
+  >['placeholderStyle']
   readonly isHidden: boolean
   readonly isDanger: boolean
   readonly testID: string
@@ -19,22 +24,26 @@ interface InputPlaceholderProps {
 export const InputPlaceholder = ({
   nativeProps,
   style,
+  floatingStyle,
   isHidden,
   isDanger,
   testID,
   onLayout,
-}: InputPlaceholderProps) =>
-  nativeProps.placeholder ? (
+}: InputPlaceholderProps) => {
+  if (!nativeProps.placeholder) return null
+
+  const text = (
     <Text
       accessibilityElementsHidden
       accessible={false}
       allowFontScaling={nativeProps.allowFontScaling}
       importantForAccessibility='no-hide-descendants'
       maxFontSizeMultiplier={nativeProps.maxFontSizeMultiplier}
+      numberOfLines={nativeProps.multiline ? undefined : 1}
       pointerEvents='none'
       style={[
         style,
-        styles.placeholder,
+        !floatingStyle && styles.placeholder,
         styles.placeholderText,
         isDanger && styles.dangerPlaceholder,
         nativeProps.placeholderTextColor && {
@@ -47,4 +56,16 @@ export const InputPlaceholder = ({
     >
       {nativeProps.placeholder}
     </Text>
-  ) : null
+  )
+
+  return floatingStyle ? (
+    <Animated.View
+      pointerEvents='none'
+      style={[styles.placeholder, floatingStyle]}
+    >
+      {text}
+    </Animated.View>
+  ) : (
+    text
+  )
+}

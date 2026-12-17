@@ -1,4 +1,5 @@
-import { fireEvent, render } from '@testing-library/react-native'
+import { fireEvent, render, userEvent } from '@testing-library/react-native'
+import { StyleSheet } from 'react-native'
 
 import { InputText, type InputTextProps } from '../..'
 
@@ -41,4 +42,61 @@ describe('InputText', () => {
     expect(queryByRole('button')).not.toBeOnTheScreen()
     expect(queryByTestId('InputTextBaseDisabledIcon')).not.toBeOnTheScreen()
   })
+
+  test.each(['small', 'base', 'large', 'xlarge'] as const)(
+    'сохраняет минимальную высоту поля %s при вводе и очистке',
+    async (size) => {
+      const user = userEvent.setup()
+      const { getByLabelText, getByRole } = render(
+        <InputText label='Адрес' placeholder='Улица и дом' size={size} />
+      )
+      const input = getByLabelText('Адрес')
+      const minHeight = () => StyleSheet.flatten(input.props.style).minHeight
+      const initialHeight = minHeight()
+
+      expect(initialHeight).toBeGreaterThan(0)
+
+      fireEvent(input, 'focus', { nativeEvent: {} })
+      fireEvent.changeText(input, 'Ленина, 10')
+
+      expect(minHeight()).toBe(initialHeight)
+
+      await user.press(getByRole('button', { name: 'Очистить поле' }))
+
+      expect(input).toHaveDisplayValue('')
+      expect(minHeight()).toBe(initialHeight)
+    }
+  )
+
+  test.each([
+    { name: 'сверху', inputStyle: { paddingTop: 16 } },
+    { name: 'снизу', inputStyle: { paddingBottom: 8 } },
+  ])(
+    'сохраняет положение текста при отступе только $name',
+    ({ inputStyle }) => {
+      const { getByLabelText, getByText } = render(
+        <InputText
+          inputStyle={inputStyle}
+          label='Город'
+          placeholder='Город доставки'
+        />
+      )
+      const placeholder = getByText('Город доставки', {
+        includeHiddenElements: true,
+      })
+      const input = getByLabelText('Город')
+      const offset = (element: typeof input) => {
+        const { paddingTop, paddingBottom, paddingVertical } =
+          StyleSheet.flatten(element.props.style)
+
+        return (
+          (paddingTop ?? paddingVertical) - (paddingBottom ?? paddingVertical)
+        )
+      }
+      const before = offset(placeholder)
+      fireEvent.changeText(input, 'Казань')
+
+      expect(offset(input)).toBe(before)
+    }
+  )
 })

@@ -23,7 +23,7 @@ type StoryArgs = InputLabelStoryArgs<InputTextProps> & { mask: string }
 const meta = {
   ...inputTextMeta,
   title: 'Form Input/Input Text With Mask',
-  tags: ['version:2.0', 'design:pending'],
+  tags: ['version:2.0'],
   args: {
     ...inputTextMeta.args,
     labelText: 'Значение',

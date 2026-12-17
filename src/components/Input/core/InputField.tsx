@@ -135,7 +135,7 @@ export const InputField = ({
             isDanger: danger,
             disabled,
           }),
-          floating && styles.floatingFrame(fontScale),
+          floating && styles.floatingFrame,
         ]}
         testID={makeTestId('Frame')}
         onPress={controller.focus}
@@ -149,6 +149,7 @@ export const InputField = ({
             clearable={clearable}
             controller={controller}
             disabled={disabled}
+            fontScale={fontScale}
             inputStyle={inputStyle}
             isDanger={danger}
             isEditable={isEditable}
