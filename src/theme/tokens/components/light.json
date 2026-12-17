@@ -2063,7 +2063,7 @@
       },
       "icon": { "color": "#85888e" }
     },
-    "meter": { "background": "#e2e2e4", "borderRadius": 14, "height": 8 },
+    "meter": { "background": "#cecfd2", "borderRadius": 14, "height": 8 },
     "overlay": {
       "background": "#ffffff",
       "borderColor": "#cecfd2",
