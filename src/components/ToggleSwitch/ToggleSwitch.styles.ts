@@ -7,7 +7,7 @@ export const styles = StyleSheet.create(
       alignItems: hasLabel ? 'flex-start' : 'center',
       alignSelf: 'flex-start',
       flexShrink: 1,
-      gap: semantic.dimension.space[350],
+      gap: semantic.dimension.space[200],
       minHeight: 44,
       minWidth: 44,
     }),
