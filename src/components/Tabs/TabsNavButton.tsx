@@ -10,23 +10,26 @@ import { TAB_STRINGS } from './strings'
 const FADE_START = 0.8
 
 interface TabsNavButtonProps {
+  readonly backgroundColor?: string
   readonly direction: 'previous' | 'next'
   readonly disabled: boolean
   readonly onPress: () => void
 }
 
 const NavButtonBackground = ({
+  backgroundColor,
   direction,
-}: Pick<TabsNavButtonProps, 'direction'>) => {
+}: Pick<TabsNavButtonProps, 'backgroundColor' | 'direction'>) => {
   const { theme } = useUnistyles()
   const { background, width } = theme.components.tabs.navButton
+  const color = backgroundColor ?? background
   const previous = direction === 'previous'
 
   return (
     <Svg
       accessible={false}
       height={width}
-      key={background}
+      key={color}
       pointerEvents='none'
       style={styles.background}
       width={width}
@@ -39,8 +42,8 @@ const NavButtonBackground = ({
           y1='0%'
           y2='0%'
         >
-          <Stop offset={FADE_START} stopColor={background} />
-          <Stop offset={1} stopColor={background} stopOpacity={0} />
+          <Stop offset={FADE_START} stopColor={color} />
+          <Stop offset={1} stopColor={color} stopOpacity={0} />
         </LinearGradient>
       </Defs>
       <Rect fill='url(#fade)' height='100%' width='100%' />
@@ -49,6 +52,7 @@ const NavButtonBackground = ({
 }
 
 export const TabsNavButton = ({
+  backgroundColor,
   direction,
   disabled,
   onPress,
@@ -66,7 +70,10 @@ export const TabsNavButton = ({
   >
     {({ pressed }) => (
       <>
-        <NavButtonBackground direction={direction} />
+        <NavButtonBackground
+          backgroundColor={backgroundColor}
+          direction={direction}
+        />
         <SvgUniversal
           accessibilityElementsHidden
           accessible={false}

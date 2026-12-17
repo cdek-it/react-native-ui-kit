@@ -16,13 +16,13 @@ import { useTabsScroll } from './useTabsScroll'
 
 export interface TabsProps
   extends AccessibilityProps, Pick<ViewProps, 'testID' | 'onLayout' | 'style'> {
-  /** Вкладки со стабильными ключами, подписями и необязательными иконкой, badge и testID */
+  /** Вкладки со стабильными ключами и подписями. Отдельную вкладку можно отключить через items[].disabled */
   items: TabItemData[]
   /** Индекс выбранной вкладки */
   activeIndex: number
   /** Сообщает индекс другой нажатой вкладки. Выбор меняется только через activeIndex */
   onChange: (index: number) => void
-  /** Отключает нажатия и ручную прокрутку, по умолчанию false */
+  /** Блокирует выбор всех вкладок. Свайпы и стрелки прокрутки остаются доступны. По умолчанию false */
   disabled?: boolean
   /** content — ширина по содержимому, equal — равные доли. По умолчанию content */
   layout?: 'content' | 'equal'
@@ -32,6 +32,8 @@ export interface TabsProps
   minTabWidth?: number
   /** Показывает кнопки прокрутки при переполнении, по умолчанию false. Требует scrollable */
   showNavButtons?: boolean
+  /** Цвет градиента под стрелками. По умолчанию из темы. На другой однотонной подложке передайте её цвет */
+  navButtonBackgroundColor?: string
   /** Стили содержимого ленты, включая отступы внутри прокручиваемой области */
   contentContainerStyle?: ViewProps['style']
   /** Общие стили кнопок вкладок, включая внутренние отступы. Применяются после стандартных стилей */
@@ -53,6 +55,7 @@ export const Tabs = memo<TabsProps>(
     scrollable = false,
     minTabWidth = 0,
     showNavButtons = false,
+    navButtonBackgroundColor,
     style,
     contentContainerStyle,
     tabStyle,
@@ -108,8 +111,9 @@ export const Tabs = memo<TabsProps>(
           ) : null}
           {scroll.withNavButtons ? (
             <TabsNavButton
+              backgroundColor={navButtonBackgroundColor}
               direction='previous'
-              disabled={disabled || scroll.atStart}
+              disabled={scroll.atStart}
               onPress={scroll.scrollPrevious}
             />
           ) : null}
@@ -118,7 +122,7 @@ export const Tabs = memo<TabsProps>(
             contentContainerStyle={[styles.list, contentContainerStyle]}
             keyboardShouldPersistTaps='handled'
             ref={scroll.scrollRef}
-            scrollEnabled={scrollable ? !disabled : false}
+            scrollEnabled={scrollable}
             scrollEventThrottle={16}
             showsHorizontalScrollIndicator={false}
             style={styles.viewport}
@@ -132,7 +136,7 @@ export const Tabs = memo<TabsProps>(
               <TabItem
                 {...item}
                 active={activeIndex === index}
-                disabled={disabled}
+                disabled={disabled || item.disabled}
                 equalWidth={layout === 'equal' ? equalWidth : undefined}
                 index={index}
                 key={key}
@@ -147,8 +151,9 @@ export const Tabs = memo<TabsProps>(
           </ScrollView>
           {scroll.withNavButtons ? (
             <TabsNavButton
+              backgroundColor={navButtonBackgroundColor}
               direction='next'
-              disabled={disabled || scroll.atEnd}
+              disabled={scroll.atEnd}
               onPress={scroll.scrollNext}
             />
           ) : null}

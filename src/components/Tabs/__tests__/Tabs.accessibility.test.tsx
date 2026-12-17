@@ -62,6 +62,26 @@ describe('Tabs — доступность', () => {
     expect(screen.queryByRole('image')).toBeNull()
   })
 
+  test('после общей блокировки сохраняет состояние каждой вкладки и текущий выбор', () => {
+    const props = {
+      activeIndex: 1,
+      items: [
+        { ...items[0], disabled: false },
+        { ...items[1], disabled: true },
+      ],
+      onChange: jest.fn(),
+    }
+    const screen = render(<Tabs disabled {...props} />)
+
+    expect(screen.getAllByRole('tab', { disabled: true })).toHaveLength(2)
+
+    screen.rerender(<Tabs {...props} />)
+
+    expect(screen.getByRole('tab', { name: 'Активные' })).toBeEnabled()
+    expect(screen.getByRole('tab', { selected: true })).toBeDisabled()
+    expect(props.onChange).not.toHaveBeenCalled()
+  })
+
   test('обновляет selected из activeIndex и сохраняет disabled', () => {
     const props = { disabled: true, items, onChange: jest.fn() }
     const screen = render(<Tabs {...props} activeIndex={0} />)

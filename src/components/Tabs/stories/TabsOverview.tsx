@@ -4,6 +4,7 @@ import {
 } from '@tabler/icons-react-native'
 import { useState, type ReactNode } from 'react'
 import { ScrollView, Text, View } from 'react-native'
+import { useUnistyles } from 'react-native-unistyles'
 
 import { StoryLink } from '@/storybook/StoryLink'
 import { overviewStyles } from '@/storybook/overviewPreset'
@@ -59,13 +60,17 @@ const shippingTabs: ExampleTab[] = [
 
 type SectionProps = Pick<
   TabsProps,
-  'layout' | 'scrollable' | 'showNavButtons' | 'onChange'
+  | 'layout'
+  | 'scrollable'
+  | 'showNavButtons'
+  | 'navButtonBackgroundColor'
+  | 'disabled'
+  | 'onChange'
 > & {
   readonly title: string
   readonly items: ExampleTab[]
   readonly description: ReactNode
   readonly note?: string
-  readonly disabled?: boolean
 }
 
 const TabsSection = ({
@@ -107,7 +112,10 @@ const TabsSection = ({
 }
 
 export const TabsOverview = ({ onChange }: Pick<TabsProps, 'onChange'>) => {
+  const { theme, rt } = useUnistyles()
+  const { surface } = theme.semantic.colorScheme.color.bg
   const [disabled, setDisabled] = useState(false)
+  const [recipientDisabled, setRecipientDisabled] = useState(false)
 
   return (
     <ScrollView
@@ -152,19 +160,34 @@ export const TabsOverview = ({ onChange }: Pick<TabsProps, 'onChange'>) => {
         <TabsSection
           scrollable
           showNavButtons
-          description='Стрелки появляются, когда вкладки не помещаются. Они сдвигают ленту почти на всю ширину без смены раздела. У края ленты одна из стрелок отключается.'
+          description='Стрелки появляются, когда вкладки не помещаются. Нажатие сдвигает ленту на 80% видимой ширины. У края ленты одна из стрелок отключается.'
           disabled={disabled}
-          items={shippingTabs}
+          items={shippingTabs.map((item) =>
+            item.key === 'recipient'
+              ? { ...item, disabled: recipientDisabled }
+              : item
+          )}
           layout='equal'
-          note='В этом примере все вкладки подстраиваются под самую широкую.'
+          navButtonBackgroundColor={
+            rt.themeName === 'dark'
+              ? surface.canvas.default
+              : surface.default.default
+          }
+          note='Здесь все вкладки подстраиваются под самую широкую. Цвет градиента под стрелками можно подобрать под фон ленты.'
           title='Прокрутка со стрелками'
           onChange={onChange}
         />
         <View style={overviewStyles.column}>
           <ToggleSwitch
-            caption='Блокируется вся лента, включая прокрутку и стрелки. Отключить одну вкладку нельзя.'
+            checked={recipientDisabled}
+            disabled={disabled}
+            label='Заблокировать «Получатель»'
+            onCheckedChange={setRecipientDisabled}
+          />
+          <ToggleSwitch
+            caption='Свайпы и стрелки остаются доступны'
             checked={disabled}
-            label='Заблокировать вкладки'
+            label='Заблокировать все вкладки'
             onCheckedChange={setDisabled}
           />
         </View>

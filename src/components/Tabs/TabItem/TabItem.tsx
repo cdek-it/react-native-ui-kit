@@ -11,7 +11,6 @@ export interface TabItemProps
   tabKey: string
   index: number
   active?: boolean
-  disabled?: boolean
   equalWidth?: number
   onMeasure?: OnTabMeasure
   onLayout?: (key: string, event: LayoutChangeEvent) => void
