@@ -47,7 +47,7 @@ const meta: Omit<Meta<StoryArgs>, 'component'> &
   Pick<Meta<typeof MenuItem>, 'component'> = {
   title: 'Menu/Menu',
   component: MenuItem,
-  tags: ['version:2.0', 'design:pending'],
+  tags: ['version:2.0'],
   args: {
     onPress: action('onPress'),
     title: 'Профиль',

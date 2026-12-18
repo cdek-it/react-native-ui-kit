@@ -13,7 +13,7 @@ type StoryArgs = MenuItemGroupProps & { showTitle: boolean }
 const meta: Meta<StoryArgs> = {
   title: 'Menu/Menu',
   component: MenuItemGroup,
-  tags: ['version:2.0', 'design:pending'],
+  tags: ['version:2.0'],
   args: { showTitle: true, title: 'Порядок', separator: true },
   argTypes: {
     showTitle: { control: 'boolean' },

@@ -12,7 +12,7 @@ import { MenuOverview } from './MenuOverview'
 const meta: Meta<typeof Menu> = {
   title: 'Menu/Menu',
   component: Menu,
-  tags: ['version:2.0', 'design:pending'],
+  tags: ['version:2.0'],
 }
 
 export default meta
