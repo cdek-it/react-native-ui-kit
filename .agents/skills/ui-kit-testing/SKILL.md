@@ -1,31 +1,28 @@
 ---
 name: ui-kit-testing
-description: >
-  Write or refactor focused UI Kit Jest/RNTL tests and public type checks. Use
-  ui-kit-review for whole-suite audits.
+description:
+  Write or refactor focused UI Kit Jest/RNTL tests or check public TypeScript
+  declarations.
 ---
 
 # UI Kit Testing
 
-Choose cases from the public contract and inspect the implementation, nearest
-tests, and existing Jest setup before adding helpers, providers, or mocks.
+## Runtime behavior
 
-## Workflow
+Run existing focused tests first when extending a component. Derive cases from
+agreed behavior and consumer docs. If cases are unspecified, state the cases and
+assumptions, then proceed. Check nearby tests and Jest setup.
 
-1. Read `references/test-authoring.md` for test-writing tasks; it owns assertion
-   boundaries, selectors, controlled props, public types, and naming
-2. Load additional references only as needed:
-   - child, external, native, animated, or console mocks:
-     `references/mocks-and-native-ui.md`
-   - timers, debounce, animations, delayed updates, or manual promises:
-     `references/timers-and-async.md`
-3. If the user requests tests without cases, derive a concise behavioral set
-   from the public contract, state the cases and assumptions, and implement them
-   directly. Ask one question only when an unresolved choice would change the
-   public contract
-4. Before finishing, remove avoidable mocks, oversized helpers, redundant waits,
-   and assertions that do not prove the public contract
+- [Test authoring](references/test-authoring.md) for placement, interactions,
+  selectors and assertions.
+- [Mocks](references/mocks-and-native-ui.md) only for mocks or console noise.
+- [Async lifecycle](references/timers-and-async.md) for timers, debounce,
+  animations, delayed updates or manual promises.
 
-## Verification
+Run focused Jest per `AGENTS.md`. Remove redundant waits, mocks and setup.
 
-Run focused Jest and the applicable build or lint checks from `AGENTS.md`.
+## Public types
+
+Use `yarn build` for declarations and token access. It excludes `__tests__`.
+Jest does not typecheck. Use `@ts-expect-error` only with a dedicated CI type
+test. To check stories or test-file types use `yarn tsc --noEmit`.

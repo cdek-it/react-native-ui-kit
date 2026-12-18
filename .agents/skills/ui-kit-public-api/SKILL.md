@@ -1,33 +1,24 @@
 ---
 name: ui-kit-public-api
-description: >
-  Define, change, or check a UI Kit component's public contract and migration.
-  Use ui-kit-review for general diffs and ui-kit-component-docs for prose-only
-  edits.
+description:
+  Define, change or explicitly review a component contract or migration. General
+  diffs use ui-kit-review.
 ---
 
 # UI Kit Public API
 
-Scope work to the requested component and affected consumers. Identify the
-repository through `package.json.name`, not a worktree directory name.
-Inspection and review requests are read-only; implementation follows the
-user-authorized scope and `AGENTS.md`.
+Trace the affected props, implementation and barrels to `package.json` exports.
+Check `src/index.ts` (`.`) and, where relevant, `src/legacy.ts` (`./legacy`).
+Use the package name to identify the kit across worktrees. Internal exports
+alone do not establish consumer access.
 
-## Workflow
-
-1. Read [contract-checklist.md](references/contract-checklist.md). Inspect the
-   actual public boundary and record only affected aspects as **current → target
-   contract → consumers/verification**. Reuse a contract already settled in the
-   conversation rather than reopening it.
-2. Resolve the target from the request and current source. Ask one question only
-   if a remaining choice changes the contract. Migration follows the agreed
-   task; do not default to removing compatibility or editing other repositories.
-3. For implementation, use `ui-kit-testing` for changed behavior,
-   `ui-kit-storybook` for affected demonstrations, and `ui-kit-component-docs`
-   for public Markdown/JSDoc. Load only the skills matching the actual changes.
-4. Verify according to `AGENTS.md` and report the contract changes and remaining
-   gaps. For read-only review, report evidence, consequence, and scoped remedy;
-   missing documentation is a finding, not authorization to create it.
-
-General PR/diff review stays in `ui-kit-review`; add this focused workflow only
-when API alignment is specifically in scope.
+- For each change, identify current → agreed contract, affected callers and
+  verification. Reuse settled decisions. Ask only if a remaining choice changes
+  the contract.
+- Use the relevant [contract checks](references/contract-checklist.md) for
+  migration, state, events, refs or accessibility.
+- **Review** is read-only. Report evidence, impact, remedy and gaps. Skip
+  generation, formatting and `yarn build`, which replaces `dist/`.
+- **Implementation** follows the closest component pattern. Update affected
+  callers, tests, stories, component or family docs and public JSDoc. Verify the
+  changed contract per `AGENTS.md` and identify unverified consumers.

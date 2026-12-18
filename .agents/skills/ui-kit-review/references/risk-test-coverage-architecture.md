@@ -1,24 +1,12 @@
-# Coverage Quality And Test Architecture
+# Coverage and test level
 
-Read this card for behavior without credible protection, legacy changes, slow
-feedback, or tests placed at the wrong level.
+Identify the regression and cheapest test boundary that would catch it.
 
-## Coverage Quality
+- Check controlled transitions, errors, accessibility, cleanup, refs and
+  changing legacy behavior. Confirm assertions prove the public outcome.
+- Look for broad integration setup replaceable by a component test, isolated
+  tests missing native integration and unrelated infrastructure forced into
+  every test. Require measured evidence for slow or flaky feedback.
 
-Look for important controlled-state, accessibility, cleanup, ref, error,
-boundary, or transition paths left unproved; assertions that execute without
-checking the public outcome; and public legacy behavior changed without a
-characterization test or stable contract.
-
-Do not require tests for docs, formatting, generated source, stories alone, or
-trivial declarative wiring covered by a containing boundary.
-
-## Test Architecture
-
-Look for integration setup where a component test proves the same contract,
-isolated tests replacing necessary native or public-boundary coverage, slow or
-flaky paths that prevent local feedback, ownership mismatches, and missing seams
-that force unrelated infrastructure into every test.
-
-Name the behavior and cheapest level that would fail for the real regression.
-Treat duration as a finding only with measured evidence.
+Skip coverage demands for docs, formatting, generated code, story-only changes
+and wiring already protected at a containing boundary.

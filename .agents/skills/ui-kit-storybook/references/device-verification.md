@@ -1,50 +1,31 @@
-# Device Verification
+# Device verification
 
-Use the available `agent-device` tools to inspect the running UI Kit Storybook.
-Record the platform, app/build, and story so results identify the implementation
-actually exercised.
+Use available `agent-device` tools on running Storybook. Inspect the result
+after each transition. Skip the visual matrix for metadata-only edits.
 
-## Targeted Check
+## Targeted
 
-For ordinary story, layout, typography, or theme changes, inspect affected
-states and interactions at the current system text size. Check the themes
-affected by the change. Do not run the extended matrix for metadata-only edits.
+Check affected states, interactions and themes at the current system text size.
+For new components or visual text changes report whether enlarged text was
+checked and flag any remaining check. Keep focused checks of accessible names,
+focus or announcements within the requested scope.
 
-For a new component or a visual change affecting text, state in the task result
-whether enlarged system text was checked. If it was not, flag this as remaining
-verification for the developer; do not block ordinary story work on it.
+## Extended
 
-## Extended Visual And Text-Scaling Check
+For full visual or accessibility reviews, explicit scaling checks and fixes to
+scaling or clipping, check light and dark themes at 100% and 200% system text
+where supported. Preserve actual font-scaling props. Record effective scale or
+native category and flag unconfirmed targets.
 
-Use this scope for a requested full visual or accessibility review, an explicit
-text-scaling check, or a fix for font scaling or text clipping. Generic device
-checks and focused checks of accessible names, focus, or announcements keep
-their requested scope; mentioning accessibility alone does not trigger this
-matrix.
+- Inputs — empty and populated, blurred and focused, floating-label transitions.
+- Text — representative and long content at constrained widths.
+- Check clipping, overlaps, readability, wrapping and ellipsis against supported
+  behavior. For design comparisons use the exact frame at normal scale.
 
-- Check affected states in light and dark themes at 100% and 200% system text
-  size where supported. Keep the component's actual font-scaling props and
-  record the effective scale or native text-size category. If 200% cannot be
-  established, report the actual setting and leave that target unverified.
-- For inputs, check empty and populated values both blurred and focused,
-  including floating-label transitions. For text components, check
-  representative and long content under constrained width. Apply states
-  supported by the public API rather than all possible prop combinations.
-- Inspect text clipping, overlap with labels or icons, and readability. Check
-  wrapping or ellipsis against the public behavior. Compare normal scale with
-  the exact Figma frame when design alignment was requested and the frame is
-  available.
+## Cleanup and evidence
 
-## Reporting And Cleanup
-
-Inspect the rendered result after each transition. Restore system text size and
-theme settings afterward. Remove temporary stories unless they add a reusable
-scenario requested by the task.
-
-Report the cases actually viewed: platform/build, story and state, theme,
-scale/category, and observed result. Attach screenshots for failures when
-possible. Mark unavailable tools, builds, platforms, or states as unverified.
-These visual checks cover text scaling and layout; they do not establish that
-screen-reader names, focus, or announcements work. Report those only when
-separately exercised, and keep source or Jest evidence distinct from device
-results.
+Restore original system text size and theme. Remove temporary stories unless
+requested as reusable examples. Report platform, app/build, story, states,
+theme, scale and observations. Attach screenshots for failures when possible.
+Mark unavailable checks explicitly. Report screen-reader results only when
+separately exercised. Distinguish device evidence from Jest and source checks.

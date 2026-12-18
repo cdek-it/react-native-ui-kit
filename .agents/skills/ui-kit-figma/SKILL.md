@@ -1,66 +1,43 @@
 ---
 name: ui-kit-figma
-description: >
-  Inspect Figma components, sync UI Kit implementations and theme-token
-  bindings, or update exact design links. Read-only toward Figma.
+description:
+  Inspect Figma nodes, sync mobile components and token bindings, or resolve
+  design links. Figma stays read-only.
 ---
 
 # UI Kit Figma
 
-Use the node and file/branch identity from the supplied link; do not substitute
-the current selection. Use the Figma design-to-code skill before design-context
-calls. Implementation uses existing tokens; token changes or regeneration
-require confirmation under `AGENTS.md`.
+Use the supplied file or branch and node, even if the current selection differs.
+Never substitute a page or section for a component or variant link. Before
+design-context calls, follow the Figma design-to-code skill.
 
-## Inspect A Design
+- **Inspection** — return the actual image for screenshot requests. Separate
+  visible details, metadata and inferred behavior. State missing evidence.
+- **Links only** — use exact component or variant links directly. Resolve
+  missing nodes via metadata, then design context only if necessary. For bulk
+  edits inventory component docs first. Verify formatting and links, reporting
+  updated and unresolved matches separately before any requested commit.
 
-For identification, description, or a screenshot, inspect the explicit node and
-use structural metadata as needed. Return the actual image when a screenshot is
-requested. Distinguish visible facts, metadata-backed properties, and behavioral
-inference; a static frame does not prove interaction behavior. Skip token
-mapping, implementation, tests, and story edits for inspection-only requests.
-Report unavailable evidence without inventing results.
+Stop there for those requests. Only synchronization needs the steps below.
 
-## Mobile Interaction States
+## Component sync
 
-Figma components are shared with the web kit. For touch controls in React
-Native, use `pressed` for temporary feedback and keep selection independent.
-Skip separate hover and keyboard-focus states, styles, and Storybook examples.
-Reuse hover tokens for a press when they match the intended feedback.
+1. Compare public types, barrels, source, tests and stories with design context
+   for the exact frame. For sparse page or section results, locate the inner
+   frame via metadata and fetch its context.
+2. Read frame variable definitions and
+   [token mapping](references/token-mapping.md). Reuse existing tokens. Follow
+   `AGENTS.md` for approval before token edits or generation.
+3. Apply the mobile rules below. Preserve the public contract unless a change is
+   agreed. Update the component doc link when the frame is confirmed.
+4. Check affected behavior and story states. Compare rendered results with the
+   frame for visual alignment. Static style assertions cannot verify the match.
 
-Preserve supported consumer event handlers. Keep native input focus, text
-editing, screen-reader focus, and accessibility semantics intact. Keep error
-indicators visible according to the component's rules, even when they use
+## Mobile states
+
+Shared web designs use hover and keyboard focus. For touch controls show
+temporary `pressed` feedback independently of selection. Reuse matching hover
+tokens, skipping separate hover and keyboard-focus styles and stories. Preserve
+consumer handlers, native input focus, editing, screen-reader focus and
+semantics. Keep error indicators visible as specified, including those using
 focus-ring tokens.
-
-## Component Synchronization
-
-1. Inspect the component source, public types and barrels, nearest tests and
-   stories, and relevant files under `src/theme/tokens`.
-2. Read [token-mapping.md](references/token-mapping.md). Call Figma design
-   context on the exact component or variant frame. If a page or section returns
-   sparse context, use metadata only to locate the inner frame, then call design
-   context on that frame.
-3. Read variable definitions for the target frame and map each relevant Figma
-   variable to the existing runtime theme path.
-4. Implement the smallest compatible source change, following the nearest
-   component pattern and root `AGENTS.md`. Use `ui-kit-public-api` when the
-   public contract changes.
-5. Use `ui-kit-testing` for changed behavior and `ui-kit-storybook` for affected
-   public scenarios, controls, and device verification. Compare rendered states
-   with the exact frame when visual alignment is in scope. Do not use static
-   style assertions to prove a Figma mapping.
-6. Update the component documentation link when its exact Figma frame is known.
-7. Run the verification required by root `AGENTS.md`.
-
-## Links Only
-
-- Link a component to its exact Figma component or variant frame, not merely the
-  file, page, or broad section containing it.
-- In a bulk link update, inventory the component documentation first. Update
-  only confidently matched frames and keep unresolved components explicit.
-- Use supplied exact links directly; inspect Figma metadata to resolve missing
-  frames. Fetch design context only if metadata cannot establish the match.
-- Skip token mapping, implementation, tests, and story changes unless requested.
-  Validate links and document formatting; report updated and unresolved links
-  separately, including before a requested commit.

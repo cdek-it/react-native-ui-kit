@@ -1,15 +1,18 @@
-# UI Kit Review Checklist
+# Source review
 
-1. Verify public props, exports, rendered states, callbacks, refs,
-   accessibility, cleanup, and consumers; flag unplanned API removals or changes
-2. Check change propagation, import direction, cycles, internal cross-component
-   imports, ownership, and public API leakage
-3. Check understandable local responsibilities, names, branches, and state
-   transitions; reject speculative abstractions and unused configurability
-4. Flag duplicated public rules or theme contracts, not harmless syntax
-5. Check TypeScript boundaries for avoidable `any`, invalid representable
-   states, lost inference, and accidental contract narrowing
-6. Check tests only for changed behavior in diff review. Do not require tests
-   for formatting, generated code, documentation, or story-only changes
-7. For changed tests, check avoidable mocks, implementation coupling, and
-   production APIs introduced only for tests
+Check only affected contracts and consumers. Inspect public exports, valid
+TypeScript states and inference, callbacks, refs, controlled transitions,
+accessibility and cleanup. Trace import direction, ownership and test coverage.
+Flag concrete risks from `any`, speculative abstractions or coupling. Assess
+snapshots through test intent without reviewing generated files.
+
+## Risk cards
+
+Use the subset selected by the mode. Production cards cover
+[dependencies and propagation](risk-propagation-dependency.md),
+[complexity](risk-cognitive-complexity.md) and
+[duplication and ownership](risk-duplication-domain.md).
+
+Test cards cover [coverage and level](risk-test-coverage-architecture.md),
+[duplication and mocks](risk-test-duplication-mocks.md) and
+[clarity and brittleness](risk-test-obscurity-brittleness.md).
