@@ -17,7 +17,8 @@ const Extras = {
 }
 
 const meta: Meta<typeof ListBase> = {
-  title: 'Templates/List',
+  title: 'Menu/List',
+  tags: ['deprecated'],
   component: ListBase,
   args: {
     iconAlignment: 'top',
@@ -52,9 +53,7 @@ const meta: Meta<typeof ListBase> = {
   },
   decorators: [
     (Story) => (
-      <View
-        style={{ padding: 16, alignContent: 'center', alignItems: 'center' }}
-      >
+      <View style={{ padding: 16 }}>
         <Story />
       </View>
     ),
@@ -65,24 +64,6 @@ export default meta
 
 type Story = StoryObj<typeof ListBase>
 
-const ListBaseStory: Story = {
-  args: { text: 'ListBase' },
-  argTypes: {},
-  parameters: {
-    notes: `
-      #### Элемент списка - полный набор свойств
+const ListBaseStory: Story = { args: { text: 'ListBase' }, argTypes: {} }
 
-      <ListBase
-        iconAlignment: 'top',
-        title: 'Title',
-        subtitle: 'Subtitle',
-        caption: 'Caption',
-        LeftIcon: IconList,
-        RightIcon: IconCheck,
-        extra: <IconUser />,
-      />
-  `,
-  },
-}
-
-export { ListBaseStory as Base }
+export { ListBaseStory as List }

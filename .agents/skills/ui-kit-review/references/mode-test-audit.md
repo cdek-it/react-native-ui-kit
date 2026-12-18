@@ -1,18 +1,14 @@
-# Test Quality Audit Mode
+# Test quality
 
-Use this mode only for an explicit audit of an existing test suite or directory.
-Use `ui-kit-testing` when writing or refactoring individual tests.
+**Focused recheck** — stay within the named component or current diff. Compare
+cases with agreed behavior, check duplicated scenarios and whether assertions
+catch the regression, then run focused Jest per `AGENTS.md`. Use only relevant
+test cards.
 
-1. Map test locations, component ownership, helpers, Jest setup, snapshots, and
-   unit/integration boundaries. Counts provide context, not quality evidence
-2. Sample high-change, high-risk, shared, controlled, animated, and public API
-   areas; state the sample
-3. Read all three test risk cards
-4. Check whether tests communicate observable behavior, survive
-   behavior-preserving refactors, mock real boundaries, cover important state
-   transitions, and match production ownership
-5. Require measured history or timings before claiming flakiness or slow
-   feedback
+**Explicit suite or directory audit** — map ownership, helpers, Jest setup,
+snapshots and unit/integration boundaries. Sample high-change, shared,
+controlled, animated and public API paths. Apply all three test cards. Report
+the suite map, sample and prioritized improvements. Require history or timings
+for flakiness or performance claims.
 
-Output the suite map, sampled scope, findings by project severity, and a
-prioritized improvement sequence. Apply the shared Finding Contract.
+Use `ui-kit-testing` when writing or refactoring tests.

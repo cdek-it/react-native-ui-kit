@@ -1,24 +1,11 @@
-# Test Duplication And Mock Abuse
+# Test duplication and mocks
 
-Read this card when scenarios repeat without purpose, mocks dominate a test, or
-production APIs exist only for test access.
+- Compare inputs, assertions and risks across test levels. Check for redundant
+  snapshot/assertion pairs or repeated setup despite a matching helper. Preserve
+  local setup for clarity and cases protecting distinct failure modes.
+- Check mock-to-mock assertions, mocks recreating production logic, stubbed UI
+  Kit children removing the tested behavior, impossible native or animated
+  states and production exports used solely for tests.
 
-## Test Duplication
-
-Look for one public scenario repeated at several levels without distinct risk,
-identical input/assertion copies, stable component setup duplicated despite an
-existing helper, and snapshot plus assertions redundantly proving the same
-contract.
-
-Do not flag explicit local arrange steps kept for readability or similar tests
-that protect distinct components, states, or failure modes.
-
-## Mock Abuse
-
-Look for mocks recreating production behavior, assertions proving only
-mock-to-mock calls, UI Kit component mocks removing the behavior under test,
-production exports added solely for test access, and incomplete native or
-animation mocks that create impossible states.
-
-Identify the real boundary and smallest environment that exercises it. Mock
-count or setup length alone does not determine severity.
+Identify the smallest setup exercising the real boundary. Mock count alone does
+not establish a problem.

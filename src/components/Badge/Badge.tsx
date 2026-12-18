@@ -1,32 +1,42 @@
 import { memo, useCallback, useState } from 'react'
 import {
-  type AccessibilityProps,
-  Dimensions,
   type LayoutChangeEvent,
-  type LayoutRectangle,
   type StyleProp,
   Text,
   View,
+  type ViewProps,
   type ViewStyle,
+  useWindowDimensions,
 } from 'react-native'
-import type { ViewProps } from 'react-native-svg/lib/typescript/fabric/utils'
 
-import { StyleSheet } from 'react-native-unistyles'
+import { badgeMeasurementStyle, badgeStyles } from './Badge.styles'
 
-export type BadgeSeverity = 'basic' | 'info' | 'success' | 'warning' | 'danger'
+import {
+  adaptBadgeSeverity,
+  type DeprecatedBadgeSeverity,
+} from './deprecated/adaptBadgeSeverity'
 
-export interface BadgeBase
-  extends AccessibilityProps, Pick<ViewProps, 'onLayout' | 'testID'> {
+export type BadgeSeverity =
+  | 'primary'
+  | 'info'
+  | 'success'
+  | 'warning'
+  | 'danger'
+  // eslint-disable-next-line @typescript-eslint/no-deprecated -- Сохраняем совместимость публичного API до версии 2.0.
+  | DeprecatedBadgeSeverity
+
+export interface BadgeBase extends ViewProps {
   /**
    * Выбор варианта стиля компонента
-   * @default 'basic'
+   * Значение basic устарело; используйте primary
+   * @default 'primary'
    */
   severity?: BadgeSeverity
   /**
-   * Размер текстового бейджа и точки
-   * @default 'small'
+   * Выбор размера компонента
+   * @default 'base'
    */
-  size?: 'small' | 'medium' | 'large'
+  size?: 'base' | 'large' | 'xlarge'
   /** Дополнительная стилизация для контейнера компонента */
   style?: StyleProp<ViewStyle>
 }
@@ -48,159 +58,78 @@ interface BadgeDot extends BadgeBase {
 export type BadgeProps = BadgeText | BadgeDot
 
 /**
- * Текстовый счётчик или точка для обозначения статуса.
- * Для точки с самостоятельным смыслом задайте accessible и accessibilityLabel.
- * В интерактивном родителе включайте значение бейджа в доступное имя родителя.
+ * Компонент Badge
+ * Точка с accessibilityLabel или aria-label доступна скринридеру, без имени декоративна.
  * @param children - Текст внутри бейджа
  * @param dot - Отображать бейдж в форме точки
  * @param severity - Выбор варианта стиля компонента
- * @param size - Размер текстового бейджа и точки, по умолчанию small
+ * @param size - Выбор размера компонента
  * @param style - Дополнительная стилизация для контейнера компонента
- * @see https://www.figma.com/design/HOLKdvQJ8jCLeX17s9d0Yf/UI-Kit--DS--v2.0?node-id=21-1193
+ * @link https://www.figma.com/design/Q1BWgZ7zoV5UzlBOnjW0cM/UI-Kit--DS--v2.1?node-id=24043-13668
  */
 export const Badge = memo<BadgeProps>(
   ({
     children,
     dot,
-    severity = 'basic',
-    size = 'small',
+    severity = 'primary',
+    size = 'base',
     style,
     testID,
+    accessibilityLabel,
+    'aria-label': ariaLabel,
     ...rest
   }) => {
-    badgeStyles.useVariants({ severity, size })
-    const [textLayout, setTextLayout] = useState<LayoutRectangle>()
+    const resolvedAccessibilityLabel = ariaLabel ?? accessibilityLabel
+    badgeStyles.useVariants({ severity: adaptBadgeSeverity(severity), size })
+    // На iOS пересоздание Text сбрасывает старое измерение при уменьшении системного шрифта.
+    const { fontScale } = useWindowDimensions()
+    const [contentWidth, setContentWidth] = useState<number>()
 
-    const onTextLayout = useCallback((e: LayoutChangeEvent) => {
-      setTextLayout(e.nativeEvent.layout)
-    }, [])
+    // Без minWidth по размеру содержимого обёртка обрезает однострочный Badge
+    // в узком родителе.
+    const onContentLayout = useCallback(
+      ({ nativeEvent }: LayoutChangeEvent) => {
+        setContentWidth(nativeEvent.layout.width)
+      },
+      []
+    )
 
     return (
-      <View style={[badgeStyles.container, style]} {...rest}>
+      <View
+        accessibilityLabel={resolvedAccessibilityLabel ?? children}
+        accessibilityRole='text'
+        accessible={!dot || resolvedAccessibilityLabel !== undefined}
+        style={[badgeStyles.container, style]}
+        {...rest}
+      >
         {dot ? (
           <View
             style={[badgeStyles.dot, badgeStyles.dotShape]}
             testID={testID}
           />
         ) : (
-          <>
+          <View
+            accessible={false}
+            style={[badgeMeasurementStyle, { minWidth: contentWidth }]}
+          >
             <View
-              style={[badgeStyles.dot, badgeStyles.textBadgeContainer]}
+              style={badgeStyles.textBadgeContainer}
               testID={testID}
+              onLayout={onContentLayout}
             >
               <Text
+                accessible={false}
+                importantForAccessibility='no'
+                key={fontScale}
                 numberOfLines={1}
-                style={[badgeStyles.textBadge, { minWidth: textLayout?.width }]}
+                style={badgeStyles.textBadge}
               >
                 {children}
               </Text>
             </View>
-
-            {/* скрытый элемент для подсчета ширины текста в 1 строку */}
-            <View
-              accessibilityElementsHidden
-              importantForAccessibility='no-hide-descendants'
-              style={badgeStyles.hiddenContainer}
-            >
-              <View collapsable={false}>
-                <Text
-                  numberOfLines={1}
-                  style={badgeStyles.textBadge}
-                  onLayout={onTextLayout}
-                >
-                  {children}
-                </Text>
-              </View>
-            </View>
-          </>
+          </View>
         )}
       </View>
     )
   }
 )
-
-const badgeStyles = StyleSheet.create(({ theme, fonts }) => ({
-  container: { alignItems: 'flex-start' },
-  dot: {
-    variants: {
-      severity: {
-        basic: { backgroundColor: theme.Misc.Badge.badgeBg },
-        info: {
-          backgroundColor: theme.Button.Severity.Info.Basic.infoButtonBg,
-        },
-        success: {
-          backgroundColor: theme.Button.Severity.Success.Basic.successButtonBg,
-        },
-        warning: {
-          backgroundColor: theme.Button.Severity.Warning.Basic.warningButtonBg,
-        },
-        danger: {
-          backgroundColor: theme.Button.Severity.Danger.Basic.dangerButtonBg,
-        },
-      },
-    },
-  },
-  dotShape: {
-    width: theme.Misc.Badge.badgeDotSize,
-    height: theme.Misc.Badge.badgeDotSize,
-    borderRadius: theme.Misc.Badge.badgeBorderRadius,
-    variants: {
-      size: {
-        small: {},
-        medium: {
-          width: theme.Misc.Badge.badgeDotLgSize,
-          height: theme.Misc.Badge.badgeDotLgSize,
-        },
-        large: {
-          width: theme.Misc.Badge.badgeDotXlSize,
-          height: theme.Misc.Badge.badgeDotXlSize,
-        },
-      },
-    },
-  },
-  textBadgeContainer: {
-    minHeight: theme.Misc.Badge.badgeHeight,
-    minWidth: theme.Misc.Badge.badgeMinWidth,
-    paddingHorizontal: theme.Misc.Badge.badgePaddingX,
-    paddingVertical: theme.Misc.Badge.badgePaddingY,
-    justifyContent: 'center',
-    borderRadius: theme.Misc.Badge.badgeBorderRadius,
-    variants: {
-      size: {
-        small: {},
-        medium: {
-          minHeight: theme.Misc.Badge.badgeLgHeight,
-          minWidth: theme.Misc.Badge.badgeLgMinWidth,
-          paddingHorizontal: theme.Misc.Badge.badgeLgPaddingX,
-          paddingVertical: theme.Misc.Badge.badgeLgPaddingY,
-        },
-        large: {
-          minHeight: theme.Misc.Badge.badgeXlHeight,
-          minWidth: theme.Misc.Badge.badgeXlMinWidth,
-          paddingHorizontal: theme.Misc.Badge.badgeXlPaddingX,
-          paddingVertical: theme.Misc.Badge.badgeXlPaddingY,
-        },
-      },
-    },
-  },
-  textBadge: {
-    color: theme.Misc.Badge.badgeTextColor,
-    fontSize: theme.Misc.Badge.badgeFontSize,
-    includeFontPadding: false,
-    verticalAlign: 'middle',
-    fontFamily: fonts.primary,
-    variants: {
-      size: {
-        small: {},
-        medium: { fontSize: theme.Misc.Badge.badgeLgFontSize },
-        large: { fontSize: theme.Misc.Badge.badgeXlFontSize },
-      },
-    },
-  },
-  hiddenContainer: {
-    width: Dimensions.get('window').width,
-    height: 0,
-    flexDirection: 'row',
-    position: 'absolute',
-  },
-}))

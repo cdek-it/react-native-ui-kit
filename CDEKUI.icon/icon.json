@@ -1,0 +1,54 @@
+{
+  "fill": { "solid": "srgb:0.00000,0.19216,0.21961,1.00000" },
+  "groups": [
+    {
+      "name": "Controls",
+      "layers": [
+        {
+          "image-name": "Pill.svg",
+          "name": "UI Cutout",
+          "glass": true,
+          "position": {
+            "scale": 3.8641509,
+            "translation-in-points": [-158.43019, 163.24248]
+          },
+          "fill": { "solid": "srgb:0.26667,0.90980,0.34510,1.00000" }
+        },
+        {
+          "image-name": "Dot.svg",
+          "name": "Dot",
+          "glass": true,
+          "position": {
+            "scale": 3.8641509,
+            "translation-in-points": [278.21887, 163.24248]
+          },
+          "fill": { "solid": "srgb:1.00000,0.40000,0.20784,1.00000" }
+        }
+      ],
+      "lighting": "individual",
+      "specular": true,
+      "shadow": { "kind": "neutral", "opacity": 0.35 },
+      "translucency": { "enabled": true, "value": 0.08 }
+    },
+    {
+      "name": "CDEK",
+      "layers": [
+        {
+          "image-name": "CDEK.svg",
+          "name": "CDEK",
+          "glass": true,
+          "position": {
+            "scale": 3.8641509,
+            "translation-in-points": [0, -160.43713]
+          },
+          "fill": { "solid": "srgb:0.26667,0.90980,0.34510,1.00000" }
+        }
+      ],
+      "lighting": "individual",
+      "specular": true,
+      "shadow": { "kind": "neutral", "opacity": 0.15 },
+      "translucency": { "enabled": true, "value": 0.07 }
+    }
+  ],
+  "supported-platforms": { "squares": "shared" }
+}

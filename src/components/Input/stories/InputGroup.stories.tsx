@@ -1,12 +1,13 @@
-import { useArgs } from '@storybook/preview-api'
 import type { Meta, StoryObj } from '@storybook/react'
 import { IconLock, IconUser } from '@tabler/icons-react-native'
 import { useCallback } from 'react'
+import { useArgs } from 'storybook/preview-api'
 
-import { InputGroup } from '../InputGroup'
+import { LegacyInputGroup as InputGroup } from '../deprecated/LegacyInputGroup'
 
 const meta: Meta<typeof InputGroup> = {
-  title: 'Form/InputGroup',
+  title: 'Form Input/LegacyInputGroup',
+  tags: ['deprecated'],
   args: {
     clearable: true,
     disabled: false,
@@ -37,13 +38,12 @@ export default meta
 type Story = StoryObj<typeof InputGroup>
 
 const InputGroupStory: Story = {
-  args: { left: 'left text', right: 'right text' },
+  args: { left: 'text', right: 'text' },
   argTypes: {
     left: {
       options: ['text', 'IconUser', 'IconLock'],
       control: { type: 'radio' },
       mapping: { text: 'left text', IconUser, IconLock },
-      defaultValue: 'text',
     },
     right: {
       options: ['text', 'IconUser', 'IconLock'],
@@ -53,4 +53,4 @@ const InputGroupStory: Story = {
   },
 }
 
-export { InputGroupStory as InputGroup }
+export { InputGroupStory as LegacyInputGroup }

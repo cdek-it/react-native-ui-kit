@@ -1,128 +1,82 @@
-import { memo, type ReactNode } from 'react'
-import { Text, Pressable, View, type ViewProps } from 'react-native'
+import { memo } from 'react'
+import { type LayoutChangeEvent, Pressable, type ViewProps } from 'react-native'
 
-import { StyleSheet } from 'react-native-unistyles'
+import type { OnTabMeasure, TabItemData } from '../types'
 
-import { type SvgSource, SvgUniversal } from '../../../utils/SvgUniversal'
+import { TabItemContent } from './TabItemContent'
+import { styles } from './styles'
 
-export interface TabItemProps {
-  /** SVG-иконка */
-  Icon?: SvgSource
-
-  /** Текст для отображения */
-  label: string
-
-  /** Компонент бейджа **/
-  badge?: ReactNode
-
-  /** Индекс этой табы **/
+export interface TabItemProps
+  extends Omit<TabItemData, 'key'>, Pick<ViewProps, 'style'> {
+  tabKey: string
   index: number
-
-  /** Обработчик нажатия на кнопку */
-  onPress: (index: number) => void
-
-  /** Признак доступности компонента */
-  disabled?: boolean
-
-  /** Признак активен ли компонент */
   active?: boolean
-
-  onLayout?: ViewProps['onLayout']
+  disabled?: boolean
+  equalWidth?: number
+  onMeasure?: OnTabMeasure
+  onLayout?: (key: string, event: LayoutChangeEvent) => void
+  onPress: (index: number) => void
 }
 
-// Часть навигационного компонента Tabs
-// @see https://www.figma.com/design/4TYeki0MDLhfPGJstbIicf/UI-kit-PrimeFace-(DS)?node-id=888-13076&t=hIQjdrqPKK8BWYev-4
-//
+/**
+ * Кнопка вкладки внутри Tabs
+ * @see https://www.figma.com/design/Q1BWgZ7zoV5UzlBOnjW0cM/UI-Kit--DS--v2.1?node-id=884-7248
+ */
 export const TabItem = memo<TabItemProps>(
-  ({ Icon, label, badge, index, onPress, disabled, active, onLayout }) => {
+  ({
+    tabKey,
+    equalWidth,
+    Icon,
+    label,
+    badge,
+    index,
+    onPress,
+    disabled = false,
+    active = false,
+    accessibilityLabel,
+    onLayout,
+    onMeasure,
+    testID,
+    style,
+  }) => {
     return (
       <Pressable
-        accessibilityRole='button'
+        accessible
+        accessibilityLabel={accessibilityLabel ?? label}
+        accessibilityRole='tab'
+        accessibilityState={{ selected: active, disabled }}
         disabled={disabled}
-        testID={TestId.Container + index}
-        onLayout={onLayout}
-        onPress={() => onPress(index)}
+        style={({ pressed }) => [
+          styles.container,
+          pressed && styles.pressedContainer,
+          active && styles.activeContainer,
+          disabled && styles.disabledContainer,
+          equalWidth !== undefined && styles.equalWidth(equalWidth),
+          style,
+        ]}
+        testID={testID ?? TestId.Container + index}
+        onLayout={(event) => onLayout?.(tabKey, event)}
+        onPress={() => {
+          if (!active) onPress(index)
+        }}
       >
         {({ pressed }) => (
-          <View
-            style={[
-              styles.container,
-              pressed && styles.pressedContainer,
-              active && styles.activeContainer,
-              disabled && styles.disabledContainer,
-            ]}
-          >
-            {Icon ? (
-              <SvgUniversal
-                {...styles.icon}
-                source={Icon}
-                uniProps={({ theme }) => ({
-                  color: disabled
-                    ? theme.Button.Disabled.disabledButtonTextColor
-                    : pressed
-                      ? theme.Panel.TabView.tabviewHeaderHoverTextColor
-                      : active
-                        ? theme.Panel.TabView.tabviewHeaderActiveTextColor
-                        : theme.Panel.TabView.tabviewHeaderTextColor,
-                })}
-              />
-            ) : null}
-            <Text
-              numberOfLines={1}
-              style={[
-                styles.text,
-                active && styles.activeText,
-                pressed && styles.pressedText,
-                disabled && styles.disabledText,
-              ]}
-            >
-              {label}
-            </Text>
-            {badge}
-          </View>
+          <TabItemContent
+            Icon={Icon}
+            badge={badge}
+            disabled={disabled}
+            isActive={active}
+            isPressed={pressed}
+            label={label}
+            onBadgeLayout={({ nativeEvent }) =>
+              onMeasure?.(tabKey, 'badge', nativeEvent.layout.width)
+            }
+          />
         )}
       </Pressable>
     )
   }
 )
-
-const styles = StyleSheet.create(({ theme, typography, fonts }) => ({
-  container: {
-    alignItems: 'center',
-    flexDirection: 'row',
-
-    height:
-      theme.Misc.Badge.badgeHeight +
-      theme.Panel.TabView.tabviewHeaderPaddingTopBottom * 2,
-    gap: theme.General.inlineSpacing,
-    paddingHorizontal: theme.Panel.TabView.tabviewHeaderPaddingLeftRight,
-    paddingVertical: theme.Panel.TabView.tabviewHeaderPaddingTopBottom,
-
-    backgroundColor: theme.Panel.TabView.tabviewHeaderBg,
-  },
-  pressedContainer: {
-    backgroundColor: theme.Panel.TabView.tabviewHeaderHoverBg,
-  },
-  activeContainer: {
-    backgroundColor: theme.Panel.TabView.tabviewHeaderActiveBg,
-  },
-  disabledContainer: { opacity: 0.6, mixBlendMode: 'luminosity' },
-  icon: {
-    width: theme.Menu.Item.menuitemSubmenuIconFontSize,
-    height: theme.Menu.Item.menuitemSubmenuIconFontSize,
-  },
-  text: {
-    fontFamily: fonts.primary,
-    fontSize: typography.Size['text-base'],
-    verticalAlign: 'middle',
-    includeFontPadding: false,
-
-    color: theme.Panel.TabView.tabviewHeaderTextColor,
-  },
-  pressedText: { color: theme.Panel.TabView.tabviewHeaderHoverTextColor },
-  activeText: { color: theme.Panel.TabView.tabviewHeaderActiveTextColor },
-  disabledText: { color: theme.Button.Disabled.disabledButtonTextColor },
-}))
 
 export enum TestId {
   Container = 'TabItem_Container',

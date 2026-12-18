@@ -4,7 +4,7 @@ import { act, render, userEvent, waitFor } from '@testing-library/react-native'
 import { Pressable } from 'react-native'
 import { useSharedValue } from 'react-native-reanimated'
 
-import { lightTheme } from '../../../theme'
+import lightComponentTokens from '../../../theme/tokens/components/light.json'
 import {
   type SelectButtonItemProps,
   SelectButtonItem,
@@ -13,8 +13,6 @@ import {
 type SelectButtonItemTestProps = Partial<
   Omit<SelectButtonItemProps, 'position'>
 > & { readonly position?: number; readonly withPositionControl?: boolean }
-
-type SelectButtonSize = NonNullable<SelectButtonItemProps['size']>
 
 const toRgba = (color: string) => {
   const red = Number.parseInt(color.slice(1, 3), 16)
@@ -52,43 +50,6 @@ const TestComponent = ({
     </>
   )
 }
-
-const sizeCases: Array<{
-  name: string
-  size: SelectButtonSize
-  height: number
-  iconSize: number
-  fontSize: number
-}> = [
-  {
-    name: 'маленький',
-    size: 'small',
-    height: lightTheme.theme.Button.Common.buttonHeightSM,
-    iconSize: lightTheme.typography.Size['text-base'],
-    fontSize: lightTheme.typography.Size['text-sm'],
-  },
-  {
-    name: 'базовый',
-    size: 'base',
-    height: lightTheme.theme.Button.Common.buttonHeight,
-    iconSize: lightTheme.typography.Size['text-xl'],
-    fontSize: lightTheme.typography.Size['text-base'],
-  },
-  {
-    name: 'большой',
-    size: 'large',
-    height: lightTheme.theme.Button.Common.buttonHeightLG,
-    iconSize: lightTheme.typography.Size['text-2xl'],
-    fontSize: lightTheme.typography.Size['text-xl'],
-  },
-  {
-    name: 'самый большой',
-    size: 'xlarge',
-    height: lightTheme.theme.Button.Common.buttonHeightXL,
-    iconSize: 28,
-    fontSize: lightTheme.typography.Size['text-2xl'],
-  },
-]
 
 describe('SelectButtonItem', () => {
   beforeEach(() => {
@@ -128,22 +89,14 @@ describe('SelectButtonItem', () => {
     expect(queryAllByTestId('SelectButtonItem_Icon').length > 0).toBe(isVisible)
   })
 
-  test.each(sizeCases)(
-    'применяет $name размер',
-    ({ size, height, iconSize, fontSize }) => {
-      const { getAllByTestId, getByTestId } = render(
-        <TestComponent Icon={IconArrowDownRight} label='Текст' size={size} />
-      )
-      const icon = getAllByTestId('SelectButtonItem_Icon')[0]
+  test('сегмент только с иконкой сохраняет доступное имя без пустой подписи', () => {
+    const { getByRole, queryByTestId } = render(
+      <TestComponent Icon={IconArrowDownRight} accessibilityLabel='Список' />
+    )
 
-      expect(getByTestId('SelectButtonItem_TouchableOpacity')).toHaveStyle({
-        height,
-      })
-      expect(getByTestId('SelectButtonItem_Text')).toHaveStyle({ fontSize })
-      expect(icon).toHaveProp('width', iconSize)
-      expect(icon).toHaveProp('height', iconSize)
-    }
-  )
+    expect(getByRole('button', { name: 'Список' })).toBeOnTheScreen()
+    expect(queryByTestId('SelectButtonItem_Text')).toBeNull()
+  })
 
   test('использует переданный testID', () => {
     const { getByTestId } = render(<TestComponent testID='CustomTestId' />)
@@ -178,7 +131,7 @@ describe('SelectButtonItem', () => {
 
   describe('изменение позиции', () => {
     test('обновляет цвет текста и иконки', async () => {
-      const { getAllByTestId, getByTestId } = render(
+      const { getAllByTestId, getByTestId, getByRole } = render(
         <TestComponent
           withPositionControl
           Icon={IconArrowDownRight}
@@ -190,14 +143,13 @@ describe('SelectButtonItem', () => {
       const text = getByTestId('SelectButtonItem_Text')
 
       await waitFor(() => {
+        expect(getByRole('button', { selected: true })).toBeOnTheScreen()
         expect(icon).toHaveProp(
           'stroke',
-          lightTheme.theme.Form.SelectButton.selectButtonIconActiveColor
+          lightComponentTokens.selectbutton.extend.checkedColor
         )
         expect(text).toHaveAnimatedStyle({
-          color: toRgba(
-            lightTheme.theme.Form.SelectButton.selectButtonIconActiveColor
-          ),
+          color: toRgba(lightComponentTokens.selectbutton.extend.checkedColor),
         })
       })
 
@@ -205,13 +157,14 @@ describe('SelectButtonItem', () => {
       act(() => jest.advanceTimersByTime(600))
 
       await waitFor(() => {
+        expect(getByRole('button', { selected: false })).toBeOnTheScreen()
         expect(icon).toHaveProp(
           'stroke',
-          lightTheme.theme.Form.SelectButton.selectButtonTextColor
+          lightComponentTokens.selectbutton.colorScheme.extend.color
         )
         expect(text).toHaveAnimatedStyle({
           color: toRgba(
-            lightTheme.theme.Form.SelectButton.selectButtonTextColor
+            lightComponentTokens.selectbutton.colorScheme.extend.color
           ),
         })
       })

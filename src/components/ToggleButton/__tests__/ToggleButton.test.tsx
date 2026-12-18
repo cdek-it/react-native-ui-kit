@@ -1,5 +1,6 @@
 import { IconArrowDownRight } from '@tabler/icons-react-native'
 import { render, userEvent } from '@testing-library/react-native'
+import { View } from 'react-native'
 
 import {
   ToggleButton,
@@ -10,94 +11,114 @@ import {
 describe('ToggleButton', () => {
   const defaultProps: ToggleButtonProps = { onPress: jest.fn() }
 
-  describe('snapshots', () => {
-    const snapshotCases: Array<[string, Partial<ToggleButtonProps>]> = [
-      ['default', {}],
-      [
-        'checked = true, disabled = false, iconOnly = false, size = xlarge, with style, with Icon',
-        {
-          checked: true,
-          disabled: false,
-          iconOnly: false,
-          size: 'xlarge',
-          style: { margin: 10 },
-          Icon: IconArrowDownRight,
-        },
-      ],
-      [
-        'checked = false, disabled = true, iconOnly = false, size = large, with Icon, with label',
-        {
-          checked: false,
-          disabled: true,
-          iconOnly: false,
-          size: 'large',
-          Icon: IconArrowDownRight,
-          label: 'ButtonToggle',
-        },
-      ],
-      [
-        'checked = false, disabled = false, iconOnly = true, size = base, with Icon, with label',
-        {
-          checked: false,
-          disabled: false,
-          iconOnly: true,
-          size: 'base',
-          Icon: IconArrowDownRight,
-          label: 'ButtonToggle',
-        },
-      ],
-      [
-        'checked = false, disabled = false, iconOnly = false, size = small, with Icon, with label, iconPos = left',
-        {
-          checked: false,
-          disabled: false,
-          iconOnly: false,
-          size: 'small',
-          Icon: IconArrowDownRight,
-          label: 'ButtonToggle',
-          iconPos: 'left',
-        },
-      ],
-      [
-        'checked = false, disabled = false, iconOnly = false, size = small, with Icon, with label, iconPos = right',
-        {
-          checked: false,
-          disabled: false,
-          iconOnly: false,
-          size: 'small',
-          Icon: IconArrowDownRight,
-          label: 'ButtonToggle',
-          iconPos: 'right',
-        },
-      ],
-      [
-        'checked = false, disabled = false, iconOnly = true, size = base, with PNG Icon',
-        {
-          checked: false,
-          disabled: false,
-          iconOnly: true,
-          size: 'base',
-          Image: require('../hotels.png'),
-        },
-      ],
-    ]
+  test('после нажатия ждёт новое значение checked от родителя', async () => {
+    const onPress = jest.fn()
+    const user = userEvent.setup()
+    const { getByRole, rerender } = render(
+      <ToggleButton label='В наличии' onPress={onPress} />
+    )
 
-    beforeAll(() => {
-      jest.mock(
-        'react-native/Libraries/Components/Pressable/Pressable',
-        () => ({ default: 'Pressable' })
+    const button = () => getByRole('togglebutton', { name: 'В наличии' })
+
+    expect(button()).toHaveProp(
+      'accessibilityState',
+      expect.objectContaining({ checked: false })
+    )
+
+    await user.press(button())
+
+    expect(onPress).toHaveBeenCalledOnce()
+    expect(button()).toHaveProp(
+      'accessibilityState',
+      expect.objectContaining({ checked: false })
+    )
+
+    rerender(<ToggleButton checked label='В наличии' onPress={onPress} />)
+
+    expect(button()).toHaveProp(
+      'accessibilityState',
+      expect.objectContaining({ checked: true })
+    )
+  })
+
+  test('при блокировке сохраняет значение и доступное имя', () => {
+    const { getByRole } = render(
+      <ToggleButton {...defaultProps} checked disabled label='Со скидкой' />
+    )
+    const button = getByRole('togglebutton', { name: 'Со скидкой' })
+
+    expect(button).toBeDisabled()
+    expect(button).toHaveProp(
+      'accessibilityState',
+      expect.objectContaining({ checked: true })
+    )
+  })
+
+  test('в режиме только с иконкой скрывает текст и сохраняет доступное имя', () => {
+    const { getByRole, queryByText } = render(
+      <ToggleButton
+        {...defaultProps}
+        iconOnly
+        Icon={IconArrowDownRight}
+        accessibilityLabel='Избранное'
+        label='Скрытая подпись'
+      />
+    )
+
+    expect(getByRole('togglebutton', { name: 'Избранное' })).toBeOnTheScreen()
+    expect(queryByText('Скрытая подпись')).toBeNull()
+  })
+
+  test.each(['left', 'right'] as const)(
+    'показывает изображение рядом с подписью при iconPos=%s',
+    (iconPos) => {
+      const { getByTestId, getByText } = render(
+        <ToggleButton
+          {...defaultProps}
+          Image={1}
+          iconPos={iconPos}
+          label='Отели'
+        />
       )
-    })
 
-    afterAll(() => {
-      jest.unmock('react-native/Libraries/Components/Pressable/Pressable')
-    })
+      expect(
+        getByTestId(ToggleButtonTestId.icon, { includeHiddenElements: true })
+      ).toBeOnTheScreen()
+      expect(getByText('Отели')).toBeOnTheScreen()
+    }
+  )
 
-    test.each(snapshotCases)('%s', (_, props) => {
-      const { toJSON } = render(<ToggleButton {...defaultProps} {...props} />)
+  test('при iconPos=null оставляет только подпись', () => {
+    const { queryByTestId, getByText } = render(
+      <ToggleButton
+        {...defaultProps}
+        Icon={IconArrowDownRight}
+        iconPos={null}
+        label='Маршрут'
+      />
+    )
 
-      expect(toJSON()).toMatchSnapshot()
-    })
+    expect(
+      queryByTestId(ToggleButtonTestId.icon, { includeHiddenElements: true })
+    ).toBeNull()
+    expect(getByText('Маршрут')).toBeOnTheScreen()
+  })
+
+  test('сохраняет переданную роль и дополнительные поля доступности', () => {
+    const { getByRole } = render(
+      <ToggleButton
+        {...defaultProps}
+        checked
+        accessibilityRole='button'
+        accessibilityState={{ busy: true }}
+        label='В наличии'
+      />
+    )
+
+    expect(getByRole('button', { busy: true })).toHaveProp(
+      'accessibilityState',
+      expect.objectContaining({ checked: true })
+    )
   })
 
   test('should render PNG Icon as Image', () => {
@@ -108,7 +129,9 @@ describe('ToggleButton', () => {
         Image={require('../hotels.png')}
       />
     )
-    const icon = getByTestId(ToggleButtonTestId.icon)
+    const icon = getByTestId(ToggleButtonTestId.icon, {
+      includeHiddenElements: true,
+    })
 
     expect(icon.type).toBe('Image')
   })
@@ -133,7 +156,9 @@ describe('ToggleButton', () => {
           Icon={{ uri: 'https://example.com/icon.svg' }}
         />
       )
-      const icon = await findByTestId(ToggleButtonTestId.icon)
+      const icon = await findByTestId(ToggleButtonTestId.icon, {
+        includeHiddenElements: true,
+      })
 
       expect(icon.type).toBe('RNSVGSvgView')
     } finally {
@@ -151,7 +176,9 @@ describe('ToggleButton', () => {
         }}
       />
     )
-    const icon = getByTestId(ToggleButtonTestId.icon)
+    const icon = getByTestId(ToggleButtonTestId.icon, {
+      includeHiddenElements: true,
+    })
 
     expect(icon.type).toBe('RNSVGSvgView')
   })
@@ -164,7 +191,9 @@ describe('ToggleButton', () => {
         Image={{ uri: 'https://example.com/icon.png' }}
       />
     )
-    const icon = getByTestId(ToggleButtonTestId.icon)
+    const icon = getByTestId(ToggleButtonTestId.icon, {
+      includeHiddenElements: true,
+    })
 
     expect(icon.type).toBe('Image')
   })
@@ -173,9 +202,46 @@ describe('ToggleButton', () => {
     const { getByTestId } = render(
       <ToggleButton {...defaultProps} iconOnly Image={1} />
     )
-    const icon = getByTestId(ToggleButtonTestId.icon)
+    const icon = getByTestId(ToggleButtonTestId.icon, {
+      includeHiddenElements: true,
+    })
 
     expect(icon.type).toBe('Image')
+  })
+
+  test('исключает декоративную иконку из доступности даже без подписи кнопки', () => {
+    const Icon = () => (
+      <View
+        accessible
+        accessibilityLabel='Сохранить'
+        accessibilityRole='image'
+        testID='CustomIcon'
+      />
+    )
+    const { getByTestId, queryByRole } = render(
+      <ToggleButton Icon={Icon} onPress={jest.fn()} />
+    )
+
+    expect(queryByRole('image', { name: 'Сохранить' })).toBeNull()
+    expect(
+      getByTestId('CustomIcon', { includeHiddenElements: true })
+    ).toBeOnTheScreen()
+  })
+
+  test('использует accessibilityLabel как имя кнопки с одной иконкой', () => {
+    const { getByRole, queryByText } = render(
+      <ToggleButton
+        {...defaultProps}
+        iconOnly
+        Icon={IconArrowDownRight}
+        accessibilityLabel='Сохранить'
+        accessibilityRole='button'
+        label='Подпись'
+      />
+    )
+
+    expect(getByRole('button', { name: 'Сохранить' })).toBeVisible()
+    expect(queryByText('Подпись')).toBeNull()
   })
 
   test('should handle press', async () => {

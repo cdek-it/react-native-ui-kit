@@ -1,43 +1,31 @@
-# Test Authoring
+# Test authoring
 
-Read this reference when creating or changing test cases, render helpers,
-selectors, accessibility assertions, snapshots, public types, or test names.
+## Cases and placement
 
-## Placement And Helpers
+Use `src/components/<Component>/__tests__/`. Keep still-supported legacy
+coverage. Remove obsolete cases for intentionally removed behavior.
 
-Place component tests in `src/components/<Component>/__tests__/`. Keep helpers
-local until more than one suite shares the setup. Create the smallest useful
-render helper and add only providers required by the subject or behavior.
+- `<Component>.test.tsx` for behavior, `<Component>.accessibility.test.tsx` for
+  distinct accessibility contracts. Repeat interactions only to prove different
+  outcomes.
+- Split `.timers.test.tsx` or `.animation.test.tsx` when setup differs.
+- Keep render helpers local until shared. Include only required providers.
+  Default callbacks to `jest.fn()` in the helper. Name mocks in tests that
+  assert them.
 
-Put default callbacks as `jest.fn()` inside the helper. Create named mocks only
-inside tests that assert them.
+## Observable behavior
 
-## Names, Selectors, And Interactions
-
-Name `describe` after the public component or hook. Write Russian test names as
-behavior plus condition. Avoid generic, numbered, or implementation-only names.
-Give every `test.each` case a readable `name` and include `$name` in the title.
-
-Prefer selectors in this order: role or accessible name, visible text or label,
-then `testID`. Reserve `testID` for layout, animation infrastructure, or an
-element without a practical user-visible selector. Follow the root `AGENTS.md`
-for `testID` format and migration.
-
-Use `userEvent` for modeled user actions and `fireEvent` for native events such
-as `layout`. Assert observable behavior, not internal hook state.
-
-## Controlled Props And Public Types
-
-For a controlled prop, assert that interaction emits the callback without
-changing the UI. Rerender with the new prop before asserting the updated state.
-
-Keep compile-time assertions out of Jest. Use `@ts-expect-error` only in a
-dedicated CI type-test setup; otherwise validate public declarations through the
-normal build.
-
-## Snapshots
-
-Snapshot only small, stable output whose complete structure is the behavior.
-Prefer explicit assertions for interaction, state, accessibility, layout, and
-animations. Update snapshots only for intentional UI changes. Do not snapshot
-mocked child trees, large style objects, or ordinary prop forwarding.
+- Name `describe` after the public component or hook. Write Russian test names
+  as behavior plus condition. Give `test.each` cases a readable `name` and
+  include `$name` in the title.
+- Prefer role or accessible name, then visible text or label. Reserve `testID`
+  for layout, animation infrastructure or elements without practical user-facing
+  selectors.
+- Use `userEvent` for modeled actions and `fireEvent` for native events like
+  `layout`. Assert rendered data, presence, callbacks, refs, hook results or
+  accessibility. For controlled props verify the callback and unchanged UI, then
+  `rerender` with the new prop and verify the transition.
+- Replace invalidated visual snapshots with behavioral assertions. Only add
+  snapshots on explicit request when clearer assertions are impractical. Avoid
+  static style, dimension, color and token assertions. For animated progress use
+  [async lifecycle](timers-and-async.md).

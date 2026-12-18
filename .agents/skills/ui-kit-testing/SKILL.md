@@ -1,39 +1,28 @@
 ---
 name: ui-kit-testing
-description: >
-  Write or refactor React Native Prime UI Kit Jest and RNTL tests for
-  components, hooks, controlled behavior, timers, animations, snapshots,
-  accessibility, and public TypeScript contracts. Do not use for whole-suite
-  audits
+description:
+  Write or refactor focused UI Kit Jest/RNTL tests or check public TypeScript
+  declarations.
 ---
 
 # UI Kit Testing
 
-Test observable behavior with the smallest environment that exercises the real
-public contract. Confirm the repository is `react-native-prime-ui-kit`, then
-inspect the implementation and nearest tests before choosing helpers or mocks.
+## Runtime behavior
 
-## Workflow
+Run existing focused tests first when extending a component. Derive cases from
+agreed behavior and consumer docs. If cases are unspecified, state the cases and
+assumptions, then proceed. Check nearby tests and Jest setup.
 
-1. Search existing tests and Jest setup before adding a helper, mock, provider,
-   timer utility, or console suppression
-2. Load only the references required by the test:
-   - test cases, render helpers, selectors, accessibility, snapshots, types, or
-     naming: `references/test-authoring.md`
-   - child, external, native, animated, or console mocks:
-     `references/mocks-and-native-ui.md`
-   - timers, debounce, animations, delayed updates, or manual promises:
-     `references/timers-and-async.md`
-3. Add only providers and mocks required by the behavior under test. Prefer
-   public UI, props, callbacks, refs, and hook results over implementation
-   details
-4. If the user requests tests without cases, derive a concise behavioral set
-   from the public contract, state the cases and assumptions, and implement them
-   directly. Ask one question only when an unresolved choice would change the
-   public contract
-5. Before finishing, remove avoidable mocks, oversized helpers, redundant waits,
-   and assertions that do not prove the public contract
+- [Test authoring](references/test-authoring.md) for placement, interactions,
+  selectors and assertions.
+- [Mocks](references/mocks-and-native-ui.md) only for mocks or console noise.
+- [Async lifecycle](references/timers-and-async.md) for timers, debounce,
+  animations, delayed updates or manual promises.
 
-## Verification
+Run focused Jest per `AGENTS.md`. Remove redundant waits, mocks and setup.
 
-Run focused Jest and the applicable build or lint checks from `AGENTS.md`.
+## Public types
+
+Use `yarn build` for declarations and token access. It excludes `__tests__`.
+Jest does not typecheck. Use `@ts-expect-error` only with a dedicated CI type
+test. To check stories or test-file types use `yarn tsc --noEmit`.

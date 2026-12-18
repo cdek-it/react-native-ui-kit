@@ -1,23 +1,11 @@
-# Timers And Async Lifecycle
+# Timers and async lifecycle
 
-Read this reference when implementation or tests include `setTimeout`,
-`setInterval`, debounce, animations, delayed state updates, polling, retries, or
-manually controlled promises.
-
-Common causes of hanging work or post-test updates:
-
-- a component starts a timer or animation without cleanup
-- a hook schedules a delayed state update after unmount
-- fake timers are enabled but pending work is never advanced or cleared
-- a manually controlled promise remains unresolved after the scenario
-
-Fix implementation cleanup when production code owns the timer or animation. Use
-fake timers only when the test needs explicit timer control; otherwise prefer
-observable UI waits with `findBy*` or `waitFor(...)`. Advance only the expected
-work, unmount before cleanup assertions, and restore real timers.
-
-For Reanimated behavior, assert public animated styles with
-`toHaveAnimatedStyle` and wait for the expected value. Do not assert private
-animation objects or broadly suppress timer and `act(...)` warnings. Treat such
-warnings as real until their exact third-party or test-environment source is
-identified.
+- Prefer `findBy*` or `waitFor` for observable updates. Use fake timers when
+  controlling time matters. Advance expected work only, settle manual promises
+  and restore real timers.
+- For leaks or post-test updates, check delayed state changes, intervals and
+  animation cleanup. Unmount before asserting cleanup. Fix production-owned
+  cleanup at its source when authorized.
+- For Reanimated progress wait for the public value with `toHaveAnimatedStyle`.
+  Avoid private animation objects. Trace timer and `act(...)` warnings before
+  considering [noise filtering](mocks-and-native-ui.md).

@@ -1,22 +1,13 @@
-# Knowledge Duplication And Component Ownership
+# Duplication and ownership
 
-Read this card when the scope repeats public behavior or theme rules, introduces
-competing names, or moves behavior across components and utilities.
+Search the actual rule and consumers. Check for conflicting public behavior,
+controlled state, accessibility, validation or token mapping across code, tests,
+stories and docs.
 
-## Knowledge Duplication
+Look for constants forced to change together, generic helpers making component
+decisions, imports into sibling internals, unrelated UI behavior in shared
+services and types erasing meaningful states.
 
-Look for the same public contract, controlled-state rule, accessibility rule,
-token mapping, or validation in more than one owner; constants that must change
-together; and code, tests, stories, or docs that disagree on one rule.
-
-Do not flag repeated syntax, small local setup, intentionally independent
-components, or duplication safer than a premature shared abstraction.
-
-## Ownership
-
-Look for design-system decisions in generic utilities, one component reaching
-into another component's internals, shared services accumulating unrelated UI
-behavior, and types that erase meaningful public states or invariants.
-
-Search the exact rule and consumers before reporting. Name the single component,
-hook, theme, or public boundary that should own the knowledge.
+Name the component, hook, theme or public boundary that owns the rule. Allow
+repeated syntax, independent decisions and local setup where sharing would add
+coupling.
