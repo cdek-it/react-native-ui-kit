@@ -1,9 +1,5 @@
-import { memo, useEffect, useState } from 'react'
-import {
-  AccessibilityInfo,
-  type AccessibilityProps,
-  type ViewProps,
-} from 'react-native'
+import { memo, useEffect } from 'react'
+import type { AccessibilityProps, ViewProps } from 'react-native'
 import Animated, {
   cancelAnimation,
   Easing,
@@ -18,6 +14,8 @@ import Animated, {
 import Svg, { Circle } from 'react-native-svg'
 
 import { StyleSheet } from 'react-native-unistyles'
+
+import { useReduceMotion } from '../../hooks/useReduceMotion'
 
 const AnimatedSvg = Animated.createAnimatedComponent(Svg)
 const AnimatedCircle = Animated.createAnimatedComponent(Circle)
@@ -86,7 +84,7 @@ export const ProgressSpinnerBase = memo<ProgressSpinnerBaseProps>(
     accessibilityState,
     ...rest
   }) => {
-    const [reduceMotion, setReduceMotion] = useState(false)
+    const reduceMotion = useReduceMotion()
     const circleAnimation = useSharedValue(0)
     const containerAnimation = useSharedValue(0)
 
@@ -119,35 +117,6 @@ export const ProgressSpinnerBase = memo<ProgressSpinnerBaseProps>(
             [0, -(0.3 * circleLength), -circleLength + 2]
           ),
     }))
-
-    useEffect(() => {
-      let mounted = true
-      let eventReceived = false
-      const subscription = AccessibilityInfo.addEventListener(
-        'reduceMotionChanged',
-        (enabled) => {
-          eventReceived = true
-
-          if (mounted) {
-            setReduceMotion(enabled)
-          }
-        }
-      )
-      AccessibilityInfo.isReduceMotionEnabled()
-        .then((enabled) => {
-          if (mounted && !eventReceived) {
-            setReduceMotion(enabled)
-          }
-        })
-        .catch(() => {
-          // При неудаче запроса сохраняем текущее состояние анимации.
-        })
-
-      return () => {
-        mounted = false
-        subscription.remove()
-      }
-    }, [])
 
     useEffect(() => {
       circleAnimation.value = reduceMotion ? 0.5 : 0

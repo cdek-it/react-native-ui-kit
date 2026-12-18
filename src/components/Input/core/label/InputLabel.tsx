@@ -2,13 +2,15 @@ import { IconInfoCircle } from '@tabler/icons-react-native'
 import { Pressable, Text, View, type TextInputProps } from 'react-native'
 import Animated from 'react-native-reanimated'
 
-import { SvgUniversal } from '../../../utils/SvgUniversal'
+import { SvgUniversal } from '../../../../utils/SvgUniversal'
 
-import { inputStrings } from './strings'
+import { useInputFontScale } from '../../shared/useInputFontScale'
+import { inputStrings } from '../strings'
+import { styles as fieldStyles } from '../styles'
+import type { InputLabelInfo } from '../types'
+
 import { styles } from './styles'
-import type { InputLabelInfo } from './types'
 import type { useFloatingLabel } from './useFloatingLabel'
-import { useInputFontScale } from './useInputFontScale'
 
 interface InputLabelProps extends Pick<
   TextInputProps,
@@ -45,21 +47,18 @@ export const InputLabel = ({
       {floating ? (
         <>
           {isRequired ? (
-            <Animated.Text
+            <Text
               {...textProps}
               accessibilityElementsHidden
               accessible={false}
               importantForAccessibility='no-hide-descendants'
               pointerEvents='none'
-              style={[
-                styles.floatText(isDanger, true),
-                floating.animatedTextStyle,
-              ]}
+              style={[styles.floatText(isDanger, true), floating.textStyle]}
             >
               *
-            </Animated.Text>
+            </Text>
           ) : null}
-          <Animated.Text
+          <Text
             {...textProps}
             accessibilityElementsHidden
             accessible={false}
@@ -67,10 +66,10 @@ export const InputLabel = ({
             importantForAccessibility='no-hide-descendants'
             numberOfLines={1}
             pointerEvents='none'
-            style={[styles.floatText(isDanger), floating.animatedTextStyle]}
+            style={[styles.floatText(isDanger), floating.textStyle]}
           >
             {label}
-          </Animated.Text>
+          </Text>
         </>
       ) : (
         <>
@@ -130,10 +129,10 @@ export const InputLabel = ({
           {
             left: floating.inputStyle.paddingHorizontal,
             right: hasActions
-              ? styles.inputWithActions.paddingRight
+              ? fieldStyles.inputWithActions.paddingRight
               : floating.inputStyle.paddingHorizontal,
           },
-          floating.animatedContainerStyle,
+          floating.containerStyle,
         ]}
         testID={testID}
       >

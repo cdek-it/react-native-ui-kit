@@ -1,21 +1,19 @@
-import { useMemo, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { Pressable, View } from 'react-native'
 
 import { useMakeTestId } from '../../../hooks/useMakeTestId'
 import { CaptionSeverity } from '../../CaptionSeverity'
-import { InputGroupAddon } from '../InputGroup/InputGroupAddon'
+import { useInputFontScale } from '../shared/useInputFontScale'
+import { useInputTextController } from '../shared/useInputTextController'
 
 import { InputControl } from './InputControl'
-import { InputGroupContext } from './InputGroupContext'
-import { InputLabel } from './InputLabel'
+import { InputLabel } from './label/InputLabel'
 import { styles } from './styles'
 import type {
   InputLabelProps,
   InputNativeProps,
   InputVisualVariant,
 } from './types'
-import { useInputFontScale } from './useInputFontScale'
-import { useInputTextController } from './useInputTextController'
 
 type InputFieldProps = InputNativeProps &
   InputLabelProps & {
@@ -24,16 +22,6 @@ type InputFieldProps = InputNativeProps &
     readonly rightAddon?: ReactNode
     readonly renderTrailingAction?: (variant: InputVisualVariant) => ReactNode
   }
-
-const addonContent = (node: ReactNode) => {
-  if (node === '') return null
-
-  return typeof node === 'string' || typeof node === 'number' ? (
-    <InputGroupAddon>{node}</InputGroupAddon>
-  ) : (
-    node
-  )
-}
 
 const captionContent = (node: ReactNode) => {
   if (node === '') return null
@@ -99,14 +87,6 @@ export const InputField = ({
   const labelText = floatLabel ?? label
   const danger = state === 'danger'
   const { makeTestId } = useMakeTestId(testID)
-  const leftContext = useMemo(
-    () => ({ disabled, size, state, position: 'left' as const }),
-    [disabled, size, state]
-  )
-  const rightContext = useMemo(
-    () => ({ disabled, size, state, position: 'right' as const }),
-    [disabled, size, state]
-  )
 
   return (
     <View style={[styles.root, style]}>
@@ -135,20 +115,19 @@ export const InputField = ({
             isDanger: danger,
             disabled,
           }),
-          floating && styles.floatingFrame(fontScale),
+          floating && styles.floatingFrame,
         ]}
         testID={makeTestId('Frame')}
         onPress={controller.focus}
       >
         <View style={[styles.frameClip, floating && styles.floatingFrameClip]}>
-          <InputGroupContext.Provider value={leftContext}>
-            {addonContent(leftAddon)}
-          </InputGroupContext.Provider>
+          {leftAddon}
           <InputControl
             clearButtonAccessibilityLabel={clearButtonAccessibilityLabel}
             clearable={clearable}
             controller={controller}
             disabled={disabled}
+            fontScale={fontScale}
             inputStyle={inputStyle}
             isDanger={danger}
             isEditable={isEditable}
@@ -161,9 +140,7 @@ export const InputField = ({
             trailingAction={renderTrailingAction?.(variant)}
             variant={variant}
           />
-          <InputGroupContext.Provider value={rightContext}>
-            {addonContent(rightAddon)}
-          </InputGroupContext.Provider>
+          {rightAddon}
         </View>
       </Pressable>
       {captionContent(caption)}

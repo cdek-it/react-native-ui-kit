@@ -3,8 +3,8 @@ import { Pressable, Text, TextInput, View } from 'react-native'
 import Animated from 'react-native-reanimated'
 
 import { useMakeTestId } from '../../../../hooks/useMakeTestId'
-import { useInputTextController } from '../../core/useInputTextController'
-import { usePlaceholderLayout } from '../../core/usePlaceholderLayout'
+import { useInputTextController } from '../../shared/useInputTextController'
+import { usePlaceholderLayout } from '../../shared/usePlaceholderLayout'
 
 import { InputTextRightContent } from './InputTextRightContent'
 import { InputTextBaseTestId } from './testIds'

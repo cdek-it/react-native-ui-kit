@@ -46,6 +46,33 @@ const IndexWithError = () => {
   )
 }
 
+const PlaceholderExample = () => (
+  <View style={overviewStyles.section}>
+    <View style={overviewStyles.sectionHeader}>
+      <Title accessibilityRole='header' level='h4'>
+        Бегущая строка
+      </Title>
+      <Body paragraph size='base' style={overviewStyles.note}>
+        Длинная подсказка прокручивается до конца, плавно исчезает и снова
+        появляется с начала строки.
+      </Body>
+    </View>
+    <View style={overviewStyles.examples}>
+      <InputText label='Номер заказа' placeholder='Например, 12345678' />
+      <View style={overviewStyles.section}>
+        <InputText
+          label='Поиск отправления'
+          placeholder='Введите номер накладной, номер заказа или телефон получателя'
+        />
+        <Body paragraph size='base' style={overviewStyles.note}>
+          Введите текст в поле поиска, затем очистите его. Подсказка снова
+          начнёт двигаться.
+        </Body>
+      </View>
+    </View>
+  </View>
+)
+
 export const InputTextOverview = ({
   tooltipText,
 }: {
@@ -71,6 +98,8 @@ export const InputTextOverview = ({
             краям поля, а <StoryLink to='Password' /> скрывает введённый текст.
           </Body>
         </View>
+
+        <PlaceholderExample />
 
         <View style={overviewStyles.section}>
           <Title accessibilityRole='header' level='h4'>

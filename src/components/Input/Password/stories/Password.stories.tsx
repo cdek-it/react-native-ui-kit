@@ -28,7 +28,7 @@ type StoryArgs = InputLabelStoryArgs<PasswordProps> & {
 
 const meta: InputStoryMeta<PasswordProps, StoryArgs> = {
   title: 'Form Input/Password',
-  tags: ['version:2.0', 'design:pending'],
+  tags: ['version:2.0'],
   component: Password,
   args: {
     onChangeText: action('onChangeText'),

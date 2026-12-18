@@ -65,6 +65,27 @@ describe('Tabs', () => {
     expect(onChange).not.toHaveBeenCalled()
   })
 
+  test('игнорирует отключённую вкладку и сохраняет индексы доступных вкладок', async () => {
+    const onChange = jest.fn()
+    const tabs = [
+      items[0],
+      { key: 'drafts', label: 'Черновики', disabled: true },
+      items[1],
+    ]
+    const screen = render(
+      <Tabs activeIndex={0} items={tabs} onChange={onChange} />
+    )
+    const user = userEvent.setup()
+
+    await user.press(screen.getByRole('tab', { name: 'Черновики' }))
+
+    expect(onChange).not.toHaveBeenCalled()
+
+    await user.press(screen.getByRole('tab', { name: 'Завершённые' }))
+
+    expect(onChange).toHaveBeenCalledWith(2)
+  })
+
   test('сохраняет testID кнопок SuperApp и передаёт индекс нажатия', async () => {
     const onChange = jest.fn()
     const screen = render(

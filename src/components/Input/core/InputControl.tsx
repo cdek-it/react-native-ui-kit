@@ -1,13 +1,17 @@
 import { IconX } from '@tabler/icons-react-native'
 import type { ReactNode } from 'react'
-import { TextInput, View, type TextInputProps } from 'react-native'
+import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native'
 
 import { useMakeTestId } from '../../../hooks/useMakeTestId'
+import { useReduceMotion } from '../../../hooks/useReduceMotion'
+import type { useInputTextController } from '../shared/useInputTextController'
+import { usePlaceholderLayout } from '../shared/usePlaceholderLayout'
 
 import { InputIconButton } from './InputIconButton'
-import { InputLabel } from './InputLabel'
-import { InputPlaceholder } from './InputPlaceholder'
 import { InputTrailingContent } from './InputTrailingContent'
+import { InputLabel } from './label/InputLabel'
+import { useFloatingLabel } from './label/useFloatingLabel'
+import { InputPlaceholder } from './placeholder/InputPlaceholder'
 import { inputStrings } from './strings'
 import { styles } from './styles'
 import type {
@@ -16,9 +20,6 @@ import type {
   InputVisualVariant,
   RenderTextInputArgs,
 } from './types'
-import { useFloatingLabel } from './useFloatingLabel'
-import type { useInputTextController } from './useInputTextController'
-import { usePlaceholderLayout } from './usePlaceholderLayout'
 
 type InputControlProps = Pick<
   InputNativeProps & InputLabelProps,
@@ -31,6 +32,7 @@ type InputControlProps = Pick<
   | 'renderTextInput'
 > & {
   readonly controller: ReturnType<typeof useInputTextController>
+  readonly fontScale: number
   readonly nativeProps: TextInputProps
   readonly isEditable: boolean
   readonly isStandalone: boolean
@@ -49,7 +51,6 @@ const getNativeInputProps = (
   isStandalone: boolean,
   variant: InputVisualVariant
 ) => {
-  // Явная высота строки на iOS сбрасывает нативное многоточие в конце строки.
   if (isStandalone && variant !== 'floating' && !props.multiline) {
     props.lineBreakModeIOS ??= 'tail'
   }
@@ -93,6 +94,7 @@ export const InputControl = ({
   inputStyle,
   renderTextInput,
   controller,
+  fontScale,
   nativeProps,
   isEditable,
   isStandalone,
@@ -102,18 +104,33 @@ export const InputControl = ({
   trailingAction,
 }: InputControlProps) => {
   const { makeTestId } = useMakeTestId(testID)
-  const active = controller.isFocused || !!controller.value
-  const isClearVisible = !!clearable && isEditable && !!controller.value
+  const filled = !!controller.value
+  const isClearVisible = !!clearable && isEditable && filled
   const isFloating = variant === 'floating'
   const hasActions = isClearVisible || !!trailingAction
-  const placeholderLayout = usePlaceholderLayout()
-  const floatingLabel = useFloatingLabel(active, nativeProps)
-  const metrics = isFloating
+  const singleLine = !nativeProps.multiline
+  const reduceMotion = useReduceMotion(
+    isFloating || (singleLine && !!nativeProps.placeholder)
+  )
+  const placeholderLayout = usePlaceholderLayout(!isFloating && !singleLine)
+  const floatingLabel = useFloatingLabel({
+    focused: controller.isFocused,
+    filled,
+    singleLine,
+    fontScale,
+    reduceMotion,
+  })
+  const placeholderMetrics = isFloating
     ? floatingLabel.inputStyle
     : styles.regularInput(variant, isStandalone)
-  const textStyle = [
-    styles.input,
-    metrics,
+  const nativeInputMetrics = isFloating
+    ? floatingLabel.inputStyle
+    : styles.regularInput(variant, isStandalone, {
+        singleLine,
+        fontScale,
+        overrides: StyleSheet.flatten(inputStyle),
+      })
+  const textOverrides = [
     disabled && styles.disabledText,
     hasActions && styles.inputWithActions,
     inputStyle,
@@ -132,7 +149,7 @@ export const InputControl = ({
     readOnly: !isEditable,
     placeholder: '',
     testID,
-    style: textStyle,
+    style: [styles.input, nativeInputMetrics, textOverrides],
     value: controller.value,
     inputRef: controller.inputRef,
     onFocus: controller.onFocus,
@@ -146,7 +163,7 @@ export const InputControl = ({
         style={[
           styles.inputContainer,
           isFloating && styles.floatingInputContainer,
-          isFloating ? undefined : { minHeight: placeholderLayout.minHeight },
+          { minHeight: placeholderLayout.minHeight },
         ]}
         onLayout={isFloating ? floatingLabel.onContainerLayout : undefined}
       >
@@ -164,17 +181,24 @@ export const InputControl = ({
           />
         ) : null}
         <InputPlaceholder
+          floatingStyle={
+            isFloating ? floatingLabel.placeholderStyle : undefined
+          }
           isDanger={isDanger}
-          isHidden={!!controller.value || (isFloating && !active)}
+          isFilled={filled}
+          isFocused={controller.isFocused}
+          isMotionReduced={reduceMotion}
           nativeProps={nativeProps}
-          style={textStyle}
+          style={[styles.input, placeholderMetrics, textOverrides]}
           testID={makeTestId('Placeholder')}
-          onLayout={isFloating ? undefined : placeholderLayout.onLayout}
+          onLayout={placeholderLayout.onLayout}
         />
         {(renderTextInput ?? renderNativeInput)(textInputProps)}
       </View>
       {hasActions ? (
-        <InputTrailingContent paddingRight={metrics.paddingHorizontal}>
+        <InputTrailingContent
+          paddingRight={nativeInputMetrics.paddingHorizontal}
+        >
           {isClearVisible ? (
             <InputIconButton
               accessibilityLabel={

@@ -70,6 +70,7 @@ type TabsExampleProps = Pick<
   | 'scrollable'
   | 'minTabWidth'
   | 'showNavButtons'
+  | 'navButtonBackgroundColor'
   | 'disabled'
   | 'onChange'
 > & { readonly items: ExampleTab[]; readonly withCustomSpacing?: boolean }
@@ -90,6 +91,11 @@ export const TabsExample = ({
           : !(props.scrollable && props.showNavButtons) && styles.list
       }
       items={items.map(({ content, ...item }) => item)}
+      style={
+        props.scrollable && props.showNavButtons
+          ? styles.surface(props.navButtonBackgroundColor)
+          : undefined
+      }
       tabStyle={withCustomSpacing ? styles.customTab : undefined}
     />
     {items.map(({ key, content }, index) => (
@@ -105,7 +111,10 @@ export const TabsExample = ({
   </View>
 )
 
-const styles = StyleSheet.create(({ semantic }) => ({
+const styles = StyleSheet.create(({ components, semantic }) => ({
+  surface: (color?: string) => ({
+    backgroundColor: color ?? components.tabs.navButton.background,
+  }),
   example: { gap: semantic.dimension.space[50] },
   list: { paddingHorizontal: semantic.dimension.space[400] },
   customTab: { paddingHorizontal: semantic.dimension.space[200] },

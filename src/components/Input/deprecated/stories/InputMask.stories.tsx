@@ -13,8 +13,8 @@ import {
   type MaskedTextInputRef,
 } from 'react-native-advanced-input-mask'
 
-import { Body } from '../../Typography'
-import { LegacyInputText as InputText } from '../deprecated/LegacyInputText'
+import { Body } from '../../../Typography'
+import { LegacyInputText as InputText } from '../LegacyInputText'
 
 type InputTextProps = ComponentProps<typeof InputText>
 

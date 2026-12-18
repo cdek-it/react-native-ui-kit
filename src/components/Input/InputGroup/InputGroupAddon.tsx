@@ -5,8 +5,9 @@ import { StyleSheet } from 'react-native-unistyles'
 
 import { SvgUniversal, type SvgSource } from '../../../utils/SvgUniversal'
 
-import { InputGroupContext } from '../core/InputGroupContext'
 import { actionStyles } from '../core/styles'
+
+import { InputGroupContext } from './InputGroupContext'
 
 export interface InputGroupAddonProps extends Omit<
   PressableProps,

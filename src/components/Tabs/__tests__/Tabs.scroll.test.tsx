@@ -59,21 +59,27 @@ describe('Tabs — прокрутка', () => {
     )
   })
 
-  test('показывает кнопки при переполнении, прокручивает на 80% ширины и отключает их на краях', async () => {
+  test.each([
+    { name: 'доступных', disabled: false },
+    { name: 'заблокированных', disabled: true },
+  ])('свайп и стрелки при $name вкладках', async ({ disabled }) => {
     const onChange = jest.fn()
     const screen = render(
       <Tabs
         scrollable
         showNavButtons
         activeIndex={0}
+        disabled={disabled}
         items={items}
         onChange={onChange}
       />
     )
+    const viewport = screen.getByTestId('TabsViewport')
     fireEvent(screen.getByTestId('TabsTrack'), 'layout', layout(200))
-    fireEvent(screen.getByTestId('TabsViewport'), 'layout', layout(200))
-    fireEvent(screen.getByTestId('TabsViewport'), 'contentSizeChange', 600, 52)
+    fireEvent(viewport, 'layout', layout(200))
+    fireEvent(viewport, 'contentSizeChange', 600, 52)
 
+    expect(viewport).toHaveProp('scrollEnabled', true)
     expect(
       screen.getByRole('button', { name: 'Предыдущие вкладки' })
     ).toBeDisabled()
@@ -83,7 +89,7 @@ describe('Tabs — прокрутка', () => {
 
     expect(mockScrollTo).toHaveBeenLastCalledWith({ x: 160, animated: true })
 
-    fireEvent.scroll(screen.getByTestId('TabsViewport'), {
+    fireEvent.scroll(viewport, {
       nativeEvent: { contentOffset: { x: 400, y: 0 } },
     })
 
@@ -93,11 +99,11 @@ describe('Tabs — прокрутка', () => {
     expect(
       screen.getByRole('button', { name: 'Предыдущие вкладки' })
     ).toBeEnabled()
-    expect(onChange).not.toHaveBeenCalled()
 
     await user.press(screen.getByRole('button', { name: 'Предыдущие вкладки' }))
 
     expect(mockScrollTo).toHaveBeenLastCalledWith({ x: 240, animated: true })
+    expect(onChange).not.toHaveBeenCalled()
   })
 
   test('прокручивает выбранную вкладку в видимую область после обновления activeIndex', async () => {

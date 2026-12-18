@@ -23,11 +23,12 @@ type StoryArgs = TabsProps &
     longLabels: boolean
     customSpacing: boolean
     manyTabs: boolean
+    'items[1].disabled': boolean
   }
 
 const meta: Meta<StoryArgs> = {
   title: 'Panel/Tabs',
-  tags: ['version:2.0', 'design:pending'],
+  tags: ['version:2.0'],
   component: Tabs,
   args: {
     onChange: action('onChange'),
@@ -37,6 +38,7 @@ const meta: Meta<StoryArgs> = {
     minTabWidth: 0,
     showNavButtons: false,
     disabled: false,
+    'items[1].disabled': false,
     showIcon: false,
     longLabels: false,
     customSpacing: false,
@@ -58,7 +60,13 @@ const meta: Meta<StoryArgs> = {
       if: { arg: 'layout', eq: 'equal' },
     },
     showNavButtons: { control: 'boolean', if: { arg: 'scrollable' } },
+    navButtonBackgroundColor: {
+      control: 'color',
+      description: 'В примере этот цвет также задаёт фон ленты.',
+      if: { arg: 'showNavButtons' },
+    },
     disabled: { control: 'boolean' },
+    'items[1].disabled': { control: 'boolean' },
     showIcon: { control: 'boolean' },
     longLabels: { control: 'boolean' },
     customSpacing: { control: 'boolean' },
@@ -74,8 +82,10 @@ const meta: Meta<StoryArgs> = {
         'layout',
         'scrollable',
         'showNavButtons',
+        'navButtonBackgroundColor',
         'minTabWidth',
         'disabled',
+        'items[1].disabled',
         'manyTabs',
         'longLabels',
         'customSpacing',
@@ -119,6 +129,7 @@ const TabsStory: Story = {
           return {
             ...item,
             label,
+            disabled: index === 1 && args['items[1].disabled'],
             Icon: showIcon ? Icon : undefined,
             badge: showBadge ? badge : undefined,
             accessibilityLabel: showBadge
@@ -128,6 +139,7 @@ const TabsStory: Story = {
         })}
         layout={args.layout}
         minTabWidth={args.minTabWidth}
+        navButtonBackgroundColor={args.navButtonBackgroundColor}
         scrollable={args.scrollable}
         showNavButtons={args.showNavButtons}
         withCustomSpacing={args.customSpacing}

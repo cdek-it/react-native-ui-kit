@@ -3,7 +3,7 @@ import { IconLock, IconUser } from '@tabler/icons-react-native'
 import { useCallback } from 'react'
 import { useArgs } from 'storybook/preview-api'
 
-import { LegacyInputGroup as InputGroup } from '../deprecated/LegacyInputGroup'
+import { LegacyInputGroup as InputGroup } from '../LegacyInputGroup'
 
 const meta: Meta<typeof InputGroup> = {
   title: 'Form Input/LegacyInputGroup',

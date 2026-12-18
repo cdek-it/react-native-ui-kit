@@ -19,7 +19,7 @@ type StoryArgs = InputLabelStoryArgs<InputTextProps>
 
 const meta = {
   title: 'Form Input/InputText',
-  tags: ['version:2.0', 'design:pending'],
+  tags: ['version:2.0'],
   component: InputText,
   args: {
     onChangeText: action('onChangeText'),

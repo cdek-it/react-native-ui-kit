@@ -10,6 +10,9 @@ export type TabItemData = Pick<ViewProps, 'testID'> & {
   /** Подпись и доступное имя вкладки */
   label: string
 
+  /** Блокирует выбор этой вкладки. Текущий activeIndex сохраняется. По умолчанию false */
+  disabled?: boolean
+
   /** SVG-иконка */
   Icon?: SvgSource
 
