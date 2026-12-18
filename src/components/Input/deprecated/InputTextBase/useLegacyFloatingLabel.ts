@@ -7,7 +7,7 @@ import {
   withTiming,
 } from 'react-native-reanimated'
 
-import { useInputFontScale } from '../../core/useInputFontScale'
+import { useInputFontScale } from '../../shared/useInputFontScale'
 
 import { inputStyles as styles } from './useInputStyles'
 

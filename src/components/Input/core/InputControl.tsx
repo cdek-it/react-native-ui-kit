@@ -4,11 +4,14 @@ import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native'
 
 import { useMakeTestId } from '../../../hooks/useMakeTestId'
 import { useReduceMotion } from '../../../hooks/useReduceMotion'
+import type { useInputTextController } from '../shared/useInputTextController'
+import { usePlaceholderLayout } from '../shared/usePlaceholderLayout'
 
 import { InputIconButton } from './InputIconButton'
-import { InputLabel } from './InputLabel'
-import { InputPlaceholder } from './InputPlaceholder'
 import { InputTrailingContent } from './InputTrailingContent'
+import { InputLabel } from './label/InputLabel'
+import { useFloatingLabel } from './label/useFloatingLabel'
+import { InputPlaceholder } from './placeholder/InputPlaceholder'
 import { inputStrings } from './strings'
 import { styles } from './styles'
 import type {
@@ -17,9 +20,6 @@ import type {
   InputVisualVariant,
   RenderTextInputArgs,
 } from './types'
-import { useFloatingLabel } from './useFloatingLabel'
-import type { useInputTextController } from './useInputTextController'
-import { usePlaceholderLayout } from './usePlaceholderLayout'
 
 type InputControlProps = Pick<
   InputNativeProps & InputLabelProps,

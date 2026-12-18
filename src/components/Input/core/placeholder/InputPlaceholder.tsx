@@ -11,8 +11,9 @@ import {
 
 import Animated from 'react-native-reanimated'
 
-import { placeholderStyles, placeholderViewport, styles } from './styles'
-import type { useFloatingLabel } from './useFloatingLabel'
+import type { useFloatingLabel } from '../label/useFloatingLabel'
+
+import { placeholderViewport, styles } from './styles'
 import { usePlaceholderAnimation } from './usePlaceholderAnimation'
 
 interface InputPlaceholderProps {
@@ -49,7 +50,7 @@ const ScrollingPlaceholder = ({
       pointerEvents='none'
       ref={viewport}
       style={[
-        !isFloating && styles.placeholder,
+        !isFloating && styles.overlay,
         placeholderViewport,
         {
           marginLeft: metrics.paddingLeft ?? inset,
@@ -60,14 +61,14 @@ const ScrollingPlaceholder = ({
       onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
     >
       <Animated.View
-        style={[placeholderStyles.track, animatedStyle]}
+        style={[styles.track, animatedStyle]}
         testID={`${props.testID}Track`}
         onLayout={(event) => setTextWidth(event.nativeEvent.layout.width)}
       >
         <Text
           {...props}
           numberOfLines={1}
-          style={[style, styles.scrollingPlaceholder]}
+          style={[style, styles.scrollingText]}
         />
       </Animated.View>
     </View>
@@ -99,8 +100,8 @@ export const InputPlaceholder = ({
     pointerEvents: 'none',
     style: [
       style,
-      styles.placeholderText,
-      isDanger && styles.dangerPlaceholder,
+      styles.text,
+      isDanger && styles.danger,
       nativeProps.placeholderTextColor && {
         color: nativeProps.placeholderTextColor,
       },
@@ -121,7 +122,7 @@ export const InputPlaceholder = ({
       <Text
         {...props}
         numberOfLines={multiline ? undefined : 1}
-        style={[props.style, !floatingStyle && styles.placeholder]}
+        style={[props.style, !floatingStyle && styles.overlay]}
         onLayout={onLayout}
       />
     )
@@ -129,7 +130,7 @@ export const InputPlaceholder = ({
   return floatingStyle ? (
     <Animated.View
       pointerEvents='none'
-      style={[styles.placeholder, floatingStyle]}
+      style={[styles.overlay, floatingStyle]}
       testID={`${testID}Container`}
     >
       {text}
